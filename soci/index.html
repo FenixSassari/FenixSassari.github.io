@@ -97,6 +97,9 @@
   .importi button{flex:1 1 56px;padding:11px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#e6eeed;font:inherit;font-weight:700;cursor:pointer}
   .importi button.on{background:var(--arancio);border-color:var(--arancio);color:#fff}
   #altroVal{width:100%;box-sizing:border-box}
+  .pay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px;padding:13px;border-radius:999px;
+    background:#ffc439;color:#0a1f21;font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .pay img{height:28px;width:auto}
 </style>
 </head>
 <body>
@@ -126,48 +129,33 @@
     <form id="modulo" novalidate>
       <fieldset>
         <legend>I tuoi dati</legend>
-        <p class="help">Un modulo per ogni persona: per il libro soci servono i dati di ciascuno.</p>
         <div class="row">
           <div><label class="f" for="nome">Nome <b>*</b></label><input type="text" id="nome" name="entry.1319396529" autocomplete="given-name" required></div>
           <div><label class="f" for="cognome">Cognome <b>*</b></label><input type="text" id="cognome" name="entry.5664883" autocomplete="family-name" required></div>
         </div>
-        <div class="row">
-          <div><label class="f" for="nascita">Data di nascita <b>*</b></label><input type="date" id="nascita" required></div>
-          <div><label class="f" for="luogo">Luogo di nascita <b>*</b></label><input type="text" id="luogo" name="entry.272098233" required></div>
-        </div>
         <label class="f" for="cf">Codice fiscale <b>*</b></label>
         <input type="text" id="cf" name="entry.806137606" maxlength="16" autocapitalize="characters" required>
-        <label class="f" for="indirizzo">Indirizzo di residenza (via e numero) <b>*</b></label>
-        <input type="text" id="indirizzo" name="entry.2102795451" autocomplete="street-address" required>
-        <label class="f" for="comune">Comune di residenza e CAP <b>*</b></label>
-        <input type="text" id="comune" name="entry.726390871" placeholder="Es. Sassari 07100" required>
+        <p class="help" style="margin-top:-6px">Data e luogo di nascita li ricaviamo dal codice fiscale.</p>
+        <label class="f" for="indirizzo">Residenza <b>*</b></label>
+        <input type="text" id="indirizzo" name="entry.2102795451" autocomplete="street-address" placeholder="Via e numero, comune" required>
         <div class="row">
           <div><label class="f" for="email">Email <b>*</b></label><input type="email" id="email" name="entry.1801549383" autocomplete="email" required></div>
           <div><label class="f" for="tel">Telefono <b>*</b></label><input type="tel" id="tel" name="entry.1841444304" autocomplete="tel" required></div>
         </div>
+        <div id="minori" style="display:none">
+          <p class="help">Sei minorenne: la domanda la presenta un genitore o tutore (art. 6 dello Statuto).</p>
+          <div class="row">
+            <div><label class="f" for="gen">Genitore / tutore <b>*</b></label><input type="text" id="gen" name="entry.983722075" placeholder="Nome e cognome"></div>
+            <div><label class="f" for="gencf">Suo codice fiscale <b>*</b></label><input type="text" id="gencf" name="entry.1568951704" maxlength="16" autocapitalize="characters"></div>
+          </div>
+        </div>
       </fieldset>
 
       <fieldset>
-        <legend>Solo per i minorenni</legend>
-        <p class="help">La domanda va presentata dal genitore o tutore (art. 6 dello Statuto).</p>
-        <label class="f" for="gen">Nome e cognome del genitore / tutore</label>
-        <input type="text" id="gen" name="entry.983722075">
-        <label class="f" for="gencf">Codice fiscale del genitore / tutore</label>
-        <input type="text" id="gencf" name="entry.1568951704" maxlength="16" autocapitalize="characters">
-      </fieldset>
-
-      <fieldset>
-        <legend>Albo "Amici Fenix"</legend>
-        <label class="f" for="albo">Nome da pubblicare nell'albo e sulla maglietta <b>*</b></label>
-        <p class="help">Es. "Mario Rossi", "Mario R.", un soprannome o "Famiglia Rossi".</p>
-        <input type="text" id="albo" name="entry.1907756801" required>
-        <label class="check"><input type="radio" name="entry.1710579551" value="Acconsento alla pubblicazione" checked> Acconsento alla pubblicazione del nome nell'albo su sito, social e maglietta</label>
-        <label class="check"><input type="radio" name="entry.1710579551" value="Non voglio comparire nell’albo"> Non voglio comparire nell'albo</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Maglietta commemorativa</legend>
-        <p class="help">Taglia unisex della maglietta di fine stagione. Facoltativa: se non la sai ancora, ce la potrai dire dopo.</p>
+        <legend>Maglietta e albo</legend>
+        <label class="f" for="albo">Nome sulla maglietta e nell'albo "Amici Fenix"</label>
+        <input type="text" id="albo" name="entry.1907756801" placeholder="Es. Mario Rossi, Mario R., Famiglia Rossi">
+        <p class="f" style="margin:4px 0 8px;color:var(--muted);font-size:.9rem">Taglia (facoltativa)</p>
         <div class="taglie">
           <label><input type="radio" name="entry.1967469765" value="XS"><span>XS</span></label>
           <label><input type="radio" name="entry.1967469765" value="S"><span>S</span></label>
@@ -179,22 +167,18 @@
       </fieldset>
 
       <fieldset>
-        <legend>Dichiarazioni</legend>
-        <label class="check" id="c-statuto"><input type="checkbox" id="statuto" name="entry.1845439745" value="Chiedo di essere ammesso/a come socio/a di Fenix Sassari a.s.d. e mi impegno a rispettare lo Statuto, i regolamenti e le delibere degli organi dell’Associazione.">
-          <span>Chiedo di essere ammesso/a come socio/a di Fenix Sassari a.s.d. e mi impegno a rispettare lo Statuto, i regolamenti e le delibere degli organi dell'Associazione. <b style="color:var(--arancio)">*</b></span></label>
-        <label class="check" id="c-privacy"><input type="checkbox" id="privacy" name="entry.1916419332" value="Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità associative (Reg. UE 2016/679).">
-          <span>Ho letto l'informativa e acconsento al trattamento dei miei dati personali per le finalità associative (Reg. UE 2016/679). <b style="color:var(--arancio)">*</b></span></label>
-        <details><summary>Leggi l'informativa privacy</summary>
-          <p>Titolare del trattamento: Fenix Sassari a.s.d., S.V. Monte Oro 36, Sassari. I dati sono usati solo per la tenuta del libro soci, la gestione del rapporto associativo e gli adempimenti di legge, e non sono ceduti a terzi. Puoi chiederne in ogni momento la consultazione, la modifica o la cancellazione scrivendo a fenixsassariasd@gmail.com.</p>
-        </details>
-        <p class="f" style="margin:8px 0 8px;color:var(--muted);font-size:.9rem">Foto e video in cui sei riconoscibile, su social e sito della società <b style="color:var(--arancio)">*</b></p>
-        <label class="check"><input type="radio" name="entry.388172466" value="Acconsento" checked> Acconsento</label>
-        <label class="check"><input type="radio" name="entry.388172466" value="Non acconsento"> Non acconsento</label>
+        <label class="check" id="c-ok"><input type="checkbox" id="ok">
+          <span>Chiedo di diventare socio/a di Fenix Sassari a.s.d., accetto lo Statuto e il trattamento dei dati per le finalità associative (<a href="#" id="apriPrivacy" style="color:var(--sabbia)">informativa</a>). <b style="color:var(--arancio)">*</b></span></label>
+        <p id="privacyTxt" class="help" style="display:none">Titolare del trattamento: Fenix Sassari a.s.d., S.V. Monte Oro 36, Sassari. I dati sono usati solo per la tenuta del libro soci, la gestione del rapporto associativo e gli adempimenti di legge, e non sono ceduti a terzi. Puoi chiederne in ogni momento la consultazione, la modifica o la cancellazione scrivendo a fenixsassariasd@gmail.com.</p>
+        <label class="check"><input type="checkbox" id="pubAlbo" checked>
+          <span>Ok al mio nome nell'albo "Amici Fenix" e sulla maglietta</span></label>
+        <label class="check"><input type="checkbox" id="foto" checked>
+          <span>Ok a foto e video in cui sono riconoscibile, su sito e social dei Fenix</span></label>
       </fieldset>
 
       <div id="errori" role="alert"></div>
-      <button type="submit" id="invia">🔥 Invia la richiesta</button>
-      <p class="help" style="margin-top:12px;text-align:center">Dopo l'invio trovi i dati per pagare la quota con bonifico istantaneo. A pagamento confermato vieni iscritto/a al libro soci, prendiamo in carico la stampa della maglietta e ti rilasciamo la tessera (domanda accolta dal Consiglio Direttivo, art. 5 dello Statuto).</p>
+      <button type="submit" id="invia">🔥 Invia e paga la quota</button>
+      <p class="help" style="margin-top:12px;text-align:center">Dopo l'invio paghi la quota con PayPal, carta o bonifico istantaneo.</p>
     </form>
   </div>
 
@@ -209,7 +193,9 @@
         <button type="button" data-v="40" class="on">40 €</button><button type="button" data-v="50">50 €</button><button type="button" data-v="70">70 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="altro">Altro</button>
       </div>
       <div id="altroBox" style="display:none;margin:0 0 12px"><input id="altroVal" type="number" min="40" step="1" inputmode="numeric" placeholder="Importo in € (minimo 40)"></div>
-      <p class="help" style="margin:0 0 12px">Con <b>bonifico istantaneo</b> arriva in pochi secondi e non costa più di un bonifico normale.</p>
+      <a class="pay" id="paypalQuota" href="#" target="_blank" rel="noopener">Paga con <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal"></a>
+      <p class="help" style="margin:8px 0 18px;text-align:center">anche con carta di credito o debito, senza account PayPal</p>
+      <p class="help" style="margin:0 0 12px"><b style="color:#e6eeed">Oppure con bonifico istantaneo:</b> arriva in pochi secondi e non costa più di un bonifico normale.</p>
       <div id="qrbox"><div id="qr"></div><p class="help" style="margin:8px 0 0">Inquadra il QR con l'app della tua banca: dati e causale sono già compilati.</p></div>
       <div class="riga"><span>Intestatario</span><b>FENIX SASSARI A.S.D.</b></div>
       <div class="riga"><span>IBAN</span><b id="iban">IT06 N030 6909 6061 0000 0164 711</b><button type="button" class="copia" data-copy="IT06N0306909606100000164711">Copia</button></div>
@@ -229,6 +215,8 @@
 <script>
 
 let CAUSALE = 'Quota Amico Fenix 2026/27', IMPORTO = 40;
+const PAYPAL_QUOTA = 'https://www.paypal.com/ncp/payment/THYACPWSGQBWN';
+document.getElementById('paypalQuota').href = PAYPAL_QUOTA;
 function disegnaQR() {
   const eur = IMPORTO.toFixed(2);
   $('impTit').textContent = IMPORTO + ' €';
@@ -271,25 +259,38 @@ const form = $('modulo');
 ['cf','gencf'].forEach(id => $(id).addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/\s/g,''); }));
 form.addEventListener('input', e => { e.target.classList.remove('bad'); const c = e.target.closest('.check'); if (c) c.classList.remove('bad'); });
 
+function infoCF(cf) {
+  if (!CF_RE.test(cf)) return null;
+  const om = {L:0,M:1,N:2,P:3,Q:4,R:5,S:6,T:7,U:8,V:9};
+  const num = t => t.split('').map(c => c in om ? om[c] : c).join('');
+  let aa = +num(cf.slice(6,8)), gg = +num(cf.slice(9,11)); const mm = 'ABCDEHLMPRST'.indexOf(cf[8]) + 1;
+  if (gg > 40) gg -= 40; if (!mm || gg < 1 || gg > 31) return null;
+  const oggi = new Date(), yy = oggi.getFullYear() % 100; aa += aa > yy ? 1900 : 2000;
+  let eta = oggi.getFullYear() - aa; if (oggi < new Date(oggi.getFullYear(), mm - 1, gg)) eta--;
+  return { a: aa, m: mm, g: gg, eta, luogo: cf.slice(11,15) };
+}
+let alboToccato = false;
+$('albo').addEventListener('input', () => alboToccato = true);
+['nome','cognome'].forEach(id => $(id).addEventListener('input', () => {
+  if (!alboToccato) $('albo').value = ($('nome').value.trim() + ' ' + $('cognome').value.trim()).trim();
+}));
+$('cf').addEventListener('input', () => { const i = infoCF($('cf').value); $('minori').style.display = i && i.eta < 18 ? '' : 'none'; });
+$('apriPrivacy').addEventListener('click', e => { e.preventDefault(); const p = $('privacyTxt'); p.style.display = p.style.display ? '' : 'none'; });
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const errori = [];
   form.querySelectorAll('input[required]').forEach(i => {
     if (!i.value.trim()) { i.classList.add('bad'); errori.push('campi'); }
   });
-  if ($('cf').value && !CF_RE.test($('cf').value)) { $('cf').classList.add('bad'); errori.push('Il codice fiscale non sembra corretto.'); }
-  if ($('gencf').value && !CF_RE.test($('gencf').value)) { $('gencf').classList.add('bad'); errori.push('Il codice fiscale del genitore non sembra corretto.'); }
+  const info = infoCF($('cf').value);
+  if ($('cf').value && !info) { $('cf').classList.add('bad'); errori.push('Il codice fiscale non sembra corretto.'); }
   if ($('email').value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value)) { $('email').classList.add('bad'); errori.push('L\'email non sembra corretta.'); }
-  if ($('nascita').value) {
-    const n = new Date($('nascita').value), oggi = new Date();
-    let eta = oggi.getFullYear() - n.getFullYear(); if (oggi < new Date(oggi.getFullYear(), n.getMonth(), n.getDate())) eta--;
-    if (eta < 18 && (!$('gen').value.trim() || !$('gencf').value.trim())) {
-      $('gen').classList.add('bad'); $('gencf').classList.add('bad');
-      errori.push('Per i minorenni servono nome e codice fiscale del genitore o tutore.');
-    }
+  if (info && info.eta < 18) {
+    if (!$('gen').value.trim()) { $('gen').classList.add('bad'); errori.push('Per i minorenni servono nome e codice fiscale del genitore o tutore.'); }
+    if (!CF_RE.test($('gencf').value)) { $('gencf').classList.add('bad'); errori.push('Per i minorenni servono nome e codice fiscale del genitore o tutore.'); }
   }
-  if (!$('statuto').checked) { $('c-statuto').classList.add('bad'); errori.push('Serve l\'accettazione dello Statuto.'); }
-  if (!$('privacy').checked) { $('c-privacy').classList.add('bad'); errori.push('Serve il consenso privacy.'); }
+  if (!$('ok').checked) { $('c-ok').classList.add('bad'); errori.push('Serve la conferma della richiesta di adesione.'); }
 
   if (errori.length) {
     const msg = [...new Set(errori.map(x => x === 'campi' ? 'Compila i campi obbligatori evidenziati.' : x))];
@@ -299,20 +300,28 @@ form.addEventListener('submit', async e => {
   }
   $('errori').textContent = '';
 
+  const nomeCompleto = ($('nome').value.trim() + ' ' + $('cognome').value.trim()).trim();
   const dati = new URLSearchParams(new FormData(form));
-  const [a, m, g] = $('nascita').value.split('-');
-  dati.append('entry.1600368707_year', a);
-  dati.append('entry.1600368707_month', String(+m));
-  dati.append('entry.1600368707_day', String(+g));
+  const foto = $('foto').checked;
+  dati.set('entry.1907756801', $('albo').value.trim() || nomeCompleto);
+  dati.append('entry.272098233', 'Cod. catastale ' + info.luogo + ' (da CF)');
+  dati.append('entry.726390871', $('indirizzo').value.trim());
+  dati.append('entry.1600368707_year', info.a);
+  dati.append('entry.1600368707_month', String(info.m));
+  dati.append('entry.1600368707_day', String(info.g));
+  dati.append('entry.1710579551', $('pubAlbo').checked ? 'Acconsento alla pubblicazione' : 'Non voglio comparire nell’albo');
+  dati.append('entry.1845439745', 'Chiedo di essere ammesso/a come socio/a di Fenix Sassari a.s.d. e mi impegno a rispettare lo Statuto, i regolamenti e le delibere degli organi dell’Associazione.');
+  dati.append('entry.1916419332', 'Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità associative (Reg. UE 2016/679).');
+  dati.append('entry.388172466', foto ? 'Acconsento' : 'Non acconsento');
 
   const btn = $('invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
   try {
     await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: dati });
-    mostraPagamento(($('nome').value.trim() + ' ' + $('cognome').value.trim()).trim());
+    mostraPagamento(nomeCompleto);
     $('pagina').style.display = 'none'; $('grazie').style.display = 'block'; window.scrollTo(0, 0);
   } catch (err) {
     $('errori').textContent = 'Invio non riuscito: controlla la connessione e riprova.';
-    btn.disabled = false; btn.textContent = '🔥 Invia la richiesta';
+    btn.disabled = false; btn.textContent = '🔥 Invia e paga la quota';
   }
 });
 
