@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fenix Sassari a.s.d.</title>
+<meta name="description" content="Fenix Sassari a.s.d. – squadra di basket di Sassari. Carica le foto della festa e diventa socio.">
+<meta name="theme-color" content="#101a1a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fenix">
+<meta property="og:title" content="Fenix Sassari a.s.d.">
+<meta property="og:description" content="Carica le foto della festa e diventa Amico Fenix.">
+<meta property="og:image" content="https://fenixsassari.it/img/icon-512.png">
+<style>
+  :root{
+    --bg:#101a1a; --bg2:#163d3d; --verde:#296d6a; --arancio:#ed701b;
+    --giallo:#f7aa14; --bianco:#fff; --muted:#b9c8c6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--bianco);
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgba(41,109,106,.55) 0%, transparent 60%),
+      radial-gradient(90% 50% at 50% 100%, rgba(237,112,27,.25) 0%, transparent 60%),
+      var(--bg);
+    min-height:100%;
+    display:flex;flex-direction:column;align-items:center;
+    padding:max(28px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+  }
+  main{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;flex:1}
+  .logo{width:150px;height:auto;margin:6px 0 14px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}
+  h1{font-size:1.65rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;text-align:center}
+  h1 span{color:var(--arancio)}
+  .sub{color:var(--muted);text-align:center;margin:6px 0 28px;font-size:.98rem}
+  .btn{
+    display:flex;align-items:center;gap:16px;width:100%;
+    padding:20px 22px;margin-bottom:14px;border-radius:18px;
+    text-decoration:none;color:var(--bianco);
+    box-shadow:0 10px 28px rgba(0,0,0,.35);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.98);filter:brightness(1.08)}
+  .btn svg{flex:0 0 34px;width:34px;height:34px}
+  .btn b{display:block;font-size:1.2rem;font-weight:800;letter-spacing:.01em}
+  .btn small{display:block;font-size:.88rem;opacity:.9;margin-top:2px}
+  .foto{background:linear-gradient(135deg,var(--arancio),#d95a10)}
+  .soci{background:linear-gradient(135deg,var(--verde),#1d4f4d)}
+  .social{display:flex;gap:12px;margin-top:10px;width:100%}
+  .social a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
+    color:var(--bianco);text-decoration:none;font-weight:600;font-size:.95rem;
+    background:rgba(255,255,255,.04)
+  }
+  .social svg{width:20px;height:20px}
+  .install{
+    display:none;margin-top:18px;width:100%;padding:13px;border-radius:14px;border:0;
+    background:var(--giallo);color:#1b1b1b;font-weight:800;font-size:1rem;cursor:pointer
+  }
+  .hint{display:none;margin-top:16px;font-size:.85rem;color:var(--muted);text-align:center;line-height:1.4}
+  footer{margin-top:28px;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo.png" alt="Logo Fenix Sassari" width="150" height="176">
+  <h1>Fenix <span>Sassari</span></h1>
+  <p class="sub">Benvenuto! Cosa vuoi fare?</p>
+
+  <a class="btn foto" href="/foto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <span><b>Carica le tue foto</b><small>Condividi gli scatti della festa con noi</small></span>
+  </a>
+
+  <a class="btn soci" href="/soci">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+    <span><b>Diventa Amico Fenix</b><small>Tessera socio 26/27 · da 40 €</small></span>
+  </a>
+
+  <div class="social">
+    <a href="https://www.instagram.com/fenix_basketball/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.facebook.com/search/top?q=Fenix%20Sassari%20A.S.D." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>
+      Facebook
+    </a>
+  </div>
+
+  <button class="install" id="install">📲 Aggiungi Fenix al telefono</button>
+  <p class="hint" id="ios-hint">Su iPhone: tocca <b>Condividi</b> ⬆️ e poi <b>“Aggiungi alla schermata Home”</b> per avere l'app Fenix.</p>
+
+  <footer>Fenix Sassari a.s.d. · Sassari<br>Basket · Serie B femminile · Promozione DR2 · UISP</footer>
+</main>
+
+<script>
+  // Service worker: rende il sito installabile come app
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
+  // Pulsante "installa" (Android/Chrome)
+  let deferred;
+  const btn = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferred = e; btn.style.display = 'block';
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt(); await deferred.userChoice; deferred = null; btn.style.display = 'none';
+  });
+  // Suggerimento per iPhone (non ancora installata)
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (isIOS && !standalone) document.getElementById('ios-hint').style.display = 'block';
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Fenix Sassari a.s.d.",
+  "short_name": "Fenix",
+  "description": "Fenix Sassari a.s.d. – basket a Sassari",
+  "lang": "it",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101a1a",
+  "theme_color": "#101a1a",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

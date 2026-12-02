@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diventa Amico Fenix · Fenix Sassari a.s.d.</title>
+<meta name="description" content="Diventa Amico Fenix 2026/27: tessera socio, albo Amici Fenix, maglietta di fine stagione. Quota da 40 €.">
+<meta name="theme-color" content="#101a1a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Diventa Amico Fenix 2026/27">
+<meta property="og:description" content="Tessera socio Fenix Sassari a.s.d. · da 40 €">
+<meta property="og:image" content="https://fenixsassari.it/img/icon-512.png">
+<style>
+  :root{--bg:#101a1a;--bg2:#163d3d;--verde:#296d6a;--arancio:#ed701b;--giallo:#f7aa14;--muted:#b9c8c6;--err:#ff8a7a;--ok:#7ee08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;
+    background:radial-gradient(120% 50% at 50% 0%,rgba(41,109,106,.55),transparent 60%),var(--bg);
+    min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 16px 48px;display:flex;justify-content:center}
+  main{width:100%;max-width:520px}
+  a{color:var(--arancio)}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .top img{width:44px}
+  .top a{color:var(--muted);text-decoration:none;font-size:.9rem}
+  h1{font-size:1.9rem;font-weight:800;text-transform:uppercase;line-height:1.05}
+  h1 span{color:var(--arancio)}
+  .prezzo{display:inline-block;margin:10px 0 16px;background:var(--arancio);color:#fff;font-weight:800;padding:6px 14px;border-radius:999px}
+  /* tessera anteprima */
+  .tessera{position:relative;aspect-ratio:85.6/54;border-radius:16px;overflow:hidden;margin:6px 0 20px;
+    background:linear-gradient(135deg,#296d6a 0%,#163d3d 55%,#101a1a 100%);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .tessera::after{content:"";position:absolute;right:-18%;top:-30%;width:70%;height:160%;
+    background:radial-gradient(closest-side,rgba(237,112,27,.55),transparent);transform:rotate(15deg)}
+  .tessera img{position:absolute;right:6%;top:12%;height:62%;z-index:1}
+  .tessera .t1{position:absolute;left:6%;top:12%;font-weight:800;font-size:clamp(.8rem,3.6vw,1.05rem);letter-spacing:.06em;z-index:1}
+  .tessera .t2{position:absolute;left:6%;top:26%;font-weight:900;font-size:clamp(1.2rem,6vw,1.8rem);color:var(--arancio);z-index:1}
+  .tessera .firma{position:absolute;left:6%;bottom:12%;width:52%;height:18%;border-radius:6px;background:rgba(255,255,255,.88);
+    color:#555;font-size:.62rem;padding:4px 8px;z-index:1}
+  .tessera .anno{position:absolute;right:6%;bottom:10%;font-weight:800;font-size:.9rem;z-index:1}
+  .scena{perspective:900px;margin:8px 0 22px}
+  .tessera3d{position:relative;border-radius:5.5%/8.7%;overflow:hidden;transform:rotateX(8deg) rotateY(-14deg);transform-style:preserve-3d;
+    box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:transform .15s ease-out;animation:fluttua 6s ease-in-out infinite}
+  .tessera3d img{display:block;width:100%;height:auto}
+  .riflesso{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);
+    background-size:250% 100%;background-position:var(--rx,80%) 0;pointer-events:none;mix-blend-mode:screen}
+  @keyframes fluttua{0%,100%{transform:rotateX(8deg) rotateY(-14deg)}50%{transform:rotateX(4deg) rotateY(-6deg) translateY(-4px)}}
+  .render{display:block;width:calc(100% + 32px);max-width:none;margin:6px -16px 22px;height:auto;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  .vantaggi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;margin-bottom:22px}
+  .vantaggi h2{font-size:1rem;margin-bottom:8px}
+  .vantaggi li{margin:7px 0 7px 18px;color:#e6eeed;font-size:.95rem;line-height:1.35}
+  fieldset{border:0;margin:0 0 18px}
+  legend{font-size:1.05rem;font-weight:800;color:var(--arancio);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}
+  .help{color:var(--muted);font-size:.85rem;margin:-4px 0 10px;line-height:1.4}
+  label.f{display:block;font-size:.9rem;color:var(--muted);margin:0 0 6px}
+  label.f b{color:var(--arancio)}
+  input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date]{width:100%;padding:13px 14px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:1rem;margin-bottom:14px;
+    -webkit-appearance:none;appearance:none;color-scheme:dark}
+  input:focus{outline:2px solid var(--arancio);border-color:transparent}
+  input.bad{border-color:var(--err)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:.92rem;line-height:1.4;cursor:pointer}
+  .check input{margin-top:3px;width:20px;height:20px;accent-color:var(--arancio);flex:0 0 20px}
+  .check.bad{border-color:var(--err)}
+  details{margin:-2px 0 12px;font-size:.85rem;color:var(--muted)}
+  details summary{cursor:pointer;color:#e6eeed}
+  details p{margin-top:6px;line-height:1.45}
+  button{width:100%;padding:18px;border:0;border-radius:16px;font-size:1.15rem;font-weight:800;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--arancio),#d95a10);box-shadow:0 10px 28px rgba(0,0,0,.35);margin-top:6px}
+  button[disabled]{opacity:.6}
+  #errori{color:var(--err);font-weight:600;margin:12px 0;font-size:.95rem}
+  #grazie{display:none;text-align:center;padding:30px 6px}
+  #grazie img{width:120px;margin-bottom:16px}
+  #grazie h2{font-size:1.6rem;margin-bottom:10px}
+  #grazie p{color:#e6eeed;line-height:1.5;margin-bottom:12px}
+  .btn2{display:inline-block;margin-top:10px;padding:13px 22px;border-radius:14px;background:var(--verde);color:#fff;text-decoration:none;font-weight:700}
+  .paga{text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;margin:18px 0}
+  .paga h3{font-size:1.2rem;color:var(--arancio);margin-bottom:6px}
+  #qrbox{text-align:center;margin:6px 0 14px}
+  #qr{display:inline-block;background:#fff;padding:12px;border-radius:14px}
+  #qr img,#qr svg{display:block;width:200px;height:200px}
+  .riga{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem}
+  .riga span{color:var(--muted);flex:0 0 90px}
+  .riga b{flex:1;word-break:break-word}
+  .copia{width:auto;padding:7px 12px;margin:0;font-size:.85rem;border-radius:10px;background:var(--verde);box-shadow:none}
+  .taglie{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .taglie label{cursor:pointer}
+  .taglie input{position:absolute;opacity:0;pointer-events:none}
+  .taglie span{display:block;text-align:center;padding:12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-weight:700}
+  .taglie input:checked+span{background:var(--arancio);border-color:var(--arancio)}
+  footer{margin-top:26px;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5}
+  .importi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .importi button{flex:1 1 56px;padding:11px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#e6eeed;font:inherit;font-weight:700;cursor:pointer}
+  .importi button.on{background:var(--arancio);border-color:var(--arancio);color:#fff}
+  #altroVal{width:100%;box-sizing:border-box}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/img/logo.png" alt=""><a href="/">← Fenix Sassari a.s.d.</a></div>
+
+  <div id="pagina">
+    <h1>Diventa<br><span>Amico Fenix</span></h1>
+    <div class="prezzo">Tessera socio 2026/27 · da 40 €</div>
+
+    <img class="render" src="/img/tessera-3d.jpg" alt="Tessera Amico Fenix 2026/27" width="1200" height="670">
+
+    <div class="vantaggi">
+      <h2>Cosa comprende</h2>
+      <ul>
+        <li>Iscrizione al libro soci e <b>tessera socio 26/27</b></li>
+        <li>Il tuo nome nell'<b>albo "Amici Fenix"</b> su sito e social</li>
+        <li>La <b>maglietta commemorativa</b> di fine stagione con i nomi di tutti i soci</li>
+        <li>Un ringraziamento pubblico della squadra sui social</li>
+        <li>L'invito alla <b>"FeniX"</b>, la festa di fine stagione per i 10 anni</li>
+        <li>Promozioni esclusive al bar del campo</li>
+      </ul>
+    </div>
+
+    <img class="render" src="/img/maglietta.jpg" alt="Maglietta commemorativa Amici Fenix 2026/27, fronte e retro" width="1600" height="893" loading="lazy">
+    <p class="help" style="text-align:center;margin:-14px 0 22px">Anteprima della maglietta commemorativa · grafica in fase di definizione</p>
+
+    <form id="modulo" novalidate>
+      <fieldset>
+        <legend>I tuoi dati</legend>
+        <p class="help">Un modulo per ogni persona: per il libro soci servono i dati di ciascuno.</p>
+        <div class="row">
+          <div><label class="f" for="nome">Nome <b>*</b></label><input type="text" id="nome" name="entry.1319396529" autocomplete="given-name" required></div>
+          <div><label class="f" for="cognome">Cognome <b>*</b></label><input type="text" id="cognome" name="entry.5664883" autocomplete="family-name" required></div>
+        </div>
+        <div class="row">
+          <div><label class="f" for="nascita">Data di nascita <b>*</b></label><input type="date" id="nascita" required></div>
+          <div><label class="f" for="luogo">Luogo di nascita <b>*</b></label><input type="text" id="luogo" name="entry.272098233" required></div>
+        </div>
+        <label class="f" for="cf">Codice fiscale <b>*</b></label>
+        <input type="text" id="cf" name="entry.806137606" maxlength="16" autocapitalize="characters" required>
+        <label class="f" for="indirizzo">Indirizzo di residenza (via e numero) <b>*</b></label>
+        <input type="text" id="indirizzo" name="entry.2102795451" autocomplete="street-address" required>
+        <label class="f" for="comune">Comune di residenza e CAP <b>*</b></label>
+        <input type="text" id="comune" name="entry.726390871" placeholder="Es. Sassari 07100" required>
+        <div class="row">
+          <div><label class="f" for="email">Email <b>*</b></label><input type="email" id="email" name="entry.1801549383" autocomplete="email" required></div>
+          <div><label class="f" for="tel">Telefono <b>*</b></label><input type="tel" id="tel" name="entry.1841444304" autocomplete="tel" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Solo per i minorenni</legend>
+        <p class="help">La domanda va presentata dal genitore o tutore (art. 6 dello Statuto).</p>
+        <label class="f" for="gen">Nome e cognome del genitore / tutore</label>
+        <input type="text" id="gen" name="entry.983722075">
+        <label class="f" for="gencf">Codice fiscale del genitore / tutore</label>
+        <input type="text" id="gencf" name="entry.1568951704" maxlength="16" autocapitalize="characters">
+      </fieldset>
+
+      <fieldset>
+        <legend>Albo "Amici Fenix"</legend>
+        <label class="f" for="albo">Nome da pubblicare nell'albo e sulla maglietta <b>*</b></label>
+        <p class="help">Es. "Mario Rossi", "Mario R.", un soprannome o "Famiglia Rossi".</p>
+        <input type="text" id="albo" name="entry.1907756801" required>
+        <label class="check"><input type="radio" name="entry.1710579551" value="Acconsento alla pubblicazione" checked> Acconsento alla pubblicazione del nome nell'albo su sito, social e maglietta</label>
+        <label class="check"><input type="radio" name="entry.1710579551" value="Non voglio comparire nell’albo"> Non voglio comparire nell'albo</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Maglietta commemorativa</legend>
+        <p class="help">Taglia unisex della maglietta di fine stagione. Facoltativa: se non la sai ancora, ce la potrai dire dopo.</p>
+        <div class="taglie">
+          <label><input type="radio" name="entry.1967469765" value="XS"><span>XS</span></label>
+          <label><input type="radio" name="entry.1967469765" value="S"><span>S</span></label>
+          <label><input type="radio" name="entry.1967469765" value="M"><span>M</span></label>
+          <label><input type="radio" name="entry.1967469765" value="L"><span>L</span></label>
+          <label><input type="radio" name="entry.1967469765" value="XL"><span>XL</span></label>
+          <label><input type="radio" name="entry.1967469765" value="XXL"><span>XXL</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dichiarazioni</legend>
+        <label class="check" id="c-statuto"><input type="checkbox" id="statuto" name="entry.1845439745" value="Chiedo di essere ammesso/a come socio/a di Fenix Sassari a.s.d. e mi impegno a rispettare lo Statuto, i regolamenti e le delibere degli organi dell’Associazione.">
+          <span>Chiedo di essere ammesso/a come socio/a di Fenix Sassari a.s.d. e mi impegno a rispettare lo Statuto, i regolamenti e le delibere degli organi dell'Associazione. <b style="color:var(--arancio)">*</b></span></label>
+        <label class="check" id="c-privacy"><input type="checkbox" id="privacy" name="entry.1916419332" value="Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità associative (Reg. UE 2016/679).">
+          <span>Ho letto l'informativa e acconsento al trattamento dei miei dati personali per le finalità associative (Reg. UE 2016/679). <b style="color:var(--arancio)">*</b></span></label>
+        <details><summary>Leggi l'informativa privacy</summary>
+          <p>Titolare del trattamento: Fenix Sassari a.s.d., S.V. Monte Oro 36, Sassari. I dati sono usati solo per la tenuta del libro soci, la gestione del rapporto associativo e gli adempimenti di legge, e non sono ceduti a terzi. Puoi chiederne in ogni momento la consultazione, la modifica o la cancellazione scrivendo a fenixsassariasd@gmail.com.</p>
+        </details>
+        <p class="f" style="margin:8px 0 8px;color:var(--muted);font-size:.9rem">Foto e video in cui sei riconoscibile, su social e sito della società <b style="color:var(--arancio)">*</b></p>
+        <label class="check"><input type="radio" name="entry.388172466" value="Acconsento" checked> Acconsento</label>
+        <label class="check"><input type="radio" name="entry.388172466" value="Non acconsento"> Non acconsento</label>
+      </fieldset>
+
+      <div id="errori" role="alert"></div>
+      <button type="submit" id="invia">🔥 Invia la richiesta</button>
+      <p class="help" style="margin-top:12px;text-align:center">Dopo l'invio trovi i dati per pagare la quota con bonifico istantaneo. A pagamento confermato vieni iscritto/a al libro soci, prendiamo in carico la stampa della maglietta e ti rilasciamo la tessera (domanda accolta dal Consiglio Direttivo, art. 5 dello Statuto).</p>
+    </form>
+  </div>
+
+  <div id="grazie">
+    <img src="/img/logo.png" alt="">
+    <h2>Benvenuto/a tra gli <span style="color:var(--arancio)">Amici Fenix!</span></h2>
+    <p>La tua richiesta è arrivata a Fenix Sassari a.s.d. 🔥🏀</p>
+    <div class="paga">
+      <h3>Paga ora la quota: <span id="impTit">40 €</span></h3>
+      <p class="help" style="margin:0 0 10px">La quota associativa è <b>40 €</b>. Se vuoi sostenere ancora di più la squadra, scegli un importo più alto: la parte oltre i 40 € è un <b>contributo liberale</b> a Fenix Sassari a.s.d.</p>
+      <div class="importi" id="importi">
+        <button type="button" data-v="40" class="on">40 €</button><button type="button" data-v="50">50 €</button><button type="button" data-v="70">70 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="altro">Altro</button>
+      </div>
+      <div id="altroBox" style="display:none;margin:0 0 12px"><input id="altroVal" type="number" min="40" step="1" inputmode="numeric" placeholder="Importo in € (minimo 40)"></div>
+      <p class="help" style="margin:0 0 12px">Con <b>bonifico istantaneo</b> arriva in pochi secondi e non costa più di un bonifico normale.</p>
+      <div id="qrbox"><div id="qr"></div><p class="help" style="margin:8px 0 0">Inquadra il QR con l'app della tua banca: dati e causale sono già compilati.</p></div>
+      <div class="riga"><span>Intestatario</span><b>FENIX SASSARI A.S.D.</b></div>
+      <div class="riga"><span>IBAN</span><b id="iban">IT06 N030 6909 6061 0000 0164 711</b><button type="button" class="copia" data-copy="IT06N0306909606100000164711">Copia</button></div>
+      <div class="riga"><span>Importo</span><b id="impRiga">40,00 €</b></div>
+      <div class="riga"><span>Causale</span><b id="causale">Quota Amico Fenix 2026/27</b><button type="button" class="copia" id="copiaCausale">Copia</button></div>
+      <p class="help" style="margin:12px 0 6px">Nella tua app scegli <b>bonifico istantaneo</b>.</p>
+      <p class="help" style="margin:0"><b style="color:#e6eeed">A pagamento confermato:</b> vieni iscritto/a al libro soci di Fenix Sassari a.s.d., prendiamo in carico la stampa della tua maglietta commemorativa e ti rilasciamo la tessera Amico Fenix 2026/27.</p>
+    </div>
+    <a class="btn2" href="/soci/">Iscrivi un'altra persona</a><br>
+    <a class="btn2" href="/" style="background:transparent;border:1px solid rgba(255,255,255,.25)">Torna alla home</a>
+  </div>
+
+  <footer>Fenix Sassari a.s.d. · Sassari</footer>
+</main>
+
+<script src="/js/qrcode.js"></script>
+<script>
+
+let CAUSALE = 'Quota Amico Fenix 2026/27', IMPORTO = 40;
+function disegnaQR() {
+  const eur = IMPORTO.toFixed(2);
+  $('impTit').textContent = IMPORTO + ' €';
+  $('impRiga').textContent = eur.replace('.', ',') + ' €';
+  try {
+    const epc = ['BCD','002','1','SCT','','FENIX SASSARI A.S.D.','IT06N0306909606100000164711','EUR' + eur,'','',CAUSALE].join('\n');
+    const qr = qrcode(0, 'M'); qr.addData(unescape(encodeURIComponent(epc)), 'Byte'); qr.make();
+    $('qr').innerHTML = qr.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+    $('qrbox').style.display = '';
+  } catch (e) { $('qrbox').style.display = 'none'; }
+}
+function mostraPagamento(nome) {
+  CAUSALE = ('Quota Amico Fenix 2026/27 - ' + nome).slice(0, 140);
+  $('causale').textContent = CAUSALE;
+  $('copiaCausale').dataset.copy = CAUSALE;
+  disegnaQR();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#importi button'); if (!b) return;
+  document.querySelectorAll('#importi button').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.v === 'altro') { $('altroBox').style.display = ''; $('altroVal').focus(); const v = parseInt($('altroVal').value, 10); if (v >= 40) { IMPORTO = v; disegnaQR(); } return; }
+  $('altroBox').style.display = 'none'; IMPORTO = parseInt(b.dataset.v, 10); disegnaQR();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'altroVal') return;
+  const v = parseInt(e.target.value, 10);
+  if (v >= 40 && v <= 5000) { IMPORTO = v; disegnaQR(); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copia'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiato ✔'; }
+  catch (_) { b.textContent = 'Copia manuale'; }
+  setTimeout(() => b.textContent = 'Copia', 2000);
+});
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfZMicBJJ6AYvK4tzb9GTwZmGZqL5Wlu7KbXUzqTH-IYh_W3w/formResponse';
+const CF_RE = /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/;
+const $ = id => document.getElementById(id);
+const form = $('modulo');
+
+['cf','gencf'].forEach(id => $(id).addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/\s/g,''); }));
+form.addEventListener('input', e => { e.target.classList.remove('bad'); const c = e.target.closest('.check'); if (c) c.classList.remove('bad'); });
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const errori = [];
+  form.querySelectorAll('input[required]').forEach(i => {
+    if (!i.value.trim()) { i.classList.add('bad'); errori.push('campi'); }
+  });
+  if ($('cf').value && !CF_RE.test($('cf').value)) { $('cf').classList.add('bad'); errori.push('Il codice fiscale non sembra corretto.'); }
+  if ($('gencf').value && !CF_RE.test($('gencf').value)) { $('gencf').classList.add('bad'); errori.push('Il codice fiscale del genitore non sembra corretto.'); }
+  if ($('email').value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value)) { $('email').classList.add('bad'); errori.push('L\'email non sembra corretta.'); }
+  if ($('nascita').value) {
+    const n = new Date($('nascita').value), oggi = new Date();
+    let eta = oggi.getFullYear() - n.getFullYear(); if (oggi < new Date(oggi.getFullYear(), n.getMonth(), n.getDate())) eta--;
+    if (eta < 18 && (!$('gen').value.trim() || !$('gencf').value.trim())) {
+      $('gen').classList.add('bad'); $('gencf').classList.add('bad');
+      errori.push('Per i minorenni servono nome e codice fiscale del genitore o tutore.');
+    }
+  }
+  if (!$('statuto').checked) { $('c-statuto').classList.add('bad'); errori.push('Serve l\'accettazione dello Statuto.'); }
+  if (!$('privacy').checked) { $('c-privacy').classList.add('bad'); errori.push('Serve il consenso privacy.'); }
+
+  if (errori.length) {
+    const msg = [...new Set(errori.map(x => x === 'campi' ? 'Compila i campi obbligatori evidenziati.' : x))];
+    $('errori').innerHTML = msg.join('<br>');
+    const primo = form.querySelector('.bad'); if (primo) primo.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  $('errori').textContent = '';
+
+  const dati = new URLSearchParams(new FormData(form));
+  const [a, m, g] = $('nascita').value.split('-');
+  dati.append('entry.1600368707_year', a);
+  dati.append('entry.1600368707_month', String(+m));
+  dati.append('entry.1600368707_day', String(+g));
+
+  const btn = $('invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
+  try {
+    await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: dati });
+    mostraPagamento(($('nome').value.trim() + ' ' + $('cognome').value.trim()).trim());
+    $('pagina').style.display = 'none'; $('grazie').style.display = 'block'; window.scrollTo(0, 0);
+  } catch (err) {
+    $('errori').textContent = 'Invio non riuscito: controlla la connessione e riprova.';
+    btn.disabled = false; btn.textContent = '🔥 Invia la richiesta';
+  }
+});
+
+</script>
+</body>
+</html>

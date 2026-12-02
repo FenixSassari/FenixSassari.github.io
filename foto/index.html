@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carica le tue foto · Fenix Sassari a.s.d.</title>
+<meta name="description" content="Carica le foto e i video della festa Fenix Sassari a.s.d.">
+<meta name="theme-color" content="#101a1a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Carica le tue foto · Fenix Sassari">
+<meta property="og:image" content="https://fenixsassari.it/img/icon-512.png">
+<style>
+  :root{--bg:#101a1a;--verde:#296d6a;--arancio:#ed701b;--giallo:#f7aa14;--muted:#b9c8c6;--err:#ff8a7a;--ok:#7ee08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;
+    background:radial-gradient(120% 50% at 50% 0%,rgba(41,109,106,.55),transparent 60%),var(--bg);
+    min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 16px 48px;display:flex;justify-content:center}
+  main{width:100%;max-width:460px;text-align:center}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:22px;text-align:left}
+  .top img{width:44px}
+  .top a{color:var(--muted);text-decoration:none;font-size:.9rem}
+  h1{font-size:1.9rem;font-weight:800;text-transform:uppercase;line-height:1.05}
+  h1 span{color:var(--arancio)}
+  p.sub{color:var(--muted);margin:8px 0 24px}
+  label.campo{display:block;text-align:left;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+  input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.06);color:#fff;font-size:1rem;margin-bottom:18px}
+  .scegli{display:block;padding:24px;border-radius:18px;background:linear-gradient(135deg,var(--arancio),#d95a10);
+    font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .scegli small{display:block;font-weight:500;font-size:.85rem;opacity:.9;margin-top:4px}
+  .scegli.off{opacity:.5;pointer-events:none}
+  input[type=file]{display:none}
+  #lista{margin-top:20px;text-align:left}
+  .riga{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:8px;font-size:.9rem}
+  .riga .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ok{color:var(--ok)}.err{color:var(--err)}.wait{color:var(--giallo)}
+  #esito{margin-top:18px;font-weight:700;font-size:1.05rem}
+  .nota{margin-top:26px;font-size:.78rem;color:var(--muted);line-height:1.5}
+  .soci{display:inline-block;margin-top:26px;color:var(--arancio);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/img/logo.png" alt="Fenix Sassari"><a href="/">← fenixsassari.it</a></div>
+  <h1>Carica le tue <span>foto</span></h1>
+  <p class="sub">Grazie per condividere la festa con noi! 🔥🏀</p>
+
+  <label class="campo" for="autore">Il tuo nome (facoltativo)</label>
+  <input type="text" id="autore" maxlength="40" placeholder="Es. Giulia R.">
+
+  <label class="scegli" id="btn" for="file">📷 Scegli foto o video
+    <small>Puoi selezionarne tante insieme</small>
+  </label>
+  <input type="file" id="file" accept="image/*,video/*" multiple>
+
+  <div id="lista"></div>
+  <div id="esito"></div>
+
+  <p class="nota">Le foto vengono salvate nell'archivio di Fenix Sassari a.s.d. e potranno essere pubblicate sui canali della società.
+    Caricando confermi di avere il consenso delle persone ritratte. Video: max 35 MB ciascuno.</p>
+  <a class="soci" href="/soci/">Diventa Amico Fenix →</a>
+</main>
+<script>
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbz_Gf9SBH36EjMduaMqrA7Gws27cYEAY9SXjYZYNxUNm5BT5C_ItcKjN6JVP6_qg-x8ww/exec';
+  const MAX = 35 * 1024 * 1024;
+  const input = document.getElementById('file');
+  const btn = document.getElementById('btn');
+  const lista = document.getElementById('lista');
+  const esito = document.getElementById('esito');
+
+  input.addEventListener('change', async () => {
+    const files = Array.from(input.files);
+    if (!files.length) return;
+    esito.textContent = ''; btn.classList.add('off');
+    const autore = document.getElementById('autore').value;
+    let ok = 0, ko = 0;
+    for (const f of files) {
+      const riga = document.createElement('div'); riga.className = 'riga';
+      riga.innerHTML = '<span class="n"></span><span class="wait">⏳</span>';
+      riga.querySelector('.n').textContent = f.name;
+      lista.prepend(riga);
+      const stato = riga.lastChild;
+      if (f.size > MAX) { stato.textContent = 'troppo grande'; stato.className = 'err'; ko++; continue; }
+      try {
+        const dati = await leggi(f);
+        const r = await fetch(URL_SCRIPT, {
+          method: 'POST', credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ nome: f.name, tipo: f.type || 'image/jpeg', dati, autore })
+        });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.errore || 'errore');
+        stato.textContent = '✔'; stato.className = 'ok'; ok++;
+      } catch (e) {
+        stato.textContent = 'errore'; stato.className = 'err'; ko++;
+      }
+    }
+    esito.textContent = ko ? `Caricati ${ok}, non riusciti ${ko}. Riprova con quelli mancanti.` : `Fatto! ${ok} file caricati. Grazie! 🙌`;
+    esito.className = ko ? 'err' : 'ok';
+    input.value = ''; btn.classList.remove('off');
+  });
+
+  function leggi(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+</script>
+</body>
+</html>
