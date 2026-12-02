@@ -15,7 +15,10 @@
 <meta property="og:title" content="Fenix Sassari a.s.d.">
 <meta property="og:description" content="Carica le foto della festa e diventa Amico Fenix.">
 <meta property="og:image" content="https://fenixsassari.it/img/icon-512.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/outfit.css">
 <style>
+  button,input,select,textarea{font-family:inherit}
   :root{
     --bg:#101a1a; --bg2:#163d3d; --verde:#296d6a; --arancio:#ed701b;
     --giallo:#f7aa14; --bianco:#fff; --muted:#b9c8c6;
@@ -23,7 +26,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--bianco);
     background:
       radial-gradient(120% 70% at 50% 0%, rgba(41,109,106,.55) 0%, transparent 60%),
