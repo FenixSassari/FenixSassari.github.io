@@ -135,7 +135,7 @@
         </div>
         <label class="f" for="cf">Codice fiscale <b>*</b></label>
         <input type="text" id="cf" name="entry.806137606" maxlength="16" autocapitalize="characters" required>
-        <p class="help" style="margin-top:-6px">Data e luogo di nascita li ricaviamo dal codice fiscale.</p>
+        <p class="help" id="cfInfo" style="margin-top:-6px">Data e luogo di nascita li ricaviamo dal codice fiscale.</p>
         <label class="f" for="indirizzo">Residenza <b>*</b></label>
         <input type="text" id="indirizzo" name="entry.2102795451" autocomplete="street-address" placeholder="Via e numero, comune" required>
         <div class="row">
@@ -168,7 +168,7 @@
 
       <fieldset>
         <label class="check" id="c-ok"><input type="checkbox" id="ok">
-          <span>Chiedo di diventare socio/a di Fenix Sassari a.s.d., accetto lo Statuto e il trattamento dei dati per le finalità associative (<a href="#" id="apriPrivacy" style="color:var(--sabbia)">informativa</a>). <b style="color:var(--arancio)">*</b></span></label>
+          <span>Chiedo di diventare socio/a di Fenix Sassari a.s.d., accetto lo Statuto e il trattamento dei dati per le finalità associative (<a href="#" id="apriPrivacy" style="color:var(--giallo)">informativa</a>). <b style="color:var(--arancio)">*</b></span></label>
         <p id="privacyTxt" class="help" style="display:none">Titolare del trattamento: Fenix Sassari a.s.d., S.V. Monte Oro 36, Sassari. I dati sono usati solo per la tenuta del libro soci, la gestione del rapporto associativo e gli adempimenti di legge, e non sono ceduti a terzi. Puoi chiederne in ogni momento la consultazione, la modifica o la cancellazione scrivendo a fenixsassariasd@gmail.com.</p>
         <label class="check"><input type="checkbox" id="pubAlbo" checked>
           <span>Ok al mio nome nell'albo "Amici Fenix" e sulla maglietta</span></label>
@@ -212,6 +212,7 @@
 </main>
 
 <script src="/js/qrcode.js"></script>
+<script src="/js/comuni.js" defer></script>
 <script>
 
 let CAUSALE = 'Quota Amico Fenix 2026/27', IMPORTO = 40;
@@ -267,14 +268,28 @@ function infoCF(cf) {
   if (gg > 40) gg -= 40; if (!mm || gg < 1 || gg > 31) return null;
   const oggi = new Date(), yy = oggi.getFullYear() % 100; aa += aa > yy ? 1900 : 2000;
   let eta = oggi.getFullYear() - aa; if (oggi < new Date(oggi.getFullYear(), mm - 1, gg)) eta--;
-  return { a: aa, m: mm, g: gg, eta, luogo: cf.slice(11,15) };
+  return { a: aa, m: mm, g: gg, eta, luogo: cf[11] + num(cf.slice(12,15)) };
+}
+let COMUNI = null;
+function nomeLuogo(cod) {
+  if (!COMUNI && window.COMUNI_CF) { COMUNI = {}; window.COMUNI_CF.split(';').forEach(r => { const [n, p] = r.slice(4).split('|'); COMUNI[r.slice(0,4)] = p ? n + ' (' + p + ')' : n; }); }
+  return COMUNI && COMUNI[cod] || null;
+}
+function mostraCF() {
+  const i = infoCF($('cf').value), box = $('cfInfo');
+  $('minori').style.display = i && i.eta < 18 ? '' : 'none';
+  if (!$('cf').value) { box.textContent = 'Data e luogo di nascita li ricaviamo dal codice fiscale.'; box.style.color = ''; return; }
+  if (!i) { box.textContent = $('cf').value.length === 16 ? 'Il codice fiscale non sembra corretto.' : ''; box.style.color = 'var(--err)'; return; }
+  const l = nomeLuogo(i.luogo);
+  box.textContent = 'Nato/a il ' + String(i.g).padStart(2,'0') + '/' + String(i.m).padStart(2,'0') + '/' + i.a + (l ? ' a ' + l : '') + ' ✓';
+  box.style.color = 'var(--giallo)';
 }
 let alboToccato = false;
 $('albo').addEventListener('input', () => alboToccato = true);
 ['nome','cognome'].forEach(id => $(id).addEventListener('input', () => {
   if (!alboToccato) $('albo').value = ($('nome').value.trim() + ' ' + $('cognome').value.trim()).trim();
 }));
-$('cf').addEventListener('input', () => { const i = infoCF($('cf').value); $('minori').style.display = i && i.eta < 18 ? '' : 'none'; });
+$('cf').addEventListener('input', mostraCF);
 $('apriPrivacy').addEventListener('click', e => { e.preventDefault(); const p = $('privacyTxt'); p.style.display = p.style.display ? '' : 'none'; });
 
 form.addEventListener('submit', async e => {
@@ -304,7 +319,7 @@ form.addEventListener('submit', async e => {
   const dati = new URLSearchParams(new FormData(form));
   const foto = $('foto').checked;
   dati.set('entry.1907756801', $('albo').value.trim() || nomeCompleto);
-  dati.append('entry.272098233', 'Cod. catastale ' + info.luogo + ' (da CF)');
+  dati.append('entry.272098233', nomeLuogo(info.luogo) || ('Cod. catastale ' + info.luogo));
   dati.append('entry.726390871', $('indirizzo').value.trim());
   dati.append('entry.1600368707_year', info.a);
   dati.append('entry.1600368707_month', String(info.m));
