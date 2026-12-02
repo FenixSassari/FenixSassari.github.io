@@ -281,7 +281,7 @@ function mostraCF() {
   if (!$('cf').value) { box.textContent = 'Data e luogo di nascita li ricaviamo dal codice fiscale.'; box.style.color = ''; return; }
   if (!i) { box.textContent = $('cf').value.length === 16 ? 'Il codice fiscale non sembra corretto.' : ''; box.style.color = 'var(--err)'; return; }
   const l = nomeLuogo(i.luogo);
-  box.textContent = 'Nato/a il ' + String(i.g).padStart(2,'0') + '/' + String(i.m).padStart(2,'0') + '/' + i.a + (l ? ' a ' + l : '') + ' ✓';
+  box.textContent = 'Nato/a il ' + String(i.g).padStart(2,'0') + '/' + String(i.m).padStart(2,'0') + '/' + i.a + (l ? (i.luogo[0] === 'Z' ? ' in ' : ' a ') + l : '') + ' ✓';
   box.style.color = 'var(--giallo)';
 }
 let alboToccato = false;
