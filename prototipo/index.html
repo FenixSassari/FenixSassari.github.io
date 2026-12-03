@@ -38,9 +38,11 @@ h2 span{color:var(--ar)}
 .small{font-size:11px;letter-spacing:2px;color:var(--muted)}
 .teams{display:flex;align-items:center;justify-content:space-between;margin:16px 0 14px;gap:6px}
 .team{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:800;font-size:13px}
-.badge{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:#1d4d53;border:2px solid #3c6e73}
-.badge.fx{background:#fff;border-color:var(--ar);padding:6px}
-.badge.fx img{width:100%}
+.badge{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:#1d4d53;border:2px solid #3c6e73}
+.badge.fx{background:#fff;border-color:#fff;padding:7px}
+.badge.fx img{width:100%;height:100%;object-fit:contain}
+.lg{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;vertical-align:middle;margin-right:8px}
+.sc .lg{width:30px;height:30px}
 .vs{font-family:Orbitron,monospace;font-weight:900;font-size:26px;color:var(--led);text-shadow:0 0 14px rgba(255,90,31,.75)}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .count b{display:block;font-family:Orbitron,monospace;font-size:32px;color:var(--led);text-shadow:0 0 12px rgba(255,90,31,.6)}
@@ -340,11 +342,16 @@ const D = {
       {g:5,c:'Fenix',o:'Olmedo',futura:'Gio 3/12 · 20:45'}
     ]}
 };
+const LOGHI = {'S.A.P.':'sap','Astro':'astro','Dinamo Lab':'dinamo-lab','Settimo':'settimo','Su Planu':'su-planu','Antonianum':'antonianum','Elmas':'elmas','Mercede':'mercede',
+  'Nuoro':'nuoro','Shardana':'shardana','Olmedo':'olmedo','Nova':'nova','Masters':'masters','Team SS':'team-ss','Team Sassari':'team-ss','Virtus Olbia':'virtus-olbia','Macomer':'macomer','MBA':'mba','Arzachena':'arzachena','Olimpia Olbia':'olimpia-olbia','Ghilarza':'ghilarza','Demones':'demones',
+  'Corbis':'corbis','Onda Basket':'onda','Sportissi':'sportissi','80&co Ozieri':'80co','Cmb Porto Torres':'cmb','Ploaghe':'ploaghe','Npa Alghero':'npa'};
+const logo = n => n === 'Fenix' ? '/img/logo.png' : (LOGHI[n] ? `/prototipo/img/loghi/${LOGHI[n]}.png` : null);
+const mini = n => logo(n) ? `<img class="lg" src="${logo(n)}" alt="">` : '';
 let T = 'bf', S = 'home';
 const $ = s => document.querySelector(s);
 const img = n => `/prototipo/img/${n}.jpg`;
 
-function badge(nome, sigla){ return nome === 'Fenix' ? '<div class="badge fx"><img src="/img/logo.png" alt=""></div>' : `<div class="badge">${sigla || nome.slice(0,3).toUpperCase()}</div>`; }
+function badge(nome, sigla){ const u = logo(nome); return u ? `<div class="badge fx"><img src="${u}" alt=""></div>` : `<div class="badge">${sigla || nome.slice(0,3).toUpperCase()}</div>`; }
 
 function tabellone(anim){
   const d = D[T], n = d.next, b = $('#board');
@@ -356,7 +363,7 @@ function tabellone(anim){
   $('#t-last').innerHTML = `<div class="kicker">Ultimo risultato</div><div class="big ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="sub">${l.testo} · ${v?'vinta':'persa'}</div>`;
   const pos = d.cl.findIndex(r => r[0] === 'Fenix') + 1;
   $('#t-cl').innerHTML = `<div class="kicker">Classifica</div><div class="big">${pos}°</div><div class="sub">${d.cl[pos-1][1]} punti · tocca per vederla</div>`;
-  $('#classifica').innerHTML = d.cl.map((r,i) => `<div class="${r[0]==='Fenix'?'me':''}"><span>${i+1}. ${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('#classifica').innerHTML = d.cl.map((r,i) => `<div class="${r[0]==='Fenix'?'me':''}"><span>${i+1}. ${mini(r[0])}${r[0]}</span><b>${r[1]}</b></div>`).join('');
   tick();
 }
 function tick(){
@@ -372,8 +379,8 @@ function cd(q){ const ms = new Date(q) - new Date(); if (ms <= 0) return ms > -2
 function home(){
   const ord = Object.keys(D).sort((a,b) => new Date(D[a].next.quando) - new Date(D[b].next.quando));
   $('#ticker').textContent = ord.map(k => `${D[k].next.dove.split(' · ').slice(0,2).join(' ')} · ${D[k].next.casa.toUpperCase()} – ${D[k].next.ospite.toUpperCase()}`).join('     ●     ') + '     ●     FORZA FENIX';
-  $('#minis').innerHTML = ord.map(k => { const n = D[k].next; return `<button class="mini" data-t="${k}"><div class="m1"><span>${D[k].nome.toUpperCase()}</span><span style="color:var(--ar)">●</span></div><div class="m2">${n.casa} – ${n.ospite}</div><div class="m3" data-q="${n.quando}">${cd(n.quando)}</div><div class="m4">${n.dove}</div></button>`; }).join('');
-  $('#res').innerHTML = ['bf','dr2','uisp'].map(k => { const l = D[k].last, v = l.noi > l.loro; return `<button data-t="${k}"><div class="k">${k==='bf'?'SERIE B F':k.toUpperCase()}</div><div class="n ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="t">${l.testo.replace('Fenix','').replace('–','').trim()}</div></button>`; }).join('');
+  $('#minis').innerHTML = ord.map(k => { const n = D[k].next; return `<button class="mini" data-t="${k}"><div class="m1"><span>${D[k].nome.toUpperCase()}</span><span style="color:var(--ar)">●</span></div><div class="m2">${mini(n.casa)}${n.casa} – ${mini(n.ospite)}${n.ospite}</div><div class="m3" data-q="${n.quando}">${cd(n.quando)}</div><div class="m4">${n.dove}</div></button>`; }).join('');
+  $('#res').innerHTML = ['bf','dr2','uisp'].map(k => { const l = D[k].last, v = l.noi > l.loro; return `<button data-t="${k}"><div class="k">${k==='bf'?'SERIE B F':k.toUpperCase()}</div><div class="n ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="t">${mini(l.testo.replace('Fenix','').replace('–','').trim())}${l.testo.replace('Fenix','').replace('–','').trim()}</div></button>`; }).join('');
   document.querySelectorAll('#minis .mini').forEach(b => b.onclick = () => { squadra(b.dataset.t); vai('tab'); });
   document.querySelectorAll('#res button').forEach(b => b.onclick = () => { squadra(b.dataset.t); vai('dia'); });
   document.querySelectorAll('.stats b').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), da = n > 100 ? 1990 : 0; const f = t => { const k = Math.min((t-t0)/1200,1); b.textContent = Math.round(da + (n-da)*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -401,12 +408,12 @@ function diario(){
   $('#pages').innerHTML = d.gare.map(g => {
     let top, body;
     if (g.riposo){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><div class="sc">Turno di riposo</div>`; body = '<p class="note">Settimana di allenamento… e terzo tempo.</p>'; }
-    else if (g.rinviata){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><span class="esito r">RINVIATA</span><div class="sc">${g.c}</div><div class="sc lo">${g.o}</div>`; body = '<p class="note">Data da definire.</p>'; }
-    else if (g.futura){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g} · ${g.futura}</div><span class="esito r">DA GIOCARE</span><div class="sc">${g.c}</div><div class="sc lo">${g.o}</div>`; body = '<p class="note">Dopo la partita qui compaiono risultato, tabellino, foto e terzo tempo.</p>'; }
+    else if (g.rinviata){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><span class="esito r">RINVIATA</span><div class="sc"><span>${mini(g.c)}${g.c}</span></div><div class="sc"><span>${mini(g.o)}${g.o}</span></div>`; body = '<p class="note">Data da definire.</p>'; }
+    else if (g.futura){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g} · ${g.futura}</div><span class="esito r">DA GIOCARE</span><div class="sc"><span>${mini(g.c)}${g.c}</span></div><div class="sc"><span>${mini(g.o)}${g.o}</span></div>`; body = '<p class="note">Dopo la partita qui compaiono risultato, tabellino, foto e terzo tempo.</p>'; }
     else {
       const v = stato(g) === 'v';
       top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><span class="esito ${v?'':'p'}">${v?'VITTORIA':'SCONFITTA'}</span>
-        <div class="sc ${g.pc<g.po?'lo':''}"><span>${g.c}</span><b>${g.pc}</b></div><div class="sc ${g.po<g.pc?'lo':''}"><span>${g.o}</span><b>${g.po}</b></div>`;
+        <div class="sc ${g.pc<g.po?'lo':''}"><span>${mini(g.c)}${g.c}</span><b>${g.pc}</b></div><div class="sc ${g.po<g.pc?'lo':''}"><span>${mini(g.o)}${g.o}</span><b>${g.po}</b></div>`;
       body = g.top ? `<h4>MIGLIORI MARCATORI</h4>${g.top.map(t => `<div class="r"><span>${t[0]}</span><b>${t[1]}</b></div>`).join('')}<h4>TERZO TEMPO</h4><p class="note">${g.note}</p>` : '<p class="note">Qui il tabellino dal referto, le foto caricate dai tifosi e il racconto del terzo tempo.</p>';
     }
     return `<div class="page"><div class="sheet"><div class="top ${g.f?'foto':''}" ${g.f?`style="background-image:url(${img(g.f)})"`:''}>${top}</div><div class="body">${body}</div></div></div>`;
