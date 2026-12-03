@@ -75,6 +75,9 @@ h2 span{color:var(--ar)}
 .face .name{position:absolute;left:0;right:0;bottom:0;background:#fff;color:var(--bg);padding:6px 9px;text-align:left}
 .face .name small{display:block;font-size:10px;font-weight:600;letter-spacing:1px}
 .face .name b{font-size:15px;font-weight:900;letter-spacing:.5px}
+.face .in.sc{background:radial-gradient(120% 80% at 50% 20%,#0d3d43 0%,#0a1f21 70%)}
+.face .in.sc .fen{position:absolute;top:2%;left:-12%;width:124%;height:auto;opacity:.22}
+.face .in.sc img.pl{position:absolute;inset:6% 0 0 0;width:100%;height:94%;object-fit:cover;object-position:center top}
 .back{transform:rotateY(180deg)}
 .back .in{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px;text-align:center}
 .back .pts{font-family:Orbitron,monospace;font-size:40px;font-weight:900;color:var(--ar)}
@@ -333,7 +336,7 @@ const D = {
     next:{ casa:'Fenix', ospite:'Olmedo', sigla:'OLM', quando:'2026-12-03T20:45:00+01:00', dove:'Gio 3/12 · 20:45 · Palestra Alberghiero' },
     last:{ testo:'Onda Basket – Fenix', noi:44, loro:64 },
     cl:[['Corbis',8],['Shardana',6],['Masters',6],['Cmb Porto Torres',6],['Sportissi',6],['Ploaghe',6],['Onda Basket',6],['Npa Alghero',0],['80&co Ozieri',0],['Fenix',0],['Olmedo',0]],
-    gioc:[],
+    gioc:[['69','Carta','Paolo','carta',null,'sc']],
     gare:[
       {g:1,c:'Corbis',o:'Fenix',pc:66,po:27},
       {g:2,riposo:true},
@@ -392,11 +395,11 @@ function figurine(){
   const d = D[T];
   $('#fig-k').textContent = d.nome;
   const carte = d.gioc.map((g,i) => `<button class="card" aria-label="${g[2]} ${g[1]}"><div class="card-in">
-      <div class="face ${i%2?'pet':''}"><div class="in"><img src="${img(g[3])}" alt="" loading="lazy"><div class="num">${g[0]}</div><div class="name"><small>${g[2].toUpperCase()}</small><b>${g[1].toUpperCase()}</b></div></div></div>
-      <div class="face back ${i%2?'pet':''}"><div class="in"><div class="kicker">Punti in stagione</div><div class="pts">${g[4]}</div><p>#${g[0]} · ${g[2]} ${g[1]}<br>dai referti FIP</p></div></div>
+      <div class="face ${i%2?'pet':''}"><div class="in ${g[5]||''}">${g[5]==='sc' ? `<img class="fen" src="/img/fenice.svg" alt=""><img class="pl" src="/prototipo/img/${g[3]}.png" alt="" loading="lazy">` : `<img src="${img(g[3])}" alt="" loading="lazy">`}<div class="num">${g[0]}</div><div class="name"><small>${g[2].toUpperCase()}</small><b>${g[1].toUpperCase()}</b></div></div></div>
+      <div class="face back ${i%2?'pet':''}"><div class="in">${g[4]!=null ? `<div class="kicker">Punti in stagione</div><div class="pts">${g[4]}</div><p>#${g[0]} · ${g[2]} ${g[1]}<br>dai referti FIP</p>` : `<div class="kicker">${d.nome}</div><div class="pts">#${g[0]}</div><p>${g[2]} ${g[1]}<br>Statistiche in arrivo: in UISP non ci sono referti digitali</p>`}</div></div>
     </div></button>`).join('');
   const amico = `<a class="card" href="/soci" style="text-decoration:none"><div class="card-in"><div class="face amico"><div class="in"><b>LA TUA<br>FIGURINA</b><span>Diventa Amico Fenix ed entri nell'album dei soci</span></div></div></div></a>`;
-  $('#album').innerHTML = (d.gioc.length ? carte : '<p class="hint" style="grid-column:1/-1;margin:0 0 6px">Le figurine UISP arrivano con le foto della squadra.</p>') + amico;
+  $('#album').innerHTML = carte + amico;
   document.querySelectorAll('#album button.card').forEach(c => c.onclick = () => c.classList.toggle('on'));
 }
 
