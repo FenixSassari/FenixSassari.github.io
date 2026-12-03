@@ -345,7 +345,7 @@ const D = {
 const LOGHI = {'S.A.P.':'sap','Astro':'astro','Dinamo Lab':'dinamo-lab','Settimo':'settimo','Su Planu':'su-planu','Antonianum':'antonianum','Elmas':'elmas','Mercede':'mercede',
   'Nuoro':'nuoro','Shardana':'shardana','Olmedo':'olmedo','Nova':'nova','Masters':'masters','Team SS':'team-ss','Team Sassari':'team-ss','Virtus Olbia':'virtus-olbia','Macomer':'macomer','MBA':'mba','Arzachena':'arzachena','Olimpia Olbia':'olimpia-olbia','Ghilarza':'ghilarza','Demones':'demones',
   'Corbis':'corbis','Onda Basket':'onda','Sportissi':'sportissi','80&co Ozieri':'80co','Cmb Porto Torres':'cmb','Ploaghe':'ploaghe','Npa Alghero':'npa'};
-const logo = n => n === 'Fenix' ? '/img/logo.png' : (LOGHI[n] ? `/prototipo/img/loghi/${LOGHI[n]}.png` : null);
+const logo = n => n === 'Fenix' ? '/prototipo/img/loghi/fenix.png' : (LOGHI[n] ? `/prototipo/img/loghi/${LOGHI[n]}.png` : null);
 const mini = n => logo(n) ? `<img class="lg" src="${logo(n)}" alt="">` : '';
 let T = 'bf', S = 'home';
 const $ = s => document.querySelector(s);
