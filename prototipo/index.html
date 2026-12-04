@@ -264,7 +264,14 @@ nav .ball svg{width:26px;height:26px}
 header{padding:calc(6px + env(safe-area-inset-top)) 18px 6px}
 header img{height:26px}
 .app>header.home{position:absolute;top:0;left:0;right:0;z-index:5;pointer-events:none}
-header.home .kicker{display:none}
+.app>header.home{position:relative;pointer-events:auto}
+header.home img{display:none}
+header{gap:10px;min-height:30px}
+.avviso{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;text-decoration:none;color:var(--tq);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+header.home .avviso{justify-content:center}
+.avviso span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avviso i{flex:0 0 6px;height:6px;border-radius:50%;background:var(--ar);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
 nav button,nav .nl{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--tq)}
 nav button.on{color:#fff}
 .close{border-color:var(--line);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
@@ -275,7 +282,7 @@ nav button.on{color:#fff}
 <div class="app">
   <header id="hd" class="home">
     <img src="/img/lettering.svg" alt="Fenix Sassari Basketball">
-    <span class="kicker">Prototipo</span>
+    <a class="avviso" id="avviso" href="/foto"><i></i><span>Lun 7/12 · Fenix Monday · festa dei soci</span></a>
   </header>
   <div class="chips hide" id="chips">
     <button class="chip on" data-t="bf">Serie B F</button>
