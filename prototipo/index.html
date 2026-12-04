@@ -503,8 +503,9 @@ function figurine(){
       <div class="face back"><div class="in"><div class="kicker">${d.nome}</div>${media(g)!=null ? `<small class="lab">MEDIA PUNTI</small><div class="pts">${media(g)}</div><p>${g[6]} ${g[6]==1?'partita':'partite'} a referto · ${g[4]} punti</p>` : `<small class="lab">MEDIA PUNTI</small><div class="pts">–</div><p>Non ancora a referto</p>`}${g[7]||g[8] ? `<p class="meta">${[g[7], g[8] ? (g[8]==1 ? '1ª stagione' : g[8]+' stagioni') + ' Fenix' : ''].filter(Boolean).join(' · ')}</p>` : ''}<div class="bk"><b>${g[0]||''}</b><span>${g[1].toUpperCase()}</span></div></div></div>
     </div></button>`;
   const segreta = num => `<div class="card locked segreta"><div class="card-in"><div class="face"><div class="in">${sil}<div class="qm">?</div>${num ? `<div class="num">${num}</div>` : ''}<div class="name"><small>TOP SECRET</small><b>IN ARRIVO</b></div></div></div></div></div>`;
+  const ini = g => [g[2], g[1]].filter(Boolean).map(x => x.trim()[0].toUpperCase() + '.').join(' ');
   const indizi = g => `<button class="card locked fig2" aria-label="Figurina bloccata"><div class="card-in">
-      <div class="face"><div class="in">${sil}${lock}${g[0] ? `<div class="num">${g[0]}</div>` : ''}<div class="name"><small>${g[2] ? g[2].toUpperCase() : ''}</small><b>${g[1].toUpperCase()}</b></div></div></div>
+      <div class="face"><div class="in">${sil}${lock}${g[0] ? `<div class="num">${g[0]}</div>` : ''}<div class="name"><small>CHI SARÀ?</small><b>${ini(g)}</b></div></div></div>
       <div class="face back"><div class="in"><div class="kicker">Indizi</div>
         ${g[7] ? `<div class="ind"><small>RUOLO</small><b>${g[7]}</b></div>` : ''}
         ${g[8] ? `<div class="ind"><small>STAGIONI FENIX</small><b>${g[8]}</b></div>` : ''}
