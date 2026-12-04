@@ -1,0 +1,51 @@
+/* Stile "tessera Amico Fenix" – sovrascrive gli stili delle pagine.
+   Per tornare indietro: togliere il <link> a questo file (backup in /_backup/pre-tessera-2026-12-04/). */
+:root{--bg:#071518;--bg2:#0b2a2e;--verde:#0b474d;--tq:#3fb8b0;--muted:#8fa9a8;--line:#16383c;--campo:#e9eeee}
+html{background:#030708}
+body,button,input,select,textarea{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
+body{background:
+  linear-gradient(200deg,rgba(64,190,200,.16) 0 22%,transparent 22.1%),
+  linear-gradient(160deg,transparent 0 62%,rgba(40,140,150,.12) 62.1% 78%,transparent 78.1%),
+  linear-gradient(20deg,rgba(40,150,160,.14) 0 16%,transparent 16.1%),
+  radial-gradient(90% 60% at 85% 0%,#0e3a40 0%,#071417 50%,#030708 100%) fixed;
+  position:relative}
+body::before{content:"";position:fixed;left:50%;top:40px;width:340px;height:100vh;transform:translateX(-50%);
+  background:url(/img/fenice-linee.jpg) center top/contain no-repeat;mix-blend-mode:screen;opacity:.28;pointer-events:none;z-index:0;
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+main{position:relative;z-index:1}
+
+/* titoli e etichette */
+h1{font-weight:900;letter-spacing:.02em}
+h2,h3{font-weight:800}
+.kicker,legend,.sub,p.sub{letter-spacing:.25em}
+.kicker{color:var(--tq);font-weight:600}
+legend{color:var(--tq);font-size:.85rem;font-weight:600;letter-spacing:.3em}
+.sub,p.sub{text-transform:uppercase;font-size:.72rem;color:var(--tq);font-weight:600}
+label.f,label.campo{text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;font-weight:600;color:var(--tq)}
+.top a{letter-spacing:.15em;font-size:.75rem;text-transform:uppercase;color:var(--muted)}
+footer,.nota{color:var(--muted)}
+.prezzo{letter-spacing:.15em;text-transform:uppercase;font-size:.8rem}
+
+/* blocchi come la tessera */
+.card,.vantaggi,.paga,.check{background:rgba(5,14,16,.72);border-color:var(--line)}
+.card,.vantaggi,.paga{border:1px solid var(--line);box-shadow:none}
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date]{background:var(--campo);color:#0a1f21;border:0;color-scheme:light}
+input::placeholder{color:#7a8a8a;letter-spacing:.08em}
+.taglie span{background:rgba(5,14,16,.72);border-color:var(--line)}
+.importi button{background:rgba(5,14,16,.72);border-color:var(--line)}
+
+/* pulsanti home */
+.btn{border-radius:16px;box-shadow:none}
+.btn b{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:1.02rem}
+.btn small{letter-spacing:.02em}
+.btn.foto{background:var(--arancio,#ed701b)}
+.btn.soci{background:rgba(11,71,77,.7);border:1px solid #1d6168}
+.btn.dona{border-width:1px}
+.social a{background:rgba(5,14,16,.72);border-color:var(--line);letter-spacing:.15em;text-transform:uppercase;font-size:.75rem}
+.install{letter-spacing:.1em}
+
+/* pulsanti modulo */
+button:not(.copia):not(.importi button){box-shadow:none;letter-spacing:.15em;text-transform:uppercase;font-size:1rem}
+.scegli{box-shadow:none;background:var(--arancio,#ed701b)}
+.btn2,.copia{background:var(--verde)}
+.riga{border-color:var(--line)}
