@@ -499,49 +499,63 @@
      "Augias",
      "Chiara",
      "augias-c",
-     63
+     63,
+     null,
+     6
     ],
     [
      "6",
      "Campus",
      "Giorgia",
      null,
-     40
+     40,
+     null,
+     7
     ],
     [
      "7",
      "Loriga",
      "Gabriella",
      null,
-     128
+     128,
+     null,
+     6
     ],
     [
      "8",
      "Faggi",
      "Francesca",
      null,
-     40
+     40,
+     null,
+     6
     ],
     [
      "9",
      "Saba",
      "Camilla",
      null,
-     null
+     0,
+     null,
+     0
     ],
     [
      "10",
      "Martellini",
      "Tatiana",
      "martellini",
-     81
+     81,
+     null,
+     6
     ],
     [
      "12",
      "Usai",
      "Roberta",
      "usai",
-     72
+     72,
+     null,
+     7
     ],
     [
      "14",
@@ -556,42 +570,54 @@
      "Maccioni",
      "Ylenia",
      null,
-     24
+     24,
+     null,
+     5
     ],
     [
      "",
      "Chessa Colombino",
      "Isabel Cristina",
      null,
-     null
+     0,
+     null,
+     1
     ],
     [
      "23",
      "Ferrante",
      "Ilaria",
      null,
-     2
+     2,
+     null,
+     6
     ],
     [
      "24",
      "Augias",
      "Giorgia",
      null,
-     8
+     8,
+     null,
+     3
     ],
     [
      "25",
      "Marras",
      "Irene",
      "marras",
-     17
+     17,
+     null,
+     7
     ],
     [
      "22",
      "Delogu",
      "Sara",
      null,
-     5
+     5,
+     null,
+     3
     ],
     [
      "",
@@ -642,91 +668,117 @@
      "Terrosu",
      "Carlo",
      null,
-     6
+     6,
+     null,
+     3
     ],
     [
      "1",
      "Pisu",
      "Simone",
      null,
-     29
+     29,
+     null,
+     2
     ],
     [
      "6",
      "Ruiu",
      "Fabrizio",
      null,
-     7
+     7,
+     null,
+     5
     ],
     [
      "9",
      "Casu",
      "Paolo",
      null,
-     12
+     12,
+     null,
+     5
     ],
     [
      "19",
      "Lusso",
      "Nicola",
      null,
-     55
+     55,
+     null,
+     6
     ],
     [
      "20",
      "Curreli",
      "Gabriele",
      "curreli",
-     17
+     17,
+     null,
+     4
     ],
     [
      "33",
      "Idini",
      "Marco",
      "idini",
-     70
+     70,
+     null,
+     5
     ],
     [
      "45",
      "Pilo",
      "Mirko",
      "pilo",
-     149
+     149,
+     null,
+     6
     ],
     [
      "55",
      "Masia",
      "Paolo",
      "masia",
-     36
+     36,
+     null,
+     6
     ],
     [
      "69",
      "Milia",
      "Raimondo",
      null,
-     35
+     35,
+     null,
+     5
     ],
     [
      "91",
      "Fiori",
      "Andrea",
      "fiori",
-     15
+     15,
+     null,
+     4
     ],
     [
      "2",
      "Sini",
      "Carlo",
      null,
-     3
+     3,
+     null,
+     4
     ],
     [
      "13",
      "Olia",
      "Marco",
      null,
-     null
+     0,
+     null,
+     1
     ],
     [
      "",
@@ -757,42 +809,54 @@
      "Pischedda",
      "Giovanni",
      null,
-     16
+     16,
+     null,
+     1
     ],
     [
      "6",
      "Tosi",
      "Paolo",
      null,
-     18
+     18,
+     null,
+     1
     ],
     [
      "7",
      "Mura",
      "Andrea",
      null,
-     4
+     4,
+     null,
+     1
     ],
     [
      "8",
      "Congiatu",
      "Eraldo",
      null,
-     2
+     2,
+     null,
+     1
     ],
     [
      "9",
      "Mura",
      "Riccardo",
      null,
-     15
+     15,
+     null,
+     1
     ],
     [
      "12",
      "Cadoni",
      "Filippo",
      null,
-     0
+     0,
+     null,
+     1
     ],
     [
      "16",
@@ -800,28 +864,35 @@
      "Paolo",
      "carta",
      0,
-     "sc"
+     "sc",
+     1
     ],
     [
      "19",
      "Manconi",
      "Pietro",
      null,
-     0
+     0,
+     null,
+     1
     ],
     [
      "20",
      "Doro",
      "Carlo",
      null,
-     2
+     2,
+     null,
+     1
     ],
     [
      "24",
      "Simula",
      "Alberto",
      null,
-     10
+     10,
+     null,
+     1
     ],
     [
      "",
