@@ -260,7 +260,11 @@ nav button,nav .nl{gap:2px;padding:2px;min-width:56px}
 nav button svg,nav .nl svg{width:21px;height:21px}
 nav .ball{width:48px;height:48px;margin-top:-20px;box-shadow:0 6px 14px rgba(237,112,27,.45)}
 nav .ball svg{width:26px;height:26px}
-.screen{padding-bottom:84px}#s-home{padding-bottom:84px}
+.screen{padding-bottom:72px}#s-home{padding-bottom:72px}
+header{padding:calc(6px + env(safe-area-inset-top)) 18px 6px}
+header img{height:26px}
+.app>header.home{position:absolute;top:0;left:0;right:0;z-index:5;pointer-events:none}
+header.home .kicker{display:none}
 nav button,nav .nl{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--tq)}
 nav button.on{color:#fff}
 .close{border-color:var(--line);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
