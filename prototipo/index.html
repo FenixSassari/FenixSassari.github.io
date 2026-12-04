@@ -516,8 +516,7 @@ function figurine(){
   const stf = r.staff.map(x => bloccata('', '', x[1], x[0].toUpperCase())).join('');
   $('#album').innerHTML = `<div class="prog"><div><b>${sbl}</b> / ${tutti} sbloccate</div><div class="bar"><i style="width:${Math.round(sbl/tutti*100)}%"></i></div></div>
     <h3 class="sez">${r.tit}</h3><div class="grid3">${atl}</div>
-    <h3 class="sez">Staff</h3><div class="grid3">${stf}</div>
-    <a class="card amicob" href="/soci"><b>E la tua?</b><span>Diventa Amico Fenix: la tua figurina entra nell'album dei soci</span></a>`;
+    <h3 class="sez">Staff</h3><div class="grid3">${stf}</div>`;
   document.querySelectorAll('#album button.card').forEach(c => c.onclick = () => c.classList.toggle('on'));
   document.querySelectorAll('#album div.locked').forEach(c => c.onclick = () => { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); });
 }
