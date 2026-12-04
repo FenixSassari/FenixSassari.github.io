@@ -400,76 +400,13 @@ nav button.on{color:#fff}
 </div>
 
 <script>
-const D = {
-  bf: { nome:'Serie B femminile',
-    next:{ casa:'Fenix', ospite:'Mercede', sigla:'MER', quando:'2026-12-09T20:30:00+01:00', dove:'Mer 9/12 · 20:30 · Palazzetto di Uri' },
-    last:{ testo:'Elmas – Fenix', noi:62, loro:51 },
-    cl:[['Astro',14],['Antonianum',14],['Fenix',10],['Elmas',8],['Mercede',8],['S.A.P.',4],['Settimo',4],['Su Planu',2],['Dinamo Lab',0]],
-    gioc:[['10','Martellini','Tatiana','martellini',81],['3','Augias','Chiara','augias-c',63],['25','Marras','Irene','marras',17],['12','Usai','Roberta','usai',72]],
-    gare:[
-      {g:1,c:'S.A.P.',o:'Fenix',pc:51,po:80,f:'martellini'},
-      {g:2,c:'Fenix',o:'Astro',pc:43,po:71},
-      {g:3,c:'Dinamo Lab',o:'Fenix',pc:24,po:84,f:'augias-c'},
-      {g:4,c:'Fenix',o:'Settimo',pc:82,po:55,f:'usai'},
-      {g:5,c:'Su Planu',o:'Fenix',pc:28,po:67,f:'marras'},
-      {g:6,riposo:true},
-      {g:7,c:'Fenix',o:'Antonianum',pc:62,po:82},
-      {g:8,c:'Elmas',o:'Fenix',pc:51,po:62,f:'usai',top:[['Loriga',28],['Faggi',14],['Usai',9]],note:'Partita dura in trasferta, decisa nel primo quarto (17-24) e tenuta fino in fondo.'},
-      {g:9,c:'Fenix',o:'Mercede',futura:'Mer 9/12 · 20:30'}
-    ]},
-  dr2: { nome:'Promozione DR2',
-    next:{ casa:'Demones', ospite:'Fenix', sigla:'DEM', quando:'2026-12-05T18:00:00+01:00', dove:'Sab 5/12 · 18:00 · Palestra Murratzu, Ozieri' },
-    last:{ testo:'Fenix – Team Sassari', noi:68, loro:47 },
-    cl:[['Macomer',10],['Masters',10],['Fenix',10],['Arzachena',8],['Nuoro',8],['Virtus Olbia',6],['MBA',6],['Team SS',6],['Nova',4],['Olimpia Olbia',4],['Demones',4],['Shardana',2],['Ghilarza',2],['Olmedo',0]],
-    gioc:[['45','Pilo','Mirko','pilo',149],['33','Idini','Marco','idini',70],['55','Masia','Paolo','masia',36],['20','Curreli','Gabriele','curreli',17],['91','Fiori','Andrea','fiori',15]],
-    gare:[
-      {g:1,c:'Virtus Olbia',o:'Fenix',pc:81,po:86,f:'pilo'},
-      {g:2,c:'Fenix',o:'Macomer',pc:50,po:73},
-      {g:3,c:'MBA',o:'Fenix',rinviata:true},
-      {g:4,c:'Fenix',o:'Arzachena',pc:82,po:59,f:'masia'},
-      {g:5,c:'Fenix',o:'Olimpia Olbia',pc:69,po:60,f:'curreli'},
-      {g:6,c:'Fenix',o:'Ghilarza',pc:79,po:53,f:'fiori'},
-      {g:7,c:'Fenix',o:'Team Sassari',pc:68,po:47,f:'idini',top:[['Pisu',17],['Pilo',15],['Idini',11]],note:'Settima giornata a Uri: avanti dal primo quarto (28-21), allungo decisivo nel terzo.'},
-      {g:8,c:'Demones',o:'Fenix',futura:'Sab 5/12 · 18:00'}
-    ]},
-  uisp: { nome:'UISP maschile',
-    next:{ casa:'80&co Ozieri', ospite:'Fenix', sigla:'80C', quando:null, dove:'6ª andata · data da definire' },
-    last:{ testo:'Fenix – Olmedo', noi:67, loro:59 },
-    cl:[['Corbis',8],['Shardana',6],['Masters',6],['Cmb Porto Torres',6],['Sportissi',6],['Ploaghe',6],['Onda Basket',6],['Fenix',2],['Npa Alghero',0],['80&co Ozieri',0],['Olmedo',0]],
-    gioc:[['16','Carta','Paolo','carta',0,'sc']],
-    gare:[
-      {g:1,c:'Corbis',o:'Fenix',pc:66,po:27},
-      {g:2,riposo:true},
-      {g:3,c:'Fenix',o:'Masters',pc:43,po:93},
-      {g:4,c:'Onda Basket',o:'Fenix',pc:64,po:44},
-      {g:5,c:'Fenix',o:'Olmedo',pc:67,po:59,top:[['Tosi',18],['Pischedda',16],['Mura R.',15],['Simula',10],['Mura A.',4]],note:'Prima vittoria stagionale all\'Alberghiero: 48-22 all\'intervallo, poi l\'Olmedo rientra ma il vantaggio regge.'},
-      {g:6,c:'80&co Ozieri',o:'Fenix',futura:'data da definire'}
-    ]}
-};
+let D = null;
 const LOGHI = {'S.A.P.':'sap','Astro':'astro','Dinamo Lab':'dinamo-lab','Settimo':'settimo','Su Planu':'su-planu','Antonianum':'antonianum','Elmas':'elmas','Mercede':'mercede',
   'Nuoro':'nuoro','Shardana':'shardana','Olmedo':'olmedo','Nova':'nova','Masters':'masters','Team SS':'team-ss','Team Sassari':'team-ss','Virtus Olbia':'virtus-olbia','Macomer':'macomer','MBA':'mba','Arzachena':'arzachena','Olimpia Olbia':'olimpia-olbia','Ghilarza':'ghilarza','Demones':'demones',
   'Corbis':'corbis','Onda Basket':'onda','Sportissi':'sportissi','80&co Ozieri':'80co','Cmb Porto Torres':'cmb','Ploaghe':'ploaghe','Npa Alghero':'npa'};
 const logo = n => n === 'Fenix' ? '/prototipo/img/loghi/fenix.png' : (LOGHI[n] ? `/prototipo/img/loghi/${LOGHI[n]}.png` : null);
 const mini = n => logo(n) ? `<img class="lg" src="${logo(n)}" alt="">` : '';
-const ROSTER = {
-  bf: { tit:'Giocatrici', atleti:[
-    ['3','Augias','Chiara','augias-c',63],['6','Campus','Giorgia',null,40],['7','Loriga','Gabriella',null,128],['8','Faggi','Francesca',null,40],
-    ['9','Saba','Camilla',null,null],['10','Martellini','Tatiana','martellini',81],['12','Usai','Roberta','usai',72],['14','','',null,null,'segreta'],
-    ['18','Maccioni','Ylenia',null,24],['','Chessa Colombino','Isabel Cristina',null,null],['23','Ferrante','Ilaria',null,2],['24','Augias','Giorgia',null,8],
-    ['25','Marras','Irene','marras',17],['22','Delogu','Sara',null,5],['','Grandi Dioume','Aicha',null,null]],
-    staff:[['Allenatore','Cadoni','Gian Giorgio'],['Assistente allenatore','Carlini','Giovanni'],['Preparatore fisico','Paolella','Andrea'],['Accompagnatore','Casu','Paolo'],['Accompagnatore','Ruiu','Fabrizio'],['Accompagnatore','Sini','Carlo']] },
-  dr2: { tit:'Giocatori', atleti:[
-    ['0','Terrosu','Carlo',null,6],['1','Pisu','Simone',null,29],['6','Ruiu','Fabrizio',null,7],['9','Casu','Paolo',null,12],['19','Lusso','Nicola',null,55],
-    ['20','Curreli','Gabriele','curreli',17],['33','Idini','Marco','idini',70],['45','Pilo','Mirko','pilo',149],['55','Masia','Paolo','masia',36],
-    ['69','Milia','Raimondo',null,35],['91','Fiori','Andrea','fiori',15],['2','Sini','Carlo',null,3],['13','Olia','Marco',null,null],['','Aliadam','Noura',null,null]],
-    staff:[['Allenatore','Cadoni','Gian Giorgio'],['Preparatore fisico','Paolella','Andrea']] },
-  uisp: { tit:'Giocatori', atleti:[
-    ['2','Pischedda','Giovanni',null,16],['6','Tosi','Paolo',null,18],['7','Mura','Andrea',null,4],['8','Congiatu','Eraldo',null,2],['9','Mura','Riccardo',null,15],
-    ['12','Cadoni','Filippo',null,0],['16','Carta','Paolo','carta',0,'sc'],['19','Manconi','Pietro',null,0],['20','Doro','Carlo',null,2],['24','Simula','Alberto',null,10],
-    ['','Murgia','Antonio',null,null],['','Piu','Antonio',null,null],['','Sias','Gianluca',null,null],['','Casu','Paolo',null,null],['','Lai','Angelo Ignazio',null,null],
-    ['','Tedde','Giancarlo',null,null],['','Tommasini','Felipe',null,null]],
-    staff:[['Accompagnatore','Casu','Paolo'],['Accompagnatore','Ruiu','Fabrizio'],['Allenatore','Cercasi',null]] }
-};
+let ROSTER = null;
 let T = 'bf', S = 'home';
 const $ = s => document.querySelector(s);
 const img = n => `/prototipo/img/${n}.jpg`;
@@ -583,8 +520,11 @@ $('#t-last').onclick = () => vai('dia');
 $('#entraCampo').onclick = () => $('#campo').classList.add('on');
 $('#chiudi').onclick = () => $('#campo').classList.remove('on');
 document.querySelectorAll('#campo [data-go]').forEach(z => z.onclick = () => { if (z.dataset.t) squadra(z.dataset.t); vai(z.dataset.go); $('#campo').classList.remove('on'); });
-tabellone(false);
-home();
+fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
+  D=j.squadre; ROSTER=j.rose;
+  if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";}
+  tabellone(false); home();
+});
 </script>
 </body>
 </html>
