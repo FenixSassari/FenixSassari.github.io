@@ -215,7 +215,7 @@ body,.chip,.close,.ticker,nav button,nav .nl{font-family:Montserrat,"Helvetica N
  linear-gradient(20deg,rgba(40,150,160,.14) 0 16%,transparent 16.1%),
  radial-gradient(90% 60% at 85% 0%,#0e3a40 0%,#071417 50%,#030708 100%)}
 .app::before{content:"";position:absolute;left:50%;top:90px;width:300px;height:900px;transform:translateX(-50%);background:url(/prototipo/img/fenice-linee.jpg) center top/contain no-repeat;mix-blend-mode:screen;opacity:.35;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
-.app>*{position:relative}
+.app>header,.app>.chips,.app>main{position:relative}
 main{position:relative;flex:1}
 .kicker,.small,.sez,.mini .m1,.res .k,.gg small{color:var(--tq);letter-spacing:.3em;font-weight:600}
 .sez{font-size:12px}
@@ -255,7 +255,12 @@ h2{font-weight:900;letter-spacing:.02em}
 .esito{letter-spacing:.2em}
 .entra{background:rgba(11,71,77,.45);border:1px solid var(--line);color:#fff}
 .entra small{color:#c9dad8}
-nav{background:rgba(5,14,16,.9);border-color:var(--line)}
+nav{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(5,14,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav button,nav .nl{gap:2px;padding:2px;min-width:56px}
+nav button svg,nav .nl svg{width:21px;height:21px}
+nav .ball{width:48px;height:48px;margin-top:-20px;box-shadow:0 6px 14px rgba(237,112,27,.45)}
+nav .ball svg{width:26px;height:26px}
+.screen{padding-bottom:84px}#s-home{padding-bottom:84px}
 nav button,nav .nl{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--tq)}
 nav button.on{color:#fff}
 .close{border-color:var(--line);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
