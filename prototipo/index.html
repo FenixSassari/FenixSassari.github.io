@@ -78,6 +78,10 @@ h2 span{color:var(--ar)}
 .locked .face{background:linear-gradient(160deg,#8a6a3e,var(--sab) 50%,#8a6a3e)}
 .locked .face .in{background:radial-gradient(90% 70% at 50% 30%,#123a3f,#061518)}
 .locked .sil{position:absolute;left:12%;right:12%;bottom:16%;width:76%;fill:#0a1f21;filter:drop-shadow(0 0 6px rgba(237,112,27,.35))}
+.segreta .face{background:linear-gradient(160deg,#ed701b,#e8b977 50%,#ed701b);animation:glow 2.4s ease-in-out infinite}
+.segreta .sil{filter:drop-shadow(0 0 14px rgba(237,112,27,.8))}
+.segreta .qm{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-weight:900;font-size:72px;line-height:1;color:#ed701b;text-shadow:0 0 18px rgba(237,112,27,.7)}
+@keyframes glow{50%{filter:brightness(1.25)}}
 .locked .lk{position:absolute;left:50%;top:44%;width:30%;transform:translate(-50%,-50%);fill:#9aa;stroke:#9aa;stroke-width:2}
 .locked .lk path{fill:none}
 .locked .num{color:#5b7b7e!important;text-shadow:none!important}
@@ -357,16 +361,17 @@ const D = {
       {g:8,c:'Demones',o:'Fenix',futura:'Sab 5/12 · 18:00'}
     ]},
   uisp: { nome:'UISP maschile',
-    next:{ casa:'Fenix', ospite:'Olmedo', sigla:'OLM', quando:'2026-12-03T20:45:00+01:00', dove:'Gio 3/12 · 20:45 · Palestra Alberghiero' },
-    last:{ testo:'Onda Basket – Fenix', noi:44, loro:64 },
-    cl:[['Corbis',8],['Shardana',6],['Masters',6],['Cmb Porto Torres',6],['Sportissi',6],['Ploaghe',6],['Onda Basket',6],['Npa Alghero',0],['80&co Ozieri',0],['Fenix',0],['Olmedo',0]],
-    gioc:[['69','Carta','Paolo','carta',null,'sc']],
+    next:{ casa:'80&co Ozieri', ospite:'Fenix', sigla:'80C', quando:null, dove:'6ª andata · data da definire' },
+    last:{ testo:'Fenix – Olmedo', noi:67, loro:59 },
+    cl:[['Corbis',8],['Shardana',6],['Masters',6],['Cmb Porto Torres',6],['Sportissi',6],['Ploaghe',6],['Onda Basket',6],['Fenix',2],['Npa Alghero',0],['80&co Ozieri',0],['Olmedo',0]],
+    gioc:[['16','Carta','Paolo','carta',0,'sc']],
     gare:[
       {g:1,c:'Corbis',o:'Fenix',pc:66,po:27},
       {g:2,riposo:true},
       {g:3,c:'Fenix',o:'Masters',pc:43,po:93},
       {g:4,c:'Onda Basket',o:'Fenix',pc:64,po:44},
-      {g:5,c:'Fenix',o:'Olmedo',futura:'Gio 3/12 · 20:45'}
+      {g:5,c:'Fenix',o:'Olmedo',pc:67,po:59,top:[['Tosi',18],['Pischedda',16],['Mura R.',15],['Simula',10],['Mura A.',4]],note:'Prima vittoria stagionale all\'Alberghiero: 48-22 all\'intervallo, poi l\'Olmedo rientra ma il vantaggio regge.'},
+      {g:6,c:'80&co Ozieri',o:'Fenix',futura:'data da definire'}
     ]}
 };
 const LOGHI = {'S.A.P.':'sap','Astro':'astro','Dinamo Lab':'dinamo-lab','Settimo':'settimo','Su Planu':'su-planu','Antonianum':'antonianum','Elmas':'elmas','Mercede':'mercede',
@@ -377,20 +382,20 @@ const mini = n => logo(n) ? `<img class="lg" src="${logo(n)}" alt="">` : '';
 const ROSTER = {
   bf: { tit:'Giocatrici', atleti:[
     ['3','Augias','Chiara','augias-c',63],['6','Campus','Giorgia',null,40],['7','Loriga','Gabriella',null,128],['8','Faggi','Francesca',null,40],
-    ['9','Saba','Camilla',null,null],['10','Martellini','Tatiana','martellini',81],['12','Usai','Roberta','usai',72],['14','Barzola','Maribel',null,null],
-    ['18','Maccioni','Ylenia',null,24],['22','Chessa Colombino','Isabel Cristina',null,null],['23','Ferrante','Ilaria',null,2],['24','Augias','Giorgia',null,8],
-    ['25','Marras','Irene','marras',17],['','Delogu','Sara',null,5],['','Grandi Dioume','Aicha',null,null]],
+    ['9','Saba','Camilla',null,null],['10','Martellini','Tatiana','martellini',81],['12','Usai','Roberta','usai',72],['14','Barzola','Maribel',null,null,'segreta'],
+    ['18','Maccioni','Ylenia',null,24],['','Chessa Colombino','Isabel Cristina',null,null],['23','Ferrante','Ilaria',null,2],['24','Augias','Giorgia',null,8],
+    ['25','Marras','Irene','marras',17],['22','Delogu','Sara',null,5],['','Grandi Dioume','Aicha',null,null]],
     staff:[['Allenatore','Cadoni','Gian Giorgio'],['Assistente allenatore','Carlini','Giovanni'],['Preparatore fisico','Paolella','Andrea'],['Accompagnatore','Casu','Paolo'],['Accompagnatore','Ruiu','Fabrizio'],['Accompagnatore','Sini','Carlo']] },
   dr2: { tit:'Giocatori', atleti:[
     ['0','Terrosu','Carlo',null,6],['1','Pisu','Simone',null,29],['6','Ruiu','Fabrizio',null,7],['9','Casu','Paolo',null,12],['19','Lusso','Nicola',null,55],
     ['20','Curreli','Gabriele','curreli',17],['33','Idini','Marco','idini',70],['45','Pilo','Mirko','pilo',149],['55','Masia','Paolo','masia',36],
-    ['69','Milia','Raimondo',null,35],['91','Fiori','Andrea','fiori',15],['','Sini','Carlo',null,3],['','Olia','Marco',null,null],['','Aliadam','Noura',null,null]],
+    ['69','Milia','Raimondo',null,35],['91','Fiori','Andrea','fiori',15],['2','Sini','Carlo',null,3],['13','Olia','Marco',null,null],['','Aliadam','Noura',null,null]],
     staff:[['Allenatore','Cadoni','Gian Giorgio'],['Preparatore fisico','Paolella','Andrea']] },
   uisp: { tit:'Giocatori', atleti:[
-    ['1','Murgia','Antonio',null,null],['17','Piu','Antonio',null,null],['33','Manconi','Pietro',null,null],['45','Sias','Gianluca',null,null],
-    ['69','Carta','Paolo','carta',null,'sc'],['','Cadoni','Filippo',null,null],['','Casu','Paolo',null,null],['','Lai','Angelo Ignazio',null,null],
-    ['','Pischedda','Giovanni',null,null],['','Simula','Alberto',null,null],['','Tedde','Giancarlo',null,null],['','Tommasini','Felipe',null,null],
-    ['','Tosi','Paolo',null,null],['','Doro','Carlo',null,null],['','Congiatu','Eraldo',null,null],['','Mura','Riccardo',null,null],['','Mura','Andrea',null,null]],
+    ['2','Pischedda','Giovanni',null,16],['6','Tosi','Paolo',null,18],['7','Mura','Andrea',null,4],['8','Congiatu','Eraldo',null,2],['9','Mura','Riccardo',null,15],
+    ['12','Cadoni','Filippo',null,0],['16','Carta','Paolo','carta',0,'sc'],['19','Manconi','Pietro',null,0],['20','Doro','Carlo',null,2],['24','Simula','Alberto',null,10],
+    ['','Murgia','Antonio',null,null],['','Piu','Antonio',null,null],['','Sias','Gianluca',null,null],['','Casu','Paolo',null,null],['','Lai','Angelo Ignazio',null,null],
+    ['','Tedde','Giancarlo',null,null],['','Tommasini','Felipe',null,null]],
     staff:[['Accompagnatore','Casu','Paolo'],['Accompagnatore','Ruiu','Fabrizio'],['Allenatore','Cercasi',null]] }
 };
 let T = 'bf', S = 'home';
@@ -414,6 +419,7 @@ function tabellone(anim){
 }
 function tick(){
   const el = $('#cd'); if (!el) return;
+  if (!D[T].next.quando) { el.innerHTML = '<div class="live" style="color:var(--sab)">DATA DA DEFINIRE</div>'; return; }
   const ms = new Date(D[T].next.quando) - new Date();
   if (ms <= 0 && ms > -2*3600e3) { el.innerHTML = '<div class="live">● IN CAMPO ORA</div>'; return; }
   if (ms <= 0) { el.innerHTML = '<div class="live" style="color:var(--sab)">IN ATTESA DEL RISULTATO</div>'; return; }
@@ -421,9 +427,10 @@ function tick(){
   el.innerHTML = `<div class="count"><div><b>${p(Math.floor(s/86400))}</b><small>GIORNI</small></div><div><b>${p(Math.floor(s%86400/3600))}</b><small>ORE</small></div><div><b>${p(Math.floor(s%3600/60))}</b><small>MIN</small></div><div><b>${p(s%60)}</b><small>SEC</small></div></div>`;
 }
 setInterval(tick, 1000);
-function cd(q){ const ms = new Date(q) - new Date(); if (ms <= 0) return ms > -2*3600e3 ? '● IN CAMPO ORA' : 'IN ATTESA DEL RISULTATO'; const s = Math.floor(ms/1000), p = x => String(x).padStart(2,'0'); return `${Math.floor(s/86400)}g ${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`; }
+function cd(q){ if (!q || q==='null') return 'DATA DA DEFINIRE'; const ms = new Date(q) - new Date(); if (ms <= 0) return ms > -2*3600e3 ? '● IN CAMPO ORA' : 'IN ATTESA DEL RISULTATO'; const s = Math.floor(ms/1000), p = x => String(x).padStart(2,'0'); return `${Math.floor(s/86400)}g ${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`; }
 function home(){
-  const ord = Object.keys(D).sort((a,b) => new Date(D[a].next.quando) - new Date(D[b].next.quando));
+  const qt = k => D[k].next.quando ? new Date(D[k].next.quando).getTime() : Infinity;
+  const ord = Object.keys(D).sort((a,b) => qt(a) - qt(b));
   $('#ticker').textContent = ord.map(k => `${D[k].next.dove.split(' · ').slice(0,2).join(' ')} · ${D[k].next.casa.toUpperCase()} – ${D[k].next.ospite.toUpperCase()}`).join('     ●     ') + '     ●     FORZA FENIX';
   $('#minis').innerHTML = ord.map(k => { const n = D[k].next; return `<button class="mini" data-t="${k}"><div class="m1"><span>${D[k].nome.toUpperCase()}</span><span style="color:var(--ar)">●</span></div><div class="m2">${mini(n.casa)}${n.casa} – ${mini(n.ospite)}${n.ospite}</div><div class="m3" data-q="${n.quando}">${cd(n.quando)}</div><div class="m4">${n.dove}</div></button>`; }).join('');
   $('#res').innerHTML = ['bf','dr2','uisp'].map(k => { const l = D[k].last, v = l.noi > l.loro; return `<button data-t="${k}"><div class="k">${k==='bf'?'SERIE B F':k.toUpperCase()}</div><div class="n ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="t">${mini(l.testo.replace('Fenix','').replace('–','').trim())}${l.testo.replace('Fenix','').replace('–','').trim()}</div></button>`; }).join('');
@@ -446,7 +453,8 @@ function figurine(){
       <div class="face ${i%2?'pet':''}"><div class="in ${g[5]||''}">${g[5]==='sc' ? `<img class="fen" src="/img/fenice.svg" alt=""><img class="pl" src="/prototipo/img/${g[3]}.png" alt="" loading="lazy">` : `<img src="${img(g[3])}" alt="" loading="lazy">`}${g[0] ? `<div class="num">${g[0]}</div>` : ''}<div class="name"><small>${g[2].toUpperCase()}</small><b>${g[1].toUpperCase()}</b></div></div></div>
       <div class="face back ${i%2?'pet':''}"><div class="in">${g[4]!=null ? `<div class="kicker">Punti</div><div class="pts">${g[4]}</div><p>in stagione<br>dai referti FIP</p>` : `<div class="kicker">${d.nome}</div><div class="pts">#${g[0]}</div><p>Statistiche in arrivo</p>`}</div></div>
     </div></button>`;
-  const atl = r.atleti.map((g,i) => g[3] ? aperta(g,i) : bloccata(g[0], g[2], g[1])).join('');
+  const segreta = num => `<div class="card locked segreta"><div class="card-in"><div class="face"><div class="in">${sil}<div class="qm">?</div>${num ? `<div class="num">${num}</div>` : ''}<div class="name"><small>TOP SECRET</small><b>IN ARRIVO</b></div></div></div></div></div>`;
+  const atl = r.atleti.map((g,i) => g[5]==='segreta' ? segreta(g[0]) : g[3] ? aperta(g,i) : bloccata(g[0], g[2], g[1])).join('');
   const stf = r.staff.map(x => bloccata('', '', x[1], x[0].toUpperCase())).join('');
   $('#album').innerHTML = `<div class="prog"><div><b>${sbl}</b> / ${tutti} sbloccate</div><div class="bar"><i style="width:${Math.round(sbl/tutti*100)}%"></i></div></div>
     <h3 class="sez">${r.tit}</h3><div class="grid3">${atl}</div>
