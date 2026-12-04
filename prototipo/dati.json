@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04T13:35:00+01:00",
+ "aggiornato": "2026-12-04T16:45:00+01:00",
  "avviso": {
   "testo": "Lun 7/12 · Fenix Monday · festa degli Amici Fenix",
   "link": "/foto"
@@ -159,7 +159,7 @@
        9
       ]
      ],
-     "note": "Partita dura in trasferta, decisa nel primo quarto (17-24) e tenuta fino in fondo."
+     "note": "Parziali 17-24, 13-13, 8-11, 13-14 · in trasferta a Elmas"
     },
     {
      "g": 9,
@@ -345,7 +345,7 @@
        11
       ]
      ],
-     "note": "Settima giornata a Uri: avanti dal primo quarto (28-21), allungo decisivo nel terzo."
+     "note": "Parziali 28-21, 11-7, 18-7, 11-12 · Palazzetto di Uri"
     },
     {
      "g": 8,
@@ -361,8 +361,8 @@
     "casa": "80&co Ozieri",
     "ospite": "Fenix",
     "sigla": "80C",
-    "quando": null,
-    "dove": "6ª andata · data da definire"
+    "quando": "2026-12-10T21:00:00+01:00",
+    "dove": "Gio 10/12 · 21:00 · Pala Murratzu, Ozieri"
    },
    "last": {
     "testo": "Fenix – Olmedo",
@@ -479,13 +479,13 @@
        4
       ]
      ],
-     "note": "Prima vittoria stagionale all'Alberghiero: 48-22 all'intervallo, poi l'Olmedo rientra ma il vantaggio regge."
+     "note": "Parziali 20-10, 28-12, 8-20, 11-17 · Alberghiero, Sassari"
     },
     {
      "g": 6,
      "c": "80&co Ozieri",
      "o": "Fenix",
-     "futura": "data da definire"
+     "futura": "Gio 10/12 · 21:00"
     }
    ]
   }
@@ -501,7 +501,9 @@
      "augias-c",
      63,
      null,
-     6
+     6,
+     "Guardia",
+     2
     ],
     [
      "6",
@@ -510,7 +512,9 @@
      null,
      40,
      null,
-     7
+     7,
+     "Play",
+     2
     ],
     [
      "7",
@@ -519,7 +523,9 @@
      null,
      128,
      null,
-     6
+     6,
+     "Ala",
+     1
     ],
     [
      "8",
@@ -528,7 +534,9 @@
      null,
      40,
      null,
-     6
+     6,
+     "Centro",
+     2
     ],
     [
      "9",
@@ -537,7 +545,9 @@
      null,
      0,
      null,
-     0
+     0,
+     "Ala",
+     2
     ],
     [
      "10",
@@ -546,7 +556,9 @@
      "martellini",
      81,
      null,
-     6
+     6,
+     "Guardia",
+     2
     ],
     [
      "12",
@@ -555,7 +567,9 @@
      "usai",
      72,
      null,
-     7
+     7,
+     "Ala",
+     2
     ],
     [
      "14",
@@ -563,7 +577,10 @@
      "",
      null,
      null,
-     "segreta"
+     "segreta",
+     null,
+     "Ala",
+     null
     ],
     [
      "18",
@@ -572,16 +589,20 @@
      null,
      24,
      null,
-     5
+     5,
+     "Ala",
+     2
     ],
     [
-     "",
+     "22",
      "Chessa Colombino",
      "Isabel Cristina",
      null,
      0,
      null,
-     1
+     1,
+     "Guardia",
+     2
     ],
     [
      "23",
@@ -590,7 +611,9 @@
      null,
      2,
      null,
-     6
+     6,
+     "Ala",
+     2
     ],
     [
      "24",
@@ -599,7 +622,9 @@
      null,
      8,
      null,
-     3
+     3,
+     "Play",
+     2
     ],
     [
      "25",
@@ -608,7 +633,9 @@
      "marras",
      17,
      null,
-     7
+     7,
+     "Centro",
+     2
     ],
     [
      "22",
@@ -617,14 +644,9 @@
      null,
      5,
      null,
-     3
-    ],
-    [
-     "",
-     "Grandi Dioume",
-     "Aicha",
-     null,
-     null
+     3,
+     "Play",
+     1
     ]
    ],
    "staff": [
@@ -670,7 +692,9 @@
      null,
      6,
      null,
-     3
+     3,
+     "Guardia",
+     2
     ],
     [
      "1",
@@ -679,6 +703,8 @@
      null,
      29,
      null,
+     2,
+     "Ala",
      2
     ],
     [
@@ -688,7 +714,9 @@
      null,
      7,
      null,
-     5
+     5,
+     "Centro",
+     10
     ],
     [
      "9",
@@ -697,7 +725,9 @@
      null,
      12,
      null,
-     5
+     5,
+     "Guardia",
+     10
     ],
     [
      "19",
@@ -706,7 +736,9 @@
      null,
      55,
      null,
-     6
+     6,
+     "Ala",
+     1
     ],
     [
      "20",
@@ -715,6 +747,8 @@
      "curreli",
      17,
      null,
+     4,
+     "Play",
      4
     ],
     [
@@ -724,7 +758,9 @@
      "idini",
      70,
      null,
-     5
+     5,
+     "Play",
+     2
     ],
     [
      "45",
@@ -733,7 +769,9 @@
      "pilo",
      149,
      null,
-     6
+     6,
+     "Ala",
+     1
     ],
     [
      "55",
@@ -742,7 +780,9 @@
      "masia",
      36,
      null,
-     6
+     6,
+     "Ala",
+     7
     ],
     [
      "69",
@@ -751,7 +791,9 @@
      null,
      35,
      null,
-     5
+     5,
+     "Ala",
+     1
     ],
     [
      "91",
@@ -760,7 +802,9 @@
      "fiori",
      15,
      null,
-     4
+     4,
+     "Guardia",
+     8
     ],
     [
      "2",
@@ -769,7 +813,9 @@
      null,
      3,
      null,
-     4
+     4,
+     "Guardia",
+     3
     ],
     [
      "13",
@@ -778,14 +824,20 @@
      null,
      0,
      null,
+     1,
+     "Ala",
      1
     ],
     [
-     "",
+     "4",
      "Aliadam",
      "Noura",
      null,
-     null
+     null,
+     null,
+     null,
+     "Centro",
+     4
     ]
    ],
    "staff": [
@@ -811,6 +863,8 @@
      null,
      16,
      null,
+     1,
+     "Guardia",
      1
     ],
     [
@@ -820,6 +874,8 @@
      null,
      18,
      null,
+     1,
+     "Centro",
      1
     ],
     [
@@ -829,6 +885,8 @@
      null,
      4,
      null,
+     1,
+     "Ala",
      1
     ],
     [
@@ -838,6 +896,8 @@
      null,
      2,
      null,
+     1,
+     "Guardia",
      1
     ],
     [
@@ -847,6 +907,8 @@
      null,
      15,
      null,
+     1,
+     "Ala",
      1
     ],
     [
@@ -856,6 +918,8 @@
      null,
      0,
      null,
+     1,
+     "Guardia",
      1
     ],
     [
@@ -865,7 +929,9 @@
      "carta",
      0,
      "sc",
-     1
+     1,
+     "Ala",
+     10
     ],
     [
      "19",
@@ -874,7 +940,9 @@
      null,
      0,
      null,
-     1
+     1,
+     "Guardia",
+     5
     ],
     [
      "20",
@@ -883,6 +951,8 @@
      null,
      2,
      null,
+     1,
+     "Play",
      1
     ],
     [
@@ -892,56 +962,86 @@
      null,
      10,
      null,
+     1,
+     "Guardia",
      1
     ],
     [
-     "",
+     "1",
      "Murgia",
      "Antonio",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     10
     ],
     [
      "",
      "Piu",
      "Antonio",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     9
     ],
     [
      "",
      "Sias",
      "Gianluca",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     3
     ],
     [
      "",
      "Casu",
      "Paolo",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     4
     ],
     [
      "",
      "Lai",
      "Angelo Ignazio",
      null,
-     null
+     null,
+     null,
+     null,
+     "Guardia",
+     1
     ],
     [
      "",
      "Tedde",
      "Giancarlo",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     1
     ],
     [
      "",
      "Tommasini",
      "Felipe",
      null,
-     null
+     null,
+     null,
+     null,
+     "Ala",
+     1
     ]
    ],
    "staff": [
