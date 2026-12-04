@@ -239,7 +239,7 @@ nav .ball svg{width:30px;height:30px;color:#fff!important}
       <div class="sec">
         <div class="stats">
           <div><b data-n="3">0</b><small>squadre</small></div>
-          <div><b data-n="30">0</b><small>atleti</small></div>
+          <div><b data-n="30" id="nAtleti">0</b><small>atleti</small></div>
           <div><b data-n="2017">0</b><small>la nostra storia</small></div>
         </div>
       </div>
@@ -384,7 +384,7 @@ const ROSTER = {
   dr2: { tit:'Giocatori', atleti:[
     ['0','Terrosu','Carlo',null,6],['1','Pisu','Simone',null,29],['6','Ruiu','Fabrizio',null,7],['9','Casu','Paolo',null,12],['19','Lusso','Nicola',null,55],
     ['20','Curreli','Gabriele','curreli',17],['33','Idini','Marco','idini',70],['45','Pilo','Mirko','pilo',149],['55','Masia','Paolo','masia',36],
-    ['69','Milia','Raimondo',null,35],['91','Fiori','Andrea','fiori',15],['','Sini','Carlo',null,3],['','Olia','Marco',null,null]],
+    ['69','Milia','Raimondo',null,35],['91','Fiori','Andrea','fiori',15],['','Sini','Carlo',null,3],['','Olia','Marco',null,null],['','Aliadam','Noura',null,null]],
     staff:[['Allenatore','Cadoni','Gian Giorgio'],['Preparatore fisico','Paolella','Andrea']] },
   uisp: { tit:'Giocatori', atleti:[
     ['1','Murgia','Antonio',null,null],['17','Piu','Antonio',null,null],['33','Manconi','Pietro',null,null],['45','Sias','Gianluca',null,null],
@@ -429,6 +429,7 @@ function home(){
   $('#res').innerHTML = ['bf','dr2','uisp'].map(k => { const l = D[k].last, v = l.noi > l.loro; return `<button data-t="${k}"><div class="k">${k==='bf'?'SERIE B F':k.toUpperCase()}</div><div class="n ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="t">${mini(l.testo.replace('Fenix','').replace('–','').trim())}${l.testo.replace('Fenix','').replace('–','').trim()}</div></button>`; }).join('');
   document.querySelectorAll('#minis .mini').forEach(b => b.onclick = () => { squadra(b.dataset.t); vai('tab'); });
   document.querySelectorAll('#res button').forEach(b => b.onclick = () => { squadra(b.dataset.t); vai('dia'); });
+  $('#nAtleti').dataset.n = Object.values(ROSTER).reduce((n,r) => n + r.atleti.length, 0);
   document.querySelectorAll('.stats b').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), da = n > 100 ? 1990 : 0; const f = t => { const k = Math.min((t-t0)/1200,1); b.textContent = Math.round(da + (n-da)*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
 }
 setInterval(() => document.querySelectorAll('.m3[data-q]').forEach(e => e.textContent = cd(e.dataset.q)), 1000);
