@@ -93,8 +93,8 @@ def svg(u, stagione):
             fondo_img = iy + ih * z
             W_, H_ = iw * z, ih * z
             # la foto sfuma a destra e in basso nello sfondo della carta (sfaccettature + fenice)
-            dx = 0 if ix + W_ >= x1 else 110      # sfuma a destra solo se la foto non arriva al bordo
-            dy = 0 if iy + H_ >= y1 else 160
+            dx = 0 if ix + W_ >= x1 - 4 else 110      # sfuma a destra solo se la foto non arriva al bordo
+            dy = 0 if iy + H_ >= y1 - 4 else 160
             foto = (f'<linearGradient id="sfr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
                     f'<linearGradient id="sfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
                     f'<mask id="sfR" maskUnits="userSpaceOnUse" x="{ix:.0f}" y="{iy:.0f}" width="{W_:.0f}" height="{H_:.0f}">'
