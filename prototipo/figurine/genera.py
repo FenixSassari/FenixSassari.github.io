@@ -15,7 +15,7 @@ IMG = os.path.join(QUI, '..', 'img')
 
 # colori per tipo: cornice (2 stop), fascia (2 stop), testo fascia, sfondo foto (centro, bordo), accento
 TIPI = {
-    'base':        dict(fascia='ROSA {stagione}', cor=('#ed701b', '#e8b977'), fa=('#0b474d', '#0b474d'), ft='#9fe6df', bg=('#0e3a40', '#030708'), acc='#ed701b', nome='#3fb8b0'),
+    'base':        dict(fac='#40bec8', fascia='ROSA {stagione}', cor=('#ed701b', '#e8b977'), fa=('#0b474d', '#0b474d'), ft='#9fe6df', bg=('#0e3a40', '#030708'), acc='#ed701b', nome='#3fb8b0'),
     'top-scorer':  dict(fascia='TOP SCORER',          cor=('#ff5a1f', '#ffd9a0'), fa=('#ff5a1f', '#ed701b'), ft='#ffffff', bg=('#6a2c08', '#140703'), acc='#ed701b', nome='#ffd9a0'),
     'terzo-tempo': dict(fascia='RE DEL TERZO TEMPO',  cor=('#c58a1c', '#ffe7a3'), fa=('#f5c451', '#c58a1c'), ft='#1b1203', bg=('#4a3208', '#0d0902'), acc='#f5c451', nome='#f5c451'),
     'momenti':     dict(fascia='MOMENTI',             cor=('#3fb8b0', '#d8fffb'), fa=('#3fb8b0', '#088289'), ft='#03201e', bg=('#0e4a4f', '#02090a'), acc='#3fb8b0', nome='#9fe6df'),
@@ -43,8 +43,12 @@ def svg(u, stagione):
         foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
         fondo = ''
     else:
+        # sfaccettature come nel sito + fenice con la testa al centro della carta
+        fw = pw; fh = fw * 1227 / 385; fy = H / 2 - fh * 200 / 1227
         fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
-                 f'<image href="{data_uri("fenice-linee.jpg")}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" opacity=".35" style="mix-blend-mode:screen"/>')
+                 f'<polygon points="{x0},{y0} {x1},{y0} {x1},{y0+ph*.50:.0f} {x0},{y0+ph*.16:.0f}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".22"/>'
+                 f'<polygon points="{x0},{y1} {x0},{y0+ph*.70:.0f} {x1},{y0+ph*.93:.0f} {x1},{y1}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".16"/>'
+                 f'<image href="{data_uri("fenice-linee.png")}" x="{x0}" y="{fy:.0f}" width="{fw}" height="{fh:.0f}" opacity=".55"/>')
         foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0 + ph*0.06:.0f}" width="{pw}" height="{ph:.0f}" preserveAspectRatio="xMidYMax meet"/>'
     stat = ''
     if u.get('valore'):
