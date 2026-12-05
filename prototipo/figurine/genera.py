@@ -36,6 +36,7 @@ FW = 70                         # larghezza fascia
 
 
 # fenice wireframe disegnata da Paolo (vettoriale, coordinate della carta 630x882)
+FENICE_SCALA = 1.5   # ingrandimento attorno alla testa
 FENICE = open(os.path.join(QUI, 'fenice.svgfrag')).read()
 FENICE_COL = {   # riempimento, occhi, linee
     'base':   ('#03564C', '#ABFFF5', '#038E81'),
@@ -48,7 +49,7 @@ FENICE_COL = {   # riempimento, occhi, linee
 
 def fenice(u):
     f, o, s = FENICE_COL.get(u.get('livello') if u.get('livello') in ('silver', 'gold') else u['tipo'], FENICE_COL['base'])
-    return '<g id="fenice" opacity=".4">' + FENICE.replace('{F}', f).replace('{O}', o).replace('{S}', s) + '</g>'
+    return f'<g id="fenice" opacity=".8" transform="translate(350 380) scale({FENICE_SCALA}) translate(-350 -380)">' + FENICE.replace('{F}', f).replace('{O}', o).replace('{S}', s) + '</g>'
 
 
 def data_uri(nome):
