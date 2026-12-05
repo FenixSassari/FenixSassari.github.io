@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 882" width="630" height="882">
-<title>Figurina Fenix n. 003 · Nicola Lusso · PISTOLINE</title>
+<title>Figurina Fenix n. 003 · Nicola Lusso · EL PISTOLINA</title>
 <defs>
  <linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e9aa3"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
  <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
@@ -16,7 +16,7 @@
  <rect x="78" y="8" width="544" height="866" fill="url(#ov)"/>
  <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#metv)"/>
 </g>
-<text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">PISTOLINE</text>
+<text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">EL PISTOLINA</text>
 <text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="url(#metv)">19</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#f4f7f9"/>

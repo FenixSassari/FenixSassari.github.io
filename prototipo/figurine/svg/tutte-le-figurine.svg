@@ -51,7 +51,7 @@
 <text x="598" y="812" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="46" fill="#f4f7f9">002</text><text x="598" y="836" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="3" fill="#fff">N. SERIE</text>
 <g id="effetto-metallo"><path d="M38,0 H592 A38,38 0 0 1 630,38 V844 A38,38 0 0 1 592,882 H38 A38,38 0 0 1 0,844 V38 A38,38 0 0 1 38,0 Z M78,8 H592 A30,30 0 0 1 622,38 V844 A30,30 0 0 1 592,874 H78 Z" fill-rule="evenodd" fill="#fff" filter="url(#uscite1_spazz)"/><rect width="630" height="882" rx="38" fill="url(#uscite1_lucc)"/></g>
 </svg><svg x="1380" y="120" width="630" height="882" viewBox="0 0 630 882">
-<title>Figurina Fenix n. 003 · Nicola Lusso · PISTOLINE</title>
+<title>Figurina Fenix n. 003 · Nicola Lusso · EL PISTOLINA</title>
 <defs>
  <linearGradient id="uscite2_cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e9aa3"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
  <linearGradient id="uscite2_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
@@ -68,7 +68,7 @@
  <rect x="78" y="8" width="544" height="866" fill="url(#uscite2_ov)"/>
  <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#uscite2_metv)"/>
 </g>
-<text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">PISTOLINE</text>
+<text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">EL PISTOLINA</text>
 <text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="url(#uscite2_metv)">19</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#f4f7f9"/>
