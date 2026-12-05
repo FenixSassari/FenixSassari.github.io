@@ -47,6 +47,29 @@
    "valore": "002",
    "etichetta_valore": "N. serie",
    "svg": "svg/002-aliadam-base.svg"
+  },
+  {
+   "n": 3,
+   "data": "2026-12-05",
+   "tipo": "momenti",
+   "fascia": "PISTOLINE",
+   "motivo": "Pistoline",
+   "squadra": "dr2",
+   "numero": "19",
+   "nome": "Nicola",
+   "cognome": "Lusso",
+   "foto": "lusso-azione.jpg",
+   "stile": "azione",
+   "fuoco": [
+    690,
+    700
+   ],
+   "fuoco_v": 0.57,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0,
+   "valore": "003",
+   "etichetta_valore": "N. serie",
+   "svg": "svg/003-lusso-momenti.svg"
   }
  ]
 }
