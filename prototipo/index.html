@@ -322,6 +322,13 @@ nav button.on{color:#fff}
 .fig.usc .molt{position:absolute;z-index:3;top:-6px;right:-6px;background:var(--ar);color:#fff;font-weight:900;font-size:11px;border-radius:999px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .fig .back p.coll{font-size:9px;color:var(--sab);line-height:1.3;margin-top:4px;font-weight:600}
 .grid3 .usc .back .kicker{display:none}
+.grid3 .usc .back p:not(.meta):not(.coll){display:none}
+.grid3 .usc .back .in{gap:2px}
+.chips-c{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:3px}
+.fig .back .cv{cursor:pointer;font-size:9px;font-weight:800;padding:3px 6px;border-radius:999px;background:#0b474d;color:#9fe6df;opacity:.75;border:1px solid transparent}
+.fig .back .cv.t-top-scorer{background:#ed701b;color:#fff}.fig .back .cv.t-terzo-tempo{background:#f5c451;color:#1b1203}.fig .back .cv.t-momenti{background:#3fb8b0;color:#03201e}
+.fig .back .cv.sel{opacity:1;border-color:#fff}
+.prova{background:#ed701b;color:#fff;font-weight:800;font-size:11px;letter-spacing:.12em;text-align:center;padding:6px;border-radius:8px;margin-bottom:10px}
 .grid3 .usc .back .pts{font-size:26px}
 </style>
 </head>
@@ -526,7 +533,7 @@ function figurine(){
   const nn = n => String(n).padStart(3,'0');
   const uscita = (g, us) => `<button class="card fig usc" aria-label="${g[2]} ${g[1]}"><div class="card-in">
       <div class="face"><div class="in"><img class="svgc" src="/prototipo/figurine/${us[0].svg}" alt="Figurina n. ${nn(us[0].n)} ${g[2]} ${g[1]}" loading="lazy"></div>${us.length > 1 ? `<span class="molt">×${us.length}</span>` : ''}</div>
-      <div class="face back"><div class="in"><div class="kicker">${d.nome}</div>${media(g)!=null ? `<small class="lab">MEDIA PUNTI</small><div class="pts">${media(g)}</div><p>${g[6]} ${g[6]==1?'partita':'partite'} a referto · ${g[4]} punti</p>` : `<small class="lab">MEDIA PUNTI</small><div class="pts">–</div><p>Non ancora a referto</p>`}${g[7]||g[8] ? `<p class="meta">${[g[7], g[8] ? (g[8]==1 ? '1ª stagione' : g[8]+' stagioni') + ' Fenix' : ''].filter(Boolean).join(' · ')}</p>` : ''}<p class="coll">${us.map(u => `N. ${nn(u.n)} · ${((t => t.charAt(0) + t.slice(1).toLowerCase())((u.fascia || u.tipo).toString()))}`).join('<br>')}</p><div class="bk"><b>${g[0]||''}</b><span>${g[1].toUpperCase()}</span></div></div></div>
+      <div class="face back"><div class="in"><div class="kicker">${d.nome}</div>${media(g)!=null ? `<small class="lab">MEDIA PUNTI</small><div class="pts">${media(g)}</div><p>${g[6]} ${g[6]==1?'partita':'partite'} a referto · ${g[4]} punti</p>` : `<small class="lab">MEDIA PUNTI</small><div class="pts">–</div><p>Non ancora a referto</p>`}${g[7]||g[8] ? `<p class="meta">${[g[7], g[8] ? (g[8]==1 ? '1ª stagione' : g[8]+' stagioni') + ' Fenix' : ''].filter(Boolean).join(' · ')}</p>` : ''}<p class="coll">${us.length > 1 ? 'Collezione' : `N. ${nn(us[0].n)}`}</p>${us.length > 1 ? `<div class="chips-c">${us.map((u,k) => `<span class="cv t-${u.tipo}${k?'':' sel'}" data-svg="/prototipo/figurine/${u.svg}" title="${u.fascia||u.tipo}">${nn(u.n)}</span>`).join('')}</div>` : ''}<div class="bk"><b>${g[0]||''}</b><span>${g[1].toUpperCase()}</span></div></div></div>
     </div></button>`;
   let sbl = 0;
   const atl = r.atleti.map((g,i) => { if (g[5]==='segreta') return segreta(g[0]); const us = sue(g); if (us.length) { sbl++; return uscita(g, us); } return indizi(g); }).join('');
@@ -535,6 +542,9 @@ function figurine(){
     <h3 class="sez">${r.tit}</h3><div class="grid3">${atl}</div>
     <h3 class="sez">Staff</h3><div class="grid3">${stf}</div>`;
   document.querySelectorAll('#album button.card').forEach(c => c.onclick = () => c.classList.toggle('on'));
+  document.querySelectorAll('#album .cv').forEach(v => v.onclick = ev => { ev.stopPropagation(); const c = v.closest('.card');
+    c.querySelector('img.svgc').src = v.dataset.svg; c.querySelectorAll('.cv').forEach(x => x.classList.toggle('sel', x === v)); c.classList.remove('on'); });
+  if (PROVA) $('#album').insertAdjacentHTML('afterbegin', '<div class="prova">MODALITÀ PROVA · figurine finte, solo per te</div>');
   document.querySelectorAll('#album div.locked').forEach(c => c.onclick = () => { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); });
 }
 
@@ -586,7 +596,10 @@ $('#entraCampo').onclick = () => $('#campo').classList.add('on');
 $('#chiudi').onclick = () => $('#campo').classList.remove('on');
 document.querySelectorAll('#campo [data-go]').forEach(z => z.onclick = () => { if (z.dataset.t) squadra(z.dataset.t); vai(z.dataset.go); $('#campo').classList.remove('on'); });
 let USCITE = [];
-fetch("/prototipo/figurine/registro.json?t="+Date.now()).then(r=>r.json()).then(j=>{ USCITE = j.uscite || []; if (S==='fig') figurine(); }).catch(()=>{});
+const PROVA = /[?&]prova/.test(location.search);
+fetch("/prototipo/figurine/registro.json?t="+Date.now()).then(r=>r.json()).then(j=>{ USCITE = j.uscite || [];
+  if (PROVA) return fetch("/prototipo/figurine/prova/registro-prova.json?t="+Date.now()).then(r=>r.json()).then(p=>{ USCITE = USCITE.concat(p.uscite); });
+}).then(()=>{ if (S==='fig') figurine(); }).catch(()=>{});
 fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
   D=j.squadre; ROSTER=j.rose;
   if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";}

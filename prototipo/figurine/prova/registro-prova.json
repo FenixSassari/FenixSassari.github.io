@@ -1,0 +1,34 @@
+{
+ "uscite": [
+  {
+   "n": 2,
+   "tipo": "top-scorer",
+   "fascia": "TOP SCORER",
+   "squadra": "dr2",
+   "numero": "12",
+   "nome": "Marco",
+   "cognome": "Idini",
+   "svg": "prova/002-idini-top-scorer.svg"
+  },
+  {
+   "n": 3,
+   "tipo": "terzo-tempo",
+   "fascia": "RE DEL TERZO TEMPO",
+   "squadra": "dr2",
+   "numero": "12",
+   "nome": "Marco",
+   "cognome": "Idini",
+   "svg": "prova/003-idini-terzo-tempo.svg"
+  },
+  {
+   "n": 4,
+   "tipo": "base",
+   "fascia": "SILVER · ROSA 2026/27",
+   "squadra": "dr2",
+   "numero": "45",
+   "nome": "Mirko",
+   "cognome": "Pilo",
+   "svg": "prova/004-pilo-base.svg"
+  }
+ ]
+}
