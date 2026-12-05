@@ -39,7 +39,16 @@ def svg(u, stagione):
     x0, y0, x1, y1 = B + FW, B, W - B, H - B          # area foto
     pw, ph = x1 - x0, y1 - y0
     e = escape
-    if u.get('stile') == 'azione':
+    if not u.get('foto'):
+        fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
+                 f'<polygon points="{x0},{y0} {x1},{y0} {x1},{y0+ph*.50:.0f} {x0},{y0+ph*.16:.0f}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".22"/>'
+                 f'<polygon points="{x0},{y1} {x0},{y0+ph*.70:.0f} {x1},{y0+ph*.93:.0f} {x1},{y1}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".16"/>')
+        mx = x0 + pw/2
+        foto = (f'<g fill="#0b2c30" stroke="#3fb8b0" stroke-opacity=".35" stroke-width="3">'
+                f'<circle cx="{mx}" cy="{y0+250}" r="92"/>'
+                f'<path d="M{mx-200},{y1} C{mx-200},{y0+430} {mx-140},{y0+370} {mx},{y0+370} C{mx+140},{y0+370} {mx+200},{y0+430} {mx+200},{y1} Z"/></g>'
+                f'<text x="{mx}" y="{y0+560}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="6" fill="#9fe6df">FOTO IN ARRIVO</text>')
+    elif u.get('stile') == 'azione':
         foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
         fondo = ''
     else:
@@ -77,10 +86,57 @@ def svg(u, stagione):
 <text id="squadra" x="{x1-24}" y="{y0+50}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">{SQUADRE[u["squadra"]]}</tspan></text>
 <rect x="{x0+22}" y="{y1-148}" width="62" height="6" fill="{t["acc"]}"/>
 <text id="nome" x="{x0+22}" y="{y1-102}" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="{t["nome"]}">{e(u["nome"].upper())}</text>
-<text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
+<text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="{min(64, int(64*9/max(9,len(u["cognome"]))))}" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
 {stat}
 </svg>
 '''
+
+
+def prefissa(s, p):
+    for i in ('cor', 'fa', 'bg', 'ov', 'dentro'):
+        s = s.replace(f'id="{i}"', f'id="{p}{i}"').replace(f'url(#{i})', f'url(#{p}{i})')
+    return s
+
+
+def base_rosa(stagione):
+    """Una figurina base per ogni atleta delle rose (dati.json) + il foglio con tutte."""
+    d = json.load(open(os.path.join(QUI, '..', 'dati.json')))
+    out = os.path.join(QUI, 'svg', 'base'); os.makedirs(out, exist_ok=True)
+    carte = []
+    for sq in ('bf', 'dr2', 'uisp'):
+        for a in d['rose'][sq]['atleti']:
+            num, cogn, nome = a[0], a[1], a[2]
+            if not cogn:            # numero segreto: niente figurina
+                continue
+            foto = stile = None
+            sc = f'{cogn.lower().replace(" ", "-")}-sc.png'
+            if os.path.exists(os.path.join(IMG, sc)): foto, stile = sc, 'scontornata'
+            elif a[3]:
+                for ext in ('.png', '.jpg'):
+                    if os.path.exists(os.path.join(IMG, a[3] + ext)):
+                        foto = a[3] + ext; stile = 'scontornata' if ext == '.png' else 'azione'
+            u = dict(n=0, tipo='base', squadra=sq, numero=num, nome=nome, cognome=cogn, foto=foto, stile=stile)
+            s = svg(u, stagione)
+            nf = f'{sq}-{num}-{cogn.lower().replace(" ", "-")}.svg'
+            open(os.path.join(out, nf), 'w').write(s)
+            carte.append((sq, s))
+    # foglio unico: una riga di titolo per squadra, 7 carte per riga
+    COL, G, T = 7, 40, 120
+    righe, y, parti = 0, 0, []
+    tit = {'bf': 'SERIE B FEMMINILE', 'dr2': 'PROMOZIONE DR2', 'uisp': 'UISP MASCHILE'}
+    for sq in ('bf', 'dr2', 'uisp'):
+        cs = [c for q, c in carte if q == sq]
+        parti.append(f'<text x="{G}" y="{y+80}" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">{tit[sq]} · {len(cs)}</text>')
+        y += T
+        for i, c in enumerate(cs):
+            cx = G + (i % COL) * (W + G); cy = y + (i // COL) * (H + G)
+            inner = prefissa(c, f'{sq}{i}_').split('>', 1)[1].rsplit('</svg>', 1)[0]
+            parti.append(f'<svg x="{cx}" y="{cy}" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{inner}</svg>')
+        y += ((len(cs) + COL - 1) // COL) * (H + G) + G
+    LW = G + COL * (W + G)
+    foglio = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {y}" width="{LW}" height="{y}"><rect width="{LW}" height="{y}" fill="#071518"/>' + ''.join(parti) + '</svg>'
+    open(os.path.join(QUI, 'svg', 'tutte-le-base.svg'), 'w').write(foglio)
+    print(len(carte), 'figurine base generate')
 
 
 def main():
@@ -98,6 +154,7 @@ def main():
         open(os.path.join(out, 'ultima.svg'), 'w').write(ultima)
     json.dump(reg, open(os.path.join(QUI, 'registro.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(reg['uscite']), 'figurine generate')
+    base_rosa(reg['stagione'])
 
 
 if __name__ == '__main__':
