@@ -17,11 +17,12 @@
    "etichetta_valore": "N. serie",
    "svg": "svg/001-idini-momenti.svg",
    "fuoco": [
-    698,
-    438
+    690,
+    950
    ],
-   "zoom": 1.0,
-   "fuoco_pos": 0.61
+   "zoom": 1.2,
+   "fuoco_pos": 0.53,
+   "fuoco_v": 0.5
   }
  ]
 }

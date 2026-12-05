@@ -88,7 +88,7 @@ def svg(u, stagione):
             z = u.get('zoom', 1.0) * max(pw / iw, ph / ih)
             fxp, fyp = u['fuoco']
             cxp = x0 + pw * u.get('fuoco_pos', 0.5)          # dove va la testa (0 = sinistra, 1 = destra)
-            ix = cxp - fxp * z; iy = y0 + ph * 0.40 - fyp * z
+            ix = cxp - fxp * z; iy = y0 + ph * u.get('fuoco_v', 0.40) - fyp * z
             ix = min(x0, ix); iy = min(y0, iy)
             fondo_img = iy + ih * z
             W_, H_ = iw * z, ih * z
