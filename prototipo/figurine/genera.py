@@ -58,6 +58,8 @@ def svg(u, stagione):
         fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
                  f'<polygon points="{x0},{y0} {x1},{y0} {x1},{y0+ph*.50:.0f} {x0},{y0+ph*.16:.0f}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".22"/>'
                  f'<polygon points="{x0},{y1} {x0},{y0+ph*.70:.0f} {x1},{y0+ph*.93:.0f} {x1},{y1}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".16"/>')
+        fw = pw * 1.6; fh = fw * 1227 / 385; fy = H / 2 - fh * 200 / 1227; fx = x0 + (pw - fw) / 2
+        fondo += f'<image id="fenice" href="{data_uri("fenice-linee.png")}" x="{fx:.0f}" y="{fy:.0f}" width="{fw:.0f}" height="{fh:.0f}" opacity=".9"/>'
         mx = x0 + pw/2
         foto = (f'<g fill="#0b2c30" stroke="#3fb8b0" stroke-opacity=".35" stroke-width="3">'
                 f'<circle cx="{mx}" cy="{y0+250}" r="92"/>'
@@ -68,11 +70,11 @@ def svg(u, stagione):
         fondo = ''
     else:
         # sfaccettature come nel sito + fenice con la testa al centro della carta
-        fw = pw; fh = fw * 1227 / 385; fy = H / 2 - fh * 200 / 1227
+        fw = pw * 1.6; fh = fw * 1227 / 385; fy = H / 2 - fh * 200 / 1227; fx = x0 + (pw - fw) / 2
         fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
                  f'<polygon points="{x0},{y0} {x1},{y0} {x1},{y0+ph*.50:.0f} {x0},{y0+ph*.16:.0f}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".22"/>'
                  f'<polygon points="{x0},{y1} {x0},{y0+ph*.70:.0f} {x1},{y0+ph*.93:.0f} {x1},{y1}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".16"/>'
-                 f'<image href="{data_uri("fenice-linee.png")}" x="{x0}" y="{fy:.0f}" width="{fw}" height="{fh:.0f}" opacity=".55"/>')
+                 f'<image id="fenice" href="{data_uri("fenice-linee.png")}" x="{fx:.0f}" y="{fy:.0f}" width="{fw:.0f}" height="{fh:.0f}" opacity=".9"/>')
         foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0 + ph*0.06:.0f}" width="{pw}" height="{ph:.0f}" preserveAspectRatio="xMidYMax meet"/>'
     stat = ''
     if u.get('valore'):
