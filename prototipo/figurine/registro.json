@@ -11,11 +11,16 @@
    "numero": "12",
    "nome": "Marco",
    "cognome": "Idini",
-   "foto": "idini.jpg",
+   "foto": "idini-esteso.jpg",
    "stile": "azione",
    "valore": "001",
    "etichetta_valore": "N. serie",
-   "svg": "svg/001-idini-momenti.svg"
+   "svg": "svg/001-idini-momenti.svg",
+   "fuoco": [
+    368,
+    215
+   ],
+   "zoom": 1.2
   }
  ]
 }

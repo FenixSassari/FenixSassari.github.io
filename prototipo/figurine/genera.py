@@ -82,7 +82,16 @@ def svg(u, stagione):
                 f'<path d="M{mx-200},{y1} C{mx-200},{y0+430} {mx-140},{y0+370} {mx},{y0+370} C{mx+140},{y0+370} {mx+200},{y0+430} {mx+200},{y1} Z"/></g>'
                 f'<text x="{mx}" y="{y0+560}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="6" fill="#9fe6df">FOTO IN ARRIVO</text>')
     elif u.get('stile') == 'azione':
-        foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
+        if u.get('fuoco'):     # punto (px dell'immagine) da mettere al centro: la testa
+            from PIL import Image
+            iw, ih = Image.open(os.path.join(IMG, u['foto'])).size
+            z = u.get('zoom', 1.0) * max(pw / iw, ph / ih)
+            fxp, fyp = u['fuoco']
+            ix = (x0 + x1) / 2 - fxp * z; iy = y0 + ph * 0.40 - fyp * z
+            ix = min(x0, max(ix, x1 - iw * z)); iy = min(y0, max(iy, y1 - ih * z))
+            foto = f'<image href="{data_uri(u["foto"])}" x="{ix:.0f}" y="{iy:.0f}" width="{iw*z:.0f}" height="{ih*z:.0f}"/>'
+        else:
+            foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
         fondo = ''
     else:
         # sfaccettature come nel sito + fenice con la testa al centro della carta
