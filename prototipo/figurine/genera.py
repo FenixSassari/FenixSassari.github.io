@@ -87,9 +87,16 @@ def svg(u, stagione):
             iw, ih = Image.open(os.path.join(IMG, u['foto'])).size
             z = u.get('zoom', 1.0) * max(pw / iw, ph / ih)
             fxp, fyp = u['fuoco']
-            ix = (x0 + x1) / 2 - fxp * z; iy = y0 + ph * 0.40 - fyp * z
-            ix = min(x0, max(ix, x1 - iw * z)); iy = min(y0, max(iy, y1 - ih * z))
+            cxp = x0 + pw * u.get('fuoco_pos', 0.5)          # dove va la testa (0 = sinistra, 1 = destra)
+            ix = cxp - fxp * z; iy = y0 + ph * 0.40 - fyp * z
+            ix = min(x0, max(ix, x1 - iw * z)); iy = min(y0, iy)
+            fondo_img = iy + ih * z
             foto = f'<image href="{data_uri(u["foto"])}" x="{ix:.0f}" y="{iy:.0f}" width="{iw*z:.0f}" height="{ih*z:.0f}"/>'
+            if fondo_img < y1:   # foto più corta della carta: sfuma in basso nel fondo scuro
+                foto += (f'<linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity="0"/>'
+                         f'<stop offset="1" stop-color="#071518"/></linearGradient>'
+                         f'<rect x="{x0}" y="{fondo_img-140:.0f}" width="{pw}" height="140" fill="url(#sf)"/>'
+                         f'<rect x="{x0}" y="{fondo_img-1:.0f}" width="{pw}" height="{y1-fondo_img+1:.0f}" fill="#071518"/>')
         else:
             foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
         fondo = ''
@@ -102,8 +109,8 @@ def svg(u, stagione):
         foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0 + ph*0.06:.0f}" width="{pw}" height="{ph:.0f}" preserveAspectRatio="xMidYMax meet"/>'
     stat = ''
     if u.get('valore'):
-        stat = (f'<text x="{x1-24}" y="{y1-74}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="74" fill="{t["acc"]}">{e(str(u["valore"]))}</text>'
-                f'<text x="{x1-24}" y="{y1-38}" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="4" fill="#fff">{e(u.get("etichetta_valore","").upper())}</text>')
+        stat = (f'<text x="{x1-24}" y="{y1-62}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="46" fill="{t["acc"]}">{e(str(u["valore"]))}</text>'
+                f'<text x="{x1-24}" y="{y1-38}" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="3" fill="#fff">{e(u.get("etichetta_valore","").upper())}</text>')
     cx = B + FW/2
     liv = u.get('livello')
     met = METALLO.get(liv)
@@ -156,7 +163,7 @@ def svg(u, stagione):
 
 
 def prefissa(s, p):
-    for i in ('cor', 'fa', 'bg', 'ov', 'dentro', 'metv', 'met', 'lucc', 'spazz'):
+    for i in ('cor', 'fa', 'bg', 'ov', 'dentro', 'sf', 'metv', 'met', 'lucc', 'spazz'):
         s = s.replace(f'id="{i}"', f'id="{p}{i}"').replace(f'url(#{i})', f'url(#{p}{i})')
     return s
 
