@@ -25,6 +25,10 @@ LIVELLI = {
     'silver': ('#8e9aa3', '#f4f7f9'),
     'gold':   ('#b8862b', '#ffe39a'),
 }
+METALLO = {   # bande chiaro/scuro per l'effetto metallo
+    'silver': ['#6f7a82', '#f7f9fb', '#a9b3ba', '#ffffff', '#7d8890', '#e3e8ec', '#8e9aa3'],
+    'gold':   ['#8a5a12', '#ffe9a8', '#c8932c', '#fff4cc', '#9c6a18', '#f5cf6b', '#b8862b'],
+}
 SQUADRE = {'bf': 'B FEM', 'dr2': 'DR2', 'uisp': 'UISP'}
 W, H, R = 630, 882, 38          # carta 2,5 x 3,5
 B = 8                           # spessore cornice
@@ -75,6 +79,26 @@ def svg(u, stagione):
         stat = (f'<text x="{x1-24}" y="{y1-74}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="74" fill="{t["acc"]}">{e(str(u["valore"]))}</text>'
                 f'<text x="{x1-24}" y="{y1-38}" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="4" fill="#fff">{e(u.get("etichetta_valore","").upper())}</text>')
     cx = B + FW/2
+    liv = u.get('livello')
+    met = METALLO.get(liv)
+    mdefs = mov = ''
+    corf, faf, numf = 'url(#cor)', 'url(#fa)', '#fff'
+    if met:
+        n = len(met) - 1
+        st = ''.join(f'<stop offset="{i/n:.3f}" stop-color="{c}"/>' for i, c in enumerate(met))
+        mdefs = (f'<linearGradient id="met" x1="0" y1="0" x2="1" y2="1">{st}</linearGradient>'
+                 f'<linearGradient id="metv" x1="0" y1="0" x2="0.35" y2="1">{st}</linearGradient>'
+                 '<linearGradient id="lucc" x1="0" y1="0" x2="1" y2="1"><stop offset=".30" stop-color="#fff" stop-opacity="0"/>'
+                 '<stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".47" stop-color="#fff" stop-opacity=".05"/>'
+                 '<stop offset=".55" stop-color="#fff" stop-opacity=".18"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                 '<filter id="spazz" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.9" numOctaves="2" seed="7"/>'
+                 '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>')
+        corf, faf, numf = 'url(#met)', 'url(#metv)', 'url(#metv)'
+        r2 = R - B
+        anello = (f'M{R},0 H{W-R} A{R},{R} 0 0 1 {W},{R} V{H-R} A{R},{R} 0 0 1 {W-R},{H} H{R} A{R},{R} 0 0 1 0,{H-R} V{R} A{R},{R} 0 0 1 {R},0 Z '
+                  f'M{B+FW},{B} H{W-B-r2} A{r2},{r2} 0 0 1 {W-B},{B+r2} V{H-B-r2} A{r2},{r2} 0 0 1 {W-B-r2},{H-B} H{B+FW} Z')
+        mov = (f'<g id="effetto-metallo"><path d="{anello}" fill-rule="evenodd" fill="#fff" filter="url(#spazz)"/>'
+               f'<rect width="{W}" height="{H}" rx="{R}" fill="url(#lucc)"/></g>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <title>Figurina Fenix n. {u["n"]:03d} · {e(u["nome"])} {e(u["cognome"])} · {e(fascia)}</title>
 <defs>
@@ -82,29 +106,31 @@ def svg(u, stagione):
  <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["fa"][0]}"/><stop offset="1" stop-color="{t["fa"][1]}"/></linearGradient>
  <radialGradient id="bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="{t["bg"][0]}"/><stop offset="1" stop-color="{t["bg"][1]}"/></radialGradient>
  <linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ {mdefs}
  <clipPath id="dentro"><rect x="{B}" y="{B}" width="{W-2*B}" height="{H-2*B}" rx="{R-B}"/></clipPath>
 </defs>
-<g id="cornice"><rect width="{W}" height="{H}" rx="{R}" fill="url(#cor)"/></g>
+<g id="cornice"><rect width="{W}" height="{H}" rx="{R}" fill="{corf}"/></g>
 <g id="foto" clip-path="url(#dentro)">
  <rect x="{B}" y="{B}" width="{W-2*B}" height="{H-2*B}" fill="#071518"/>
  {fondo}
  {foto}
  <rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#ov)"/>
- <rect id="fascia" x="{B}" y="{B}" width="{FW}" height="{H-2*B}" fill="url(#fa)"/>
+ <rect id="fascia" x="{B}" y="{B}" width="{FW}" height="{H-2*B}" fill="{faf}"/>
 </g>
 <text id="testo-fascia" transform="translate({cx+9:.0f} {H/2:.0f}) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="{t["ft"]}">{e(fascia)}</text>
-<text id="numero" x="{x0+22}" y="{y0+92}" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">{e(u["numero"])}</text>
+<text id="numero" x="{x0+22}" y="{y0+92}" font-family="Montserrat" font-weight="900" font-size="88" fill="{numf}">{e(u["numero"])}</text>
 <text id="squadra" x="{x1-24}" y="{y0+50}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">{SQUADRE[u["squadra"]]}</tspan></text>
 <rect x="{x0+22}" y="{y1-148}" width="62" height="6" fill="{t["acc"]}"/>
 <text id="nome" x="{x0+22}" y="{y1-102}" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="{t["nome"]}">{e(u["nome"].upper())}</text>
 <text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="{min(64, int(64*9/max(9,len(u["cognome"]))))}" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
 {stat}
+{mov}
 </svg>
 '''
 
 
 def prefissa(s, p):
-    for i in ('cor', 'fa', 'bg', 'ov', 'dentro'):
+    for i in ('cor', 'fa', 'bg', 'ov', 'dentro', 'metv', 'met', 'lucc', 'spazz'):
         s = s.replace(f'id="{i}"', f'id="{p}{i}"').replace(f'url(#{i})', f'url(#{p}{i})')
     return s
 

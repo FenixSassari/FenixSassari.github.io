@@ -5,6 +5,7 @@
  <linearGradient id="uscite0_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8b0"/><stop offset="1" stop-color="#088289"/></linearGradient>
  <radialGradient id="uscite0_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e4a4f"/><stop offset="1" stop-color="#02090a"/></radialGradient>
  <linearGradient id="uscite0_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uscite0_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uscite0_cor)"/></g>
@@ -22,6 +23,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#9fe6df">MARCO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">IDINI</text>
 <text x="598" y="800" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="74" fill="#3fb8b0">001</text><text x="598" y="836" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="4" fill="#fff">N. SERIE</text>
+
 </svg><text x="40" y="1162" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">SERIE B FEMMINILE · 13</text><svg x="40" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Chiara Augias · ROSA 2026/27</title>
 <defs>
@@ -29,6 +31,7 @@
  <linearGradient id="bf0_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf0_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf0_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf0_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf0_cor)"/></g>
@@ -46,6 +49,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CHIARA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">AUGIAS</text>
 
+
 </svg><svg x="710" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Giorgia Campus · ROSA 2026/27</title>
 <defs>
@@ -53,6 +57,7 @@
  <linearGradient id="bf1_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf1_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf1_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf1_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf1_cor)"/></g>
@@ -70,6 +75,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GIORGIA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CAMPUS</text>
 
+
 </svg><svg x="1380" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Gabriella Loriga · ROSA 2026/27</title>
 <defs>
@@ -77,6 +83,7 @@
  <linearGradient id="bf2_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf2_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf2_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf2_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf2_cor)"/></g>
@@ -94,6 +101,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GABRIELLA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">LORIGA</text>
 
+
 </svg><svg x="2050" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Francesca Faggi · ROSA 2026/27</title>
 <defs>
@@ -101,6 +109,7 @@
  <linearGradient id="bf3_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf3_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf3_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf3_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf3_cor)"/></g>
@@ -118,6 +127,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">FRANCESCA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">FAGGI</text>
 
+
 </svg><svg x="2720" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Camilla Saba · ROSA 2026/27</title>
 <defs>
@@ -125,6 +135,7 @@
  <linearGradient id="bf4_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf4_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf4_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf4_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf4_cor)"/></g>
@@ -142,6 +153,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CAMILLA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">SABA</text>
 
+
 </svg><svg x="3390" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Tatiana Martellini · ROSA 2026/27</title>
 <defs>
@@ -149,6 +161,7 @@
  <linearGradient id="bf5_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf5_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf5_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf5_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf5_cor)"/></g>
@@ -166,6 +179,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">TATIANA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="57" letter-spacing="2" fill="#fff">MARTELLINI</text>
 
+
 </svg><svg x="4060" y="1202" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Roberta Usai · ROSA 2026/27</title>
 <defs>
@@ -173,6 +187,7 @@
  <linearGradient id="bf6_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf6_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf6_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf6_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf6_cor)"/></g>
@@ -190,6 +205,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ROBERTA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">USAI</text>
 
+
 </svg><svg x="40" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Ylenia Maccioni · ROSA 2026/27</title>
 <defs>
@@ -197,6 +213,7 @@
  <linearGradient id="bf7_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf7_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf7_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf7_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf7_cor)"/></g>
@@ -214,6 +231,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">YLENIA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MACCIONI</text>
 
+
 </svg><svg x="710" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Cristina Chessa Colombino · ROSA 2026/27</title>
 <defs>
@@ -221,6 +239,7 @@
  <linearGradient id="bf8_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf8_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf8_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf8_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf8_cor)"/></g>
@@ -238,6 +257,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CRISTINA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="36" letter-spacing="2" fill="#fff">CHESSA COLOMBINO</text>
 
+
 </svg><svg x="1380" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Ilaria Ferrante · ROSA 2026/27</title>
 <defs>
@@ -245,6 +265,7 @@
  <linearGradient id="bf9_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf9_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf9_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf9_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf9_cor)"/></g>
@@ -262,6 +283,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ILARIA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">FERRANTE</text>
 
+
 </svg><svg x="2050" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Giorgia Augias · ROSA 2026/27</title>
 <defs>
@@ -269,6 +291,7 @@
  <linearGradient id="bf10_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf10_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf10_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf10_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf10_cor)"/></g>
@@ -286,6 +309,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GIORGIA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">AUGIAS</text>
 
+
 </svg><svg x="2720" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Irene Marras · ROSA 2026/27</title>
 <defs>
@@ -293,6 +317,7 @@
  <linearGradient id="bf11_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf11_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf11_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf11_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf11_cor)"/></g>
@@ -310,6 +335,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">IRENE</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MARRAS</text>
 
+
 </svg><svg x="3390" y="2124" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Sara Delogu · ROSA 2026/27</title>
 <defs>
@@ -317,6 +343,7 @@
  <linearGradient id="bf12_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="bf12_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="bf12_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="bf12_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#bf12_cor)"/></g>
@@ -334,6 +361,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">SARA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">DELOGU</text>
 
+
 </svg><text x="40" y="3166" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">PROMOZIONE DR2 · 14</text><svg x="40" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Carlo Terrosu · ROSA 2026/27</title>
 <defs>
@@ -341,6 +369,7 @@
  <linearGradient id="dr20_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr20_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr20_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr20_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr20_cor)"/></g>
@@ -358,6 +387,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CARLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">TERROSU</text>
 
+
 </svg><svg x="710" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Simone Pisu · ROSA 2026/27</title>
 <defs>
@@ -365,6 +395,7 @@
  <linearGradient id="dr21_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr21_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr21_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr21_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr21_cor)"/></g>
@@ -382,6 +413,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">SIMONE</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">PISU</text>
 
+
 </svg><svg x="1380" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Fabrizio Ruiu · ROSA 2026/27</title>
 <defs>
@@ -389,6 +421,7 @@
  <linearGradient id="dr22_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr22_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr22_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr22_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr22_cor)"/></g>
@@ -406,6 +439,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">FABRIZIO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">RUIU</text>
 
+
 </svg><svg x="2050" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Paolo Casu · ROSA 2026/27</title>
 <defs>
@@ -413,6 +447,7 @@
  <linearGradient id="dr23_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr23_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr23_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr23_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr23_cor)"/></g>
@@ -430,6 +465,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PAOLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CASU</text>
 
+
 </svg><svg x="2720" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Nicola Lusso · ROSA 2026/27</title>
 <defs>
@@ -437,6 +473,7 @@
  <linearGradient id="dr24_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr24_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr24_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr24_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr24_cor)"/></g>
@@ -454,6 +491,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">NICOLA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">LUSSO</text>
 
+
 </svg><svg x="3390" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Gabriele Curreli · ROSA 2026/27</title>
 <defs>
@@ -461,6 +499,7 @@
  <linearGradient id="dr25_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr25_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr25_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr25_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr25_cor)"/></g>
@@ -478,6 +517,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GABRIELE</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CURRELI</text>
 
+
 </svg><svg x="4060" y="3206" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Marco Idini · ROSA 2026/27</title>
 <defs>
@@ -485,6 +525,7 @@
  <linearGradient id="dr26_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr26_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr26_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr26_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr26_cor)"/></g>
@@ -502,6 +543,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">MARCO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">IDINI</text>
 
+
 </svg><svg x="40" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Mirko Pilo · ROSA 2026/27</title>
 <defs>
@@ -509,6 +551,7 @@
  <linearGradient id="dr27_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr27_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr27_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr27_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr27_cor)"/></g>
@@ -526,6 +569,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">MIRKO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">PILO</text>
 
+
 </svg><svg x="710" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Paolo Masia · ROSA 2026/27</title>
 <defs>
@@ -533,6 +577,7 @@
  <linearGradient id="dr28_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr28_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr28_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr28_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr28_cor)"/></g>
@@ -550,6 +595,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PAOLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MASIA</text>
 
+
 </svg><svg x="1380" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Raimondo Milia · ROSA 2026/27</title>
 <defs>
@@ -557,6 +603,7 @@
  <linearGradient id="dr29_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr29_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr29_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr29_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr29_cor)"/></g>
@@ -574,6 +621,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">RAIMONDO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MILIA</text>
 
+
 </svg><svg x="2050" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Andrea Fiori · ROSA 2026/27</title>
 <defs>
@@ -581,6 +629,7 @@
  <linearGradient id="dr210_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr210_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr210_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr210_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr210_cor)"/></g>
@@ -598,6 +647,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANDREA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">FIORI</text>
 
+
 </svg><svg x="2720" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Carlo Sini · ROSA 2026/27</title>
 <defs>
@@ -605,6 +655,7 @@
  <linearGradient id="dr211_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr211_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr211_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr211_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr211_cor)"/></g>
@@ -622,6 +673,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CARLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">SINI</text>
 
+
 </svg><svg x="3390" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Marco Olia · ROSA 2026/27</title>
 <defs>
@@ -629,6 +681,7 @@
  <linearGradient id="dr212_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr212_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr212_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr212_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr212_cor)"/></g>
@@ -646,6 +699,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">MARCO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">OLIA</text>
 
+
 </svg><svg x="4060" y="4128" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Noura Aliadam · ROSA 2026/27</title>
 <defs>
@@ -653,6 +707,7 @@
  <linearGradient id="dr213_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="dr213_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="dr213_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dr213_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#dr213_cor)"/></g>
@@ -670,6 +725,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">NOURA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALIADAM</text>
 
+
 </svg><text x="40" y="5170" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">UISP MASCHILE · 17</text><svg x="40" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Giovanni Pischedda · ROSA 2026/27</title>
 <defs>
@@ -677,6 +733,7 @@
  <linearGradient id="uisp0_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp0_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp0_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp0_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp0_cor)"/></g>
@@ -694,6 +751,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GIOVANNI</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">PISCHEDDA</text>
 
+
 </svg><svg x="710" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Paolo Tosi · ROSA 2026/27</title>
 <defs>
@@ -701,6 +759,7 @@
  <linearGradient id="uisp1_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp1_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp1_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp1_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp1_cor)"/></g>
@@ -718,6 +777,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PAOLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">TOSI</text>
 
+
 </svg><svg x="1380" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Andrea Mura · ROSA 2026/27</title>
 <defs>
@@ -725,6 +785,7 @@
  <linearGradient id="uisp2_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp2_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp2_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp2_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp2_cor)"/></g>
@@ -742,6 +803,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANDREA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MURA</text>
 
+
 </svg><svg x="2050" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Eraldo Congiatu · ROSA 2026/27</title>
 <defs>
@@ -749,6 +811,7 @@
  <linearGradient id="uisp3_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp3_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp3_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp3_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp3_cor)"/></g>
@@ -766,6 +829,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ERALDO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CONGIATU</text>
 
+
 </svg><svg x="2720" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Riccardo Mura · ROSA 2026/27</title>
 <defs>
@@ -773,6 +837,7 @@
  <linearGradient id="uisp4_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp4_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp4_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp4_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp4_cor)"/></g>
@@ -790,6 +855,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">RICCARDO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MURA</text>
 
+
 </svg><svg x="3390" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Filippo Cadoni · ROSA 2026/27</title>
 <defs>
@@ -797,6 +863,7 @@
  <linearGradient id="uisp5_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp5_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp5_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp5_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp5_cor)"/></g>
@@ -814,6 +881,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">FILIPPO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CADONI</text>
 
+
 </svg><svg x="4060" y="5210" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Paolo Carta · ROSA 2026/27</title>
 <defs>
@@ -821,6 +889,7 @@
  <linearGradient id="uisp6_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp6_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp6_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp6_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp6_cor)"/></g>
@@ -838,6 +907,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PAOLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CARTA</text>
 
+
 </svg><svg x="40" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Pietro Manconi · ROSA 2026/27</title>
 <defs>
@@ -845,6 +915,7 @@
  <linearGradient id="uisp7_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp7_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp7_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp7_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp7_cor)"/></g>
@@ -862,6 +933,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PIETRO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MANCONI</text>
 
+
 </svg><svg x="710" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Carlo Doro · ROSA 2026/27</title>
 <defs>
@@ -869,6 +941,7 @@
  <linearGradient id="uisp8_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp8_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp8_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp8_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp8_cor)"/></g>
@@ -886,6 +959,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CARLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">DORO</text>
 
+
 </svg><svg x="1380" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Alberto Simula · ROSA 2026/27</title>
 <defs>
@@ -893,6 +967,7 @@
  <linearGradient id="uisp9_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp9_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp9_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp9_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp9_cor)"/></g>
@@ -910,6 +985,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ALBERTO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">SIMULA</text>
 
+
 </svg><svg x="2050" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Antonio Murgia · ROSA 2026/27</title>
 <defs>
@@ -917,6 +993,7 @@
  <linearGradient id="uisp10_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp10_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp10_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp10_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp10_cor)"/></g>
@@ -934,6 +1011,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANTONIO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">MURGIA</text>
 
+
 </svg><svg x="2720" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Antonio Piu · ROSA 2026/27</title>
 <defs>
@@ -941,6 +1019,7 @@
  <linearGradient id="uisp11_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp11_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp11_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp11_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp11_cor)"/></g>
@@ -958,6 +1037,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANTONIO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">PIU</text>
 
+
 </svg><svg x="3390" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Gianluca Sias · ROSA 2026/27</title>
 <defs>
@@ -965,6 +1045,7 @@
  <linearGradient id="uisp12_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp12_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp12_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp12_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp12_cor)"/></g>
@@ -982,6 +1063,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GIANLUCA</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">SIAS</text>
 
+
 </svg><svg x="4060" y="6132" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Paolo Casu · ROSA 2026/27</title>
 <defs>
@@ -989,6 +1071,7 @@
  <linearGradient id="uisp13_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp13_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp13_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp13_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp13_cor)"/></g>
@@ -1006,6 +1089,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">PAOLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">CASU</text>
 
+
 </svg><svg x="40" y="7054" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Angelo Ignazio Lai · ROSA 2026/27</title>
 <defs>
@@ -1013,6 +1097,7 @@
  <linearGradient id="uisp14_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp14_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp14_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp14_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp14_cor)"/></g>
@@ -1030,6 +1115,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANGELO IGNAZIO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">LAI</text>
 
+
 </svg><svg x="710" y="7054" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Giancarlo Tedde · ROSA 2026/27</title>
 <defs>
@@ -1037,6 +1123,7 @@
  <linearGradient id="uisp15_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp15_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp15_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp15_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp15_cor)"/></g>
@@ -1054,6 +1141,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GIANCARLO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">TEDDE</text>
 
+
 </svg><svg x="1380" y="7054" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Felipe Tommasini · ROSA 2026/27</title>
 <defs>
@@ -1061,6 +1149,7 @@
  <linearGradient id="uisp16_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="uisp16_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="uisp16_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="uisp16_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#uisp16_cor)"/></g>
@@ -1077,5 +1166,6 @@
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">FELIPE</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">TOMMASINI</text>
+
 
 </svg></svg>

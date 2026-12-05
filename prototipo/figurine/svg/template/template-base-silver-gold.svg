@@ -5,6 +5,7 @@
  <linearGradient id="t0_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
  <radialGradient id="t0_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e3a40"/><stop offset="1" stop-color="#030708"/></radialGradient>
  <linearGradient id="t0_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="t0_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#t0_cor)"/></g>
@@ -22,6 +23,7 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">NOME</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">COGNOME</text>
 
+
 </svg><text x="355.0" y="80" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" letter-spacing="8" fill="#e8b977">BASE</text><svg x="710" y="110" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Nome Cognome · SILVER · ROSA 2026/27</title>
 <defs>
@@ -29,23 +31,25 @@
  <linearGradient id="t1_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
  <radialGradient id="t1_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#2c363c"/><stop offset="1" stop-color="#05080a"/></radialGradient>
  <linearGradient id="t1_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="t1_met" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#6f7a82"/><stop offset="0.167" stop-color="#f7f9fb"/><stop offset="0.333" stop-color="#a9b3ba"/><stop offset="0.500" stop-color="#ffffff"/><stop offset="0.667" stop-color="#7d8890"/><stop offset="0.833" stop-color="#e3e8ec"/><stop offset="1.000" stop-color="#8e9aa3"/></linearGradient><linearGradient id="t1_metv" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0.000" stop-color="#6f7a82"/><stop offset="0.167" stop-color="#f7f9fb"/><stop offset="0.333" stop-color="#a9b3ba"/><stop offset="0.500" stop-color="#ffffff"/><stop offset="0.667" stop-color="#7d8890"/><stop offset="0.833" stop-color="#e3e8ec"/><stop offset="1.000" stop-color="#8e9aa3"/></linearGradient><linearGradient id="t1_lucc" x1="0" y1="0" x2="1" y2="1"><stop offset=".30" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".47" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".18"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="t1_spazz" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
  <clipPath id="t1_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
-<g id="cornice"><rect width="630" height="882" rx="38" fill="url(#t1_cor)"/></g>
+<g id="cornice"><rect width="630" height="882" rx="38" fill="url(#t1_met)"/></g>
 <g id="foto" clip-path="url(#t1_dentro)">
  <rect x="8" y="8" width="614" height="866" fill="#071518"/>
  <rect x="78" y="8" width="544" height="866" fill="url(#t1_bg)"/><polygon points="78,8 622,8 622,441 78,147" fill="#f4f7f9" fill-opacity=".22"/><polygon points="78,874 78,614 622,813 622,874" fill="#f4f7f9" fill-opacity=".16"/>
  <g fill="#0b2c30" stroke="#3fb8b0" stroke-opacity=".35" stroke-width="3"><circle cx="350.0" cy="258" r="92"/><path d="M150.0,874 C150.0,438 210.0,378 350.0,378 C490.0,378 550.0,438 550.0,874 Z"/></g><text x="350.0" y="568" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="6" fill="#9fe6df">FOTO IN ARRIVO</text>
  <rect x="78" y="8" width="544" height="866" fill="url(#t1_ov)"/>
- <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#t1_fa)"/>
+ <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#t1_metv)"/>
 </g>
 <text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">SILVER · ROSA 2026/27</text>
-<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">00</text>
+<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="url(#t1_metv)">00</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#f4f7f9"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#f4f7f9">NOME</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">COGNOME</text>
 
+<g id="effetto-metallo"><path d="M38,0 H592 A38,38 0 0 1 630,38 V844 A38,38 0 0 1 592,882 H38 A38,38 0 0 1 0,844 V38 A38,38 0 0 1 38,0 Z M78,8 H592 A30,30 0 0 1 622,38 V844 A30,30 0 0 1 592,874 H78 Z" fill-rule="evenodd" fill="#fff" filter="url(#t1_spazz)"/><rect width="630" height="882" rx="38" fill="url(#t1_lucc)"/></g>
 </svg><text x="1025.0" y="80" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" letter-spacing="8" fill="#f4f7f9">SILVER</text><svg x="1380" y="110" width="630" height="882" viewBox="0 0 630 882">
 <title>Figurina Fenix n. 000 · Nome Cognome · GOLD · ROSA 2026/27</title>
 <defs>
@@ -53,21 +57,23 @@
  <linearGradient id="t2_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
  <radialGradient id="t2_bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#4a3509"/><stop offset="1" stop-color="#0b0702"/></radialGradient>
  <linearGradient id="t2_ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="t2_met" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#8a5a12"/><stop offset="0.167" stop-color="#ffe9a8"/><stop offset="0.333" stop-color="#c8932c"/><stop offset="0.500" stop-color="#fff4cc"/><stop offset="0.667" stop-color="#9c6a18"/><stop offset="0.833" stop-color="#f5cf6b"/><stop offset="1.000" stop-color="#b8862b"/></linearGradient><linearGradient id="t2_metv" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0.000" stop-color="#8a5a12"/><stop offset="0.167" stop-color="#ffe9a8"/><stop offset="0.333" stop-color="#c8932c"/><stop offset="0.500" stop-color="#fff4cc"/><stop offset="0.667" stop-color="#9c6a18"/><stop offset="0.833" stop-color="#f5cf6b"/><stop offset="1.000" stop-color="#b8862b"/></linearGradient><linearGradient id="t2_lucc" x1="0" y1="0" x2="1" y2="1"><stop offset=".30" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".47" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".18"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="t2_spazz" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
  <clipPath id="t2_dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
-<g id="cornice"><rect width="630" height="882" rx="38" fill="url(#t2_cor)"/></g>
+<g id="cornice"><rect width="630" height="882" rx="38" fill="url(#t2_met)"/></g>
 <g id="foto" clip-path="url(#t2_dentro)">
  <rect x="8" y="8" width="614" height="866" fill="#071518"/>
  <rect x="78" y="8" width="544" height="866" fill="url(#t2_bg)"/><polygon points="78,8 622,8 622,441 78,147" fill="#ffe39a" fill-opacity=".22"/><polygon points="78,874 78,614 622,813 622,874" fill="#ffe39a" fill-opacity=".16"/>
  <g fill="#0b2c30" stroke="#3fb8b0" stroke-opacity=".35" stroke-width="3"><circle cx="350.0" cy="258" r="92"/><path d="M150.0,874 C150.0,438 210.0,378 350.0,378 C490.0,378 550.0,438 550.0,874 Z"/></g><text x="350.0" y="568" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="6" fill="#9fe6df">FOTO IN ARRIVO</text>
  <rect x="78" y="8" width="544" height="866" fill="url(#t2_ov)"/>
- <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#t2_fa)"/>
+ <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#t2_metv)"/>
 </g>
 <text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">GOLD · ROSA 2026/27</text>
-<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">00</text>
+<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="url(#t2_metv)">00</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ffe39a"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#ffe39a">NOME</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">COGNOME</text>
 
+<g id="effetto-metallo"><path d="M38,0 H592 A38,38 0 0 1 630,38 V844 A38,38 0 0 1 592,882 H38 A38,38 0 0 1 0,844 V38 A38,38 0 0 1 38,0 Z M78,8 H592 A30,30 0 0 1 622,38 V844 A30,30 0 0 1 592,874 H78 Z" fill-rule="evenodd" fill="#fff" filter="url(#t2_spazz)"/><rect width="630" height="882" rx="38" fill="url(#t2_lucc)"/></g>
 </svg><text x="1695.0" y="80" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" letter-spacing="8" fill="#ffe39a">GOLD</text></svg>

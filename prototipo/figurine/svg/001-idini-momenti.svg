@@ -5,6 +5,7 @@
  <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8b0"/><stop offset="1" stop-color="#088289"/></linearGradient>
  <radialGradient id="bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#0e4a4f"/><stop offset="1" stop-color="#02090a"/></radialGradient>
  <linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ 
  <clipPath id="dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
 </defs>
 <g id="cornice"><rect width="630" height="882" rx="38" fill="url(#cor)"/></g>
@@ -22,4 +23,5 @@
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#9fe6df">MARCO</text>
 <text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">IDINI</text>
 <text x="598" y="800" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="74" fill="#3fb8b0">001</text><text x="598" y="836" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="4" fill="#fff">N. SERIE</text>
+
 </svg>
