@@ -1,0 +1,21 @@
+{
+ "stagione": "2026/27",
+ "uscite": [
+  {
+   "n": 1,
+   "data": "2026-12-05",
+   "tipo": "momenti",
+   "fascia": "PRIMA USCITA",
+   "motivo": "Lancio del gioco delle figurine · Gameday Demones–Fenix, 8ª giornata",
+   "squadra": "dr2",
+   "numero": "33",
+   "nome": "Marco",
+   "cognome": "Idini",
+   "foto": "idini-sc.png",
+   "stile": "scontornata",
+   "valore": "001",
+   "etichetta_valore": "N. serie",
+   "svg": "svg/001-idini-momenti.svg"
+  }
+ ]
+}

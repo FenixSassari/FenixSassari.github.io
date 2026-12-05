@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Genera gli SVG delle figurine Fenix dal registro.
+
+Uso (dalla cartella del repo):  python3 prototipo/figurine/genera.py
+
+Legge  prototipo/figurine/registro.json
+Scrive prototipo/figurine/svg/NNN-cognome-tipo.svg  (una per uscita)
+       prototipo/figurine/svg/ultima.svg             (sempre l'ultima uscita)
+"""
+import base64, json, os
+from html import escape
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+IMG = os.path.join(QUI, '..', 'img')
+
+# colori per tipo: cornice (2 stop), fascia (2 stop), testo fascia, sfondo foto (centro, bordo), accento
+TIPI = {
+    'base':        dict(fascia='ROSA {stagione}', cor=('#ed701b', '#e8b977'), fa=('#0b474d', '#0b474d'), ft='#9fe6df', bg=('#0e3a40', '#030708'), acc='#ed701b', nome='#3fb8b0'),
+    'top-scorer':  dict(fascia='TOP SCORER',          cor=('#ff5a1f', '#ffd9a0'), fa=('#ff5a1f', '#ed701b'), ft='#ffffff', bg=('#6a2c08', '#140703'), acc='#ed701b', nome='#ffd9a0'),
+    'terzo-tempo': dict(fascia='RE DEL TERZO TEMPO',  cor=('#c58a1c', '#ffe7a3'), fa=('#f5c451', '#c58a1c'), ft='#1b1203', bg=('#4a3208', '#0d0902'), acc='#f5c451', nome='#f5c451'),
+    'momenti':     dict(fascia='MOMENTI',             cor=('#3fb8b0', '#d8fffb'), fa=('#3fb8b0', '#088289'), ft='#03201e', bg=('#0e4a4f', '#02090a'), acc='#3fb8b0', nome='#9fe6df'),
+}
+SQUADRE = {'bf': 'B FEM', 'dr2': 'DR2', 'uisp': 'UISP'}
+W, H, R = 630, 882, 38          # carta 2,5 x 3,5
+B = 8                           # spessore cornice
+FW = 70                         # larghezza fascia
+
+
+def data_uri(nome):
+    p = os.path.join(IMG, nome)
+    mime = 'image/png' if nome.endswith('.png') else 'image/jpeg'
+    with open(p, 'rb') as f:
+        return f'data:{mime};base64,' + base64.b64encode(f.read()).decode()
+
+
+def svg(u, stagione):
+    t = TIPI[u['tipo']]
+    fascia = (u.get('fascia') or t['fascia']).format(stagione=stagione).upper()
+    x0, y0, x1, y1 = B + FW, B, W - B, H - B          # area foto
+    pw, ph = x1 - x0, y1 - y0
+    e = escape
+    if u.get('stile') == 'azione':
+        foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
+        fondo = ''
+    else:
+        fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
+                 f'<image href="{data_uri("fenice-linee.jpg")}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" opacity=".35" style="mix-blend-mode:screen"/>')
+        foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0 + ph*0.06:.0f}" width="{pw}" height="{ph:.0f}" preserveAspectRatio="xMidYMax meet"/>'
+    stat = ''
+    if u.get('valore'):
+        stat = (f'<text x="{x1-24}" y="{y1-74}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="74" fill="{t["acc"]}">{e(str(u["valore"]))}</text>'
+                f'<text x="{x1-24}" y="{y1-38}" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="4" fill="#fff">{e(u.get("etichetta_valore","").upper())}</text>')
+    cx = B + FW/2
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+<title>Figurina Fenix n. {u["n"]:03d} · {e(u["nome"])} {e(u["cognome"])} · {e(fascia)}</title>
+<defs>
+ <linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["cor"][0]}"/><stop offset=".5" stop-color="{t["cor"][1]}"/><stop offset="1" stop-color="{t["cor"][0]}"/></linearGradient>
+ <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["fa"][0]}"/><stop offset="1" stop-color="{t["fa"][1]}"/></linearGradient>
+ <radialGradient id="bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="{t["bg"][0]}"/><stop offset="1" stop-color="{t["bg"][1]}"/></radialGradient>
+ <linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ <clipPath id="dentro"><rect x="{B}" y="{B}" width="{W-2*B}" height="{H-2*B}" rx="{R-B}"/></clipPath>
+</defs>
+<g id="cornice"><rect width="{W}" height="{H}" rx="{R}" fill="url(#cor)"/></g>
+<g id="foto" clip-path="url(#dentro)">
+ <rect x="{B}" y="{B}" width="{W-2*B}" height="{H-2*B}" fill="#071518"/>
+ {fondo}
+ {foto}
+ <rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#ov)"/>
+ <rect id="fascia" x="{B}" y="{B}" width="{FW}" height="{H-2*B}" fill="url(#fa)"/>
+</g>
+<text id="testo-fascia" transform="translate({cx+9:.0f} {H/2:.0f}) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="{t["ft"]}">{e(fascia)}</text>
+<text id="numero" x="{x0+22}" y="{y0+92}" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">{e(u["numero"])}</text>
+<text id="squadra" x="{x1-24}" y="{y0+50}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">{SQUADRE[u["squadra"]]}</tspan></text>
+<rect x="{x0+22}" y="{y1-148}" width="62" height="6" fill="{t["acc"]}"/>
+<text id="nome" x="{x0+22}" y="{y1-102}" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="{t["nome"]}">{e(u["nome"].upper())}</text>
+<text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
+{stat}
+</svg>
+'''
+
+
+def main():
+    reg = json.load(open(os.path.join(QUI, 'registro.json')))
+    out = os.path.join(QUI, 'svg')
+    os.makedirs(out, exist_ok=True)
+    ultima = None
+    for u in reg['uscite']:
+        nome = f'{u["n"]:03d}-{u["cognome"].lower().replace(" ", "-")}-{u["tipo"]}.svg'
+        u['svg'] = 'svg/' + nome
+        s = svg(u, reg['stagione'])
+        open(os.path.join(out, nome), 'w').write(s)
+        ultima = s
+    if ultima:
+        open(os.path.join(out, 'ultima.svg'), 'w').write(ultima)
+    json.dump(reg, open(os.path.join(QUI, 'registro.json'), 'w'), ensure_ascii=False, indent=1)
+    print(len(reg['uscite']), 'figurine generate')
+
+
+if __name__ == '__main__':
+    main()
