@@ -260,6 +260,7 @@ nav button,nav .nl{gap:2px;padding:2px;min-width:56px}
 nav button svg,nav .nl svg{width:21px;height:21px}
 nav .ball{width:48px;height:48px;margin-top:-20px;box-shadow:0 6px 14px rgba(237,112,27,.45)}
 nav .ball svg{width:26px;height:26px}
+nav .ball{min-width:0;flex:0 0 48px;padding:0;aspect-ratio:1/1;box-sizing:border-box}
 .screen{padding-bottom:72px}#s-home{padding-bottom:72px}
 header{padding:calc(6px + env(safe-area-inset-top)) 18px 6px}
 header img{height:26px}
@@ -315,11 +316,15 @@ nav button.on{color:#fff}
 .grid3 .fig2 .back p.come{font-size:8px;line-height:1.2;color:#9fb6b5;text-align:center;margin-top:2px}
 .fig2 .face:not(.back) .num{position:absolute}
 /* figurine uscite (svg) */
+/* stessi angoli arrotondati della grafica delle figurine (rx 38 su 630x882) */
+#album .card .face,.zoom .zc .face{border-radius:6.03% / 4.31%}
+#album .card .face .in{border-radius:5.2% / 3.7%}
+.fig.usc img.svgc{border-radius:6.03% / 4.31%}
 .fig.usc .face:not(.back){padding:0;background:none;box-shadow:0 10px 22px rgba(0,0,0,.5)}
 .fig.usc .face:not(.back) .in{background:none}
 .fig.usc .face:not(.back) .in::after{display:none}
 .fig.usc img.svgc{width:100%;height:100%;object-fit:contain;display:block}
-.fig.usc .molt{position:absolute;z-index:3;top:-6px;right:-6px;background:var(--ar);color:#fff;font-weight:900;font-size:11px;border-radius:999px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.fig.usc .molt{position:absolute;z-index:3;top:-7px;right:-7px;background:var(--ar);color:#fff;font-weight:900;font-size:11px;border-radius:999px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .fig .back p.coll{font-size:9px;color:var(--sab);line-height:1.3;margin-top:4px;font-weight:600}
 .grid3 .usc .back .kicker{display:none}
 .zoom{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,10,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -330,7 +335,7 @@ nav button.on{color:#fff}
 .zoom .zc{position:absolute;inset:0;perspective:1200px;cursor:pointer;transition:transform .35s ease,filter .35s;transform:translate(calc(var(--p)*34px),calc(var(--p)*-22px)) rotate(calc(var(--p)*6deg)) scale(calc(1 - var(--p)*.07));filter:brightness(calc(1 - var(--p)*.25))}
 .zoom .zc.top{animation:pop .3s ease}
 @keyframes pop{from{transform:scale(.85)}to{transform:none}}
-.zoom .zc .face{padding:0;background:none;border-radius:4.5% / 3.2%;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.zoom .zc .face{padding:0;background:none;border-radius:6.03% / 4.31%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .zoom .zc .face img{width:100%;height:100%;display:block}
 .zoom .zc.on .card-in{transform:rotateY(180deg)}
 .zoom .zc .back{background:linear-gradient(160deg,#ed701b,#e8b977 50%,#ed701b);padding:6px}
@@ -469,7 +474,7 @@ nav button.on{color:#fff}
 
   <nav>
     <button data-go="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Partite</button>
-    <button data-go="fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/></svg>Squadre</button>
+    <button data-go="fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/></svg>Album</button>
     <button class="ball on" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg></button>
     <button data-go="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>Diario</button>
     <a class="nl" href="/soci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Amici</a>
