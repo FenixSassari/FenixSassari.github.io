@@ -51,9 +51,9 @@
   {
    "n": 3,
    "data": "2026-12-05",
-   "tipo": "momenti",
+   "tipo": "base",
    "fascia": "PISTOLINE",
-   "motivo": "Pistoline",
+   "motivo": "Pistoline · 19 punti",
    "squadra": "dr2",
    "numero": "19",
    "nome": "Nicola",
@@ -67,9 +67,10 @@
    "fuoco_v": 0.57,
    "fuoco_pos": 0.5,
    "zoom": 1.0,
-   "valore": "003",
-   "etichetta_valore": "N. serie",
-   "svg": "svg/003-lusso-momenti.svg"
+   "valore": "19",
+   "etichetta_valore": "punti",
+   "svg": "svg/003-lusso-base.svg",
+   "livello": "gold"
   }
  ]
 }
