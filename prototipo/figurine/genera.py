@@ -20,6 +20,11 @@ TIPI = {
     'terzo-tempo': dict(fascia='RE DEL TERZO TEMPO',  cor=('#c58a1c', '#ffe7a3'), fa=('#f5c451', '#c58a1c'), ft='#1b1203', bg=('#4a3208', '#0d0902'), acc='#f5c451', nome='#f5c451'),
     'momenti':     dict(fascia='MOMENTI',             cor=('#3fb8b0', '#d8fffb'), fa=('#3fb8b0', '#088289'), ft='#03201e', bg=('#0e4a4f', '#02090a'), acc='#3fb8b0', nome='#9fe6df'),
 }
+LIVELLI = {
+    'base':   ('#ed701b', '#e8b977'),
+    'silver': ('#8e9aa3', '#f4f7f9'),
+    'gold':   ('#b8862b', '#ffe39a'),
+}
 SQUADRE = {'bf': 'B FEM', 'dr2': 'DR2', 'uisp': 'UISP'}
 W, H, R = 630, 882, 38          # carta 2,5 x 3,5
 B = 8                           # spessore cornice
@@ -34,7 +39,13 @@ def data_uri(nome):
 
 
 def svg(u, stagione):
-    t = TIPI[u['tipo']]
+    t = dict(TIPI[u['tipo']])
+    if u.get('livello'):
+        t['cor'] = LIVELLI[u['livello']]
+        if u['tipo'] == 'base' and u['livello'] != 'base':
+            c0, c1 = LIVELLI[u['livello']]
+            t.update(fa=(c1, c0), ft='#0b1416', acc=c1, nome=c1, fac=c1,
+                     bg={'silver': ('#2c363c', '#05080a'), 'gold': ('#4a3509', '#0b0702')}[u['livello']])
     fascia = (u.get('fascia') or t['fascia']).format(stagione=stagione).upper()
     x0, y0, x1, y1 = B + FW, B, W - B, H - B          # area foto
     pw, ph = x1 - x0, y1 - y0
@@ -98,7 +109,7 @@ def prefissa(s, p):
     return s
 
 
-def base_rosa(stagione):
+def base_rosa(stagione, uscite=()):
     """Una figurina base per ogni atleta delle rose (dati.json) + il foglio con tutte."""
     d = json.load(open(os.path.join(QUI, '..', 'dati.json')))
     out = os.path.join(QUI, 'svg', 'base'); os.makedirs(out, exist_ok=True)
@@ -124,7 +135,9 @@ def base_rosa(stagione):
     COL, G, T = 7, 40, 120
     righe, y, parti = 0, 0, []
     tit = {'bf': 'SERIE B FEMMINILE', 'dr2': 'PROMOZIONE DR2', 'uisp': 'UISP MASCHILE'}
-    for sq in ('bf', 'dr2', 'uisp'):
+    carte = [('uscite', c) for c in uscite] + carte
+    tit['uscite'] = 'USCITE'
+    for sq in (('uscite',) if uscite else ()) + ('bf', 'dr2', 'uisp'):
         cs = [c for q, c in carte if q == sq]
         parti.append(f'<text x="{G}" y="{y+80}" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">{tit[sq]} · {len(cs)}</text>')
         y += T
@@ -135,8 +148,25 @@ def base_rosa(stagione):
         y += ((len(cs) + COL - 1) // COL) * (H + G) + G
     LW = G + COL * (W + G)
     foglio = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {y}" width="{LW}" height="{y}"><rect width="{LW}" height="{y}" fill="#071518"/>' + ''.join(parti) + '</svg>'
-    open(os.path.join(QUI, 'svg', 'tutte-le-base.svg'), 'w').write(foglio)
+    open(os.path.join(QUI, 'svg', 'tutte-le-figurine.svg'), 'w').write(foglio)
     print(len(carte), 'figurine base generate')
+
+
+def template(stagione):
+    """Base vuota delle figurine nelle tre versioni: base, silver, gold."""
+    out = os.path.join(QUI, 'svg', 'template'); os.makedirs(out, exist_ok=True)
+    parti, G = [], 40
+    for i, liv in enumerate(('base', 'silver', 'gold')):
+        u = dict(n=0, tipo='base', livello=liv, squadra='dr2', numero='00', nome='Nome', cognome='Cognome', foto=None,
+                 fascia=f'{liv.upper()} · ROSA {stagione}')
+        s = svg(u, stagione)
+        open(os.path.join(out, f'template-{liv}.svg'), 'w').write(s)
+        inner = prefissa(s, f't{i}_').split('>', 1)[1].rsplit('</svg>', 1)[0]
+        parti.append(f'<svg x="{G + i*(W+G)}" y="{G+70}" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{inner}</svg>'
+                     f'<text x="{G + i*(W+G) + W/2}" y="{G+40}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" letter-spacing="8" fill="{LIVELLI[liv][1]}">{liv.upper()}</text>')
+    LW, LH = G + 3*(W+G), H + 2*G + 70
+    open(os.path.join(out, 'template-base-silver-gold.svg'), 'w').write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {LH}" width="{LW}" height="{LH}"><rect width="{LW}" height="{LH}" fill="#071518"/>' + ''.join(parti) + '</svg>')
 
 
 def main():
@@ -144,17 +174,20 @@ def main():
     out = os.path.join(QUI, 'svg')
     os.makedirs(out, exist_ok=True)
     ultima = None
+    usc = []
     for u in reg['uscite']:
         nome = f'{u["n"]:03d}-{u["cognome"].lower().replace(" ", "-")}-{u["tipo"]}.svg'
         u['svg'] = 'svg/' + nome
         s = svg(u, reg['stagione'])
         open(os.path.join(out, nome), 'w').write(s)
         ultima = s
+        usc.append(s)
     if ultima:
         open(os.path.join(out, 'ultima.svg'), 'w').write(ultima)
     json.dump(reg, open(os.path.join(QUI, 'registro.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(reg['uscite']), 'figurine generate')
-    base_rosa(reg['stagione'])
+    base_rosa(reg['stagione'], usc)
+    template(reg['stagione'])
 
 
 if __name__ == '__main__':

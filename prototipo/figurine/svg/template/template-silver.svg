@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 882" width="630" height="882">
+<title>Figurina Fenix n. 000 · Nome Cognome · SILVER · ROSA 2026/27</title>
+<defs>
+ <linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e9aa3"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
+ <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
+ <radialGradient id="bg" cx=".55" cy=".3" r=".8"><stop offset="0" stop-color="#2c363c"/><stop offset="1" stop-color="#05080a"/></radialGradient>
+ <linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity=".55"/><stop offset=".22" stop-color="#071518" stop-opacity="0"/><stop offset=".55" stop-color="#071518" stop-opacity="0"/><stop offset=".88" stop-color="#071518" stop-opacity=".95"/></linearGradient>
+ <clipPath id="dentro"><rect x="8" y="8" width="614" height="866" rx="30"/></clipPath>
+</defs>
+<g id="cornice"><rect width="630" height="882" rx="38" fill="url(#cor)"/></g>
+<g id="foto" clip-path="url(#dentro)">
+ <rect x="8" y="8" width="614" height="866" fill="#071518"/>
+ <rect x="78" y="8" width="544" height="866" fill="url(#bg)"/><polygon points="78,8 622,8 622,441 78,147" fill="#f4f7f9" fill-opacity=".22"/><polygon points="78,874 78,614 622,813 622,874" fill="#f4f7f9" fill-opacity=".16"/>
+ <g fill="#0b2c30" stroke="#3fb8b0" stroke-opacity=".35" stroke-width="3"><circle cx="350.0" cy="258" r="92"/><path d="M150.0,874 C150.0,438 210.0,378 350.0,378 C490.0,378 550.0,438 550.0,874 Z"/></g><text x="350.0" y="568" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" letter-spacing="6" fill="#9fe6df">FOTO IN ARRIVO</text>
+ <rect x="78" y="8" width="544" height="866" fill="url(#ov)"/>
+ <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#fa)"/>
+</g>
+<text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#0b1416">SILVER · ROSA 2026/27</text>
+<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">00</text>
+<text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
+<rect x="100" y="726" width="62" height="6" fill="#f4f7f9"/>
+<text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#f4f7f9">NOME</text>
+<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">COGNOME</text>
+
+</svg>
