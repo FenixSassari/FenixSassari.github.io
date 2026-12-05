@@ -11,7 +11,7 @@
    "numero": "12",
    "nome": "Marco",
    "cognome": "Idini",
-   "foto": "idini-esteso.jpg",
+   "foto": "idini.jpg",
    "stile": "azione",
    "valore": "001",
    "etichetta_valore": "N. serie",
@@ -20,8 +20,8 @@
     368,
     215
    ],
-   "zoom": 0.85,
-   "fuoco_pos": 0.6
+   "zoom": 0.75,
+   "fuoco_pos": 0.55
   }
  ]
 }

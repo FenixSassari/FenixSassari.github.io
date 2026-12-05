@@ -89,17 +89,28 @@ def svg(u, stagione):
             fxp, fyp = u['fuoco']
             cxp = x0 + pw * u.get('fuoco_pos', 0.5)          # dove va la testa (0 = sinistra, 1 = destra)
             ix = cxp - fxp * z; iy = y0 + ph * 0.40 - fyp * z
-            ix = min(x0, max(ix, x1 - iw * z)); iy = min(y0, iy)
+            ix = min(x0, ix); iy = min(y0, iy)
             fondo_img = iy + ih * z
-            foto = f'<image href="{data_uri(u["foto"])}" x="{ix:.0f}" y="{iy:.0f}" width="{iw*z:.0f}" height="{ih*z:.0f}"/>'
-            if fondo_img < y1:   # foto più corta della carta: sfuma in basso nel fondo scuro
-                foto += (f'<linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071518" stop-opacity="0"/>'
-                         f'<stop offset="1" stop-color="#071518"/></linearGradient>'
-                         f'<rect x="{x0}" y="{fondo_img-140:.0f}" width="{pw}" height="140" fill="url(#sf)"/>'
-                         f'<rect x="{x0}" y="{fondo_img-1:.0f}" width="{pw}" height="{y1-fondo_img+1:.0f}" fill="#071518"/>')
+            W_, H_ = iw * z, ih * z
+            # la foto sfuma a destra e in basso nello sfondo della carta (sfaccettature + fenice)
+            dx = 0 if ix + W_ >= x1 else 110      # sfuma a destra solo se la foto non arriva al bordo
+            dy = 0 if iy + H_ >= y1 else 160
+            foto = (f'<linearGradient id="sfr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+                    f'<linearGradient id="sfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+                    f'<mask id="sfR" maskUnits="userSpaceOnUse" x="{ix:.0f}" y="{iy:.0f}" width="{W_:.0f}" height="{H_:.0f}">'
+                    f'<rect x="{ix:.0f}" y="{iy:.0f}" width="{W_-dx:.0f}" height="{H_:.0f}" fill="#fff"/>'
+                    f'<rect x="{ix+W_-dx:.0f}" y="{iy:.0f}" width="{dx}" height="{H_:.0f}" fill="url(#sfr)"/></mask>'
+                    f'<mask id="sfB" maskUnits="userSpaceOnUse" x="{ix:.0f}" y="{iy:.0f}" width="{W_:.0f}" height="{H_:.0f}">'
+                    f'<rect x="{ix:.0f}" y="{iy:.0f}" width="{W_:.0f}" height="{H_-dy:.0f}" fill="#fff"/>'
+                    f'<rect x="{ix:.0f}" y="{iy+H_-dy:.0f}" width="{W_:.0f}" height="{dy}" fill="url(#sfb)"/></mask>'
+                    f'<g mask="url(#sfR)"><image href="{data_uri(u["foto"])}" x="{ix:.0f}" y="{iy:.0f}" width="{W_:.0f}" height="{H_:.0f}" mask="url(#sfB)"/></g>')
+            fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
+                     f'<polygon points="{x0},{y0} {x1},{y0} {x1},{y0+ph*.50:.0f} {x0},{y0+ph*.16:.0f}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".22"/>'
+                     f'<polygon points="{x0},{y1} {x0},{y0+ph*.70:.0f} {x1},{y0+ph*.93:.0f} {x1},{y1}" fill="{t.get("fac", t["fa"][0])}" fill-opacity=".16"/>'
+                     + fenice(u))
         else:
             foto = f'<image href="{data_uri(u["foto"])}" x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice"/>'
-        fondo = ''
+            fondo = ''
     else:
         # sfaccettature come nel sito + fenice con la testa al centro della carta
         fondo = (f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" fill="url(#bg)"/>'
@@ -163,7 +174,7 @@ def svg(u, stagione):
 
 
 def prefissa(s, p):
-    for i in ('cor', 'fa', 'bg', 'ov', 'dentro', 'sf', 'metv', 'met', 'lucc', 'spazz'):
+    for i in ('cor', 'fa', 'bg', 'ov', 'dentro', 'sfr', 'sfb', 'sfR', 'sfB', 'metv', 'met', 'lucc', 'spazz'):
         s = s.replace(f'id="{i}"', f'id="{p}{i}"').replace(f'url(#{i})', f'url(#{p}{i})')
     return s
 
