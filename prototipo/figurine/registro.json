@@ -23,6 +23,30 @@
    "zoom": 1.2,
    "fuoco_pos": 0.53,
    "fuoco_v": 0.5
+  },
+  {
+   "n": 2,
+   "data": "2026-12-05",
+   "tipo": "base",
+   "livello": "silver",
+   "fascia": "BILLY BOY · MR DOPPIA DOPPIA",
+   "motivo": "Mr doppia doppia",
+   "squadra": "dr2",
+   "numero": "4",
+   "nome": "Noura",
+   "cognome": "Aliadam",
+   "foto": "ali-azione.jpg",
+   "stile": "azione",
+   "fuoco": [
+    560,
+    800
+   ],
+   "fuoco_v": 0.53,
+   "fuoco_pos": 0.5,
+   "zoom": 1.05,
+   "valore": "002",
+   "etichetta_valore": "N. serie",
+   "svg": "svg/002-aliadam-base.svg"
   }
  ]
 }
