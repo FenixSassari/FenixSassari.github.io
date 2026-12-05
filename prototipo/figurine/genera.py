@@ -36,7 +36,7 @@ FW = 70                         # larghezza fascia
 
 
 # fenice wireframe disegnata da Paolo (vettoriale, coordinate della carta 630x882)
-FENICE_SCALA = 1.5   # ingrandimento attorno alla testa
+FENICE_SCALA = 2.0   # ingrandimento attorno alla testa
 FENICE = open(os.path.join(QUI, 'fenice.svgfrag')).read()
 FENICE_COL = {   # riempimento, occhi, linee
     'base':   ('#03564C', '#ABFFF5', '#038E81'),
