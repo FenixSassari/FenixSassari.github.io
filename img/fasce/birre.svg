@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" rx="10" fill="#0b2c30"/>
+<g transform="translate(14,16)"><path d="M4 8h22v40a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f2b233"/><path d="M4 8h22v7H4z" fill="#fff"/><circle cx="8" cy="7" r="5" fill="#fff"/><circle cx="16" cy="5" r="6" fill="#fff"/><circle cx="24" cy="7" r="5" fill="#fff"/><path d="M26 20h6a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-6" fill="none" stroke="#f2b233" stroke-width="4"/></g>
+<text x="86" y="44" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="24" fill="#fff" text-anchor="middle">4+1</text>
+<text x="86" y="60" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="8" fill="#e8b977" text-anchor="middle" letter-spacing="1.5">AL CAMPO</text></svg>

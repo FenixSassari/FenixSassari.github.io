@@ -110,6 +110,10 @@
   .fa.best{border-color:rgba(232,185,119,.6)}
   .fa.best.on{border-color:var(--arancio)}
   .fa .tag{position:absolute;top:-10px;right:14px;background:#e8b977;color:#1a0d02;font-size:.68rem;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:3px 9px}
+  .fa .thumbs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .fa .thumbs img{height:44px;width:66px;object-fit:cover;border-radius:8px;background:#0b2c30}
+  .fa .thumbs img.fg{width:32px;object-fit:contain;background:none}
+  .fa .thumbs img.ic{object-fit:contain}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/css/fenix-pagine.css?v=2">
@@ -127,11 +131,11 @@
     <div class="fasce" id="fasce">
       <h2>Scegli la tua fascia</h2>
       <button type="button" class="fa" data-f="cuore" data-v="10"><span class="fn">Cuore Fenix</span><span class="fp">10 €</span>
-        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li></ul></button>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li></ul><span class="thumbs"><img src="/img/tessera-3d.jpg" alt="" class=""></span></button>
       <button type="button" class="fa on" data-f="orgoglio" data-v="20"><span class="fn">Orgoglio Fenix</span><span class="fp">20 €</span>
-        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li></ul></button>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li></ul><span class="thumbs"><img src="/img/tessera-3d.jpg" alt="" class=""><img src="/prototipo/figurine/svg/ultima.svg" alt="" class="fg"><img src="/img/maglietta.jpg" alt="" class=""></span></button>
       <button type="button" class="fa best" data-f="anima" data-v="50"><span class="tag">COMPLETA</span><span class="fn">Anima Fenix</span><span class="fp">da 50 €</span>
-        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li><li>Invito "FeniX - 10 anni di Fenix"</li><li>Promozione 4+1 al campo</li></ul></button>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li><li>Invito "FeniX - 10 anni di Fenix"</li><li>Promozione 4+1 al campo</li></ul><span class="thumbs"><img src="/img/tessera-3d.jpg" alt="" class=""><img src="/prototipo/figurine/svg/ultima.svg" alt="" class="fg"><img src="/img/maglietta.jpg" alt="" class=""><img src="/img/fasce/fenix10.svg" alt="" class="ic"><img src="/img/fasce/birre.svg" alt="" class="ic"></span></button>
     </div>
 
     <div id="conMaglia">
