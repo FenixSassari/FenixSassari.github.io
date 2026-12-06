@@ -533,7 +533,7 @@ header.home{display:none}
 .stand:before{top:0;background:linear-gradient(#020809,transparent)}.stand:after{bottom:0;background:linear-gradient(transparent,#020809)}
 .names{position:absolute;left:4px;right:4px;top:0;display:flex;flex-direction:column;gap:9px;animation:nmy 40s linear infinite;z-index:1}
 .stand.r .names{animation-duration:46s;animation-direction:reverse}
-.names span{display:block;background:rgba(7,21,24,.86);border:1px solid rgba(232,185,119,.35);border-radius:6px;padding:4px 3px;text-align:center;font-size:8.5px;line-height:1.15;font-weight:800;letter-spacing:.04em;color:#f3e7cf;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.names span{display:block;background:rgba(7,21,24,.86);border:1px solid rgba(232,185,119,.35);border-radius:6px;padding:4px 2px;text-align:center;font-size:7.5px;line-height:1.15;font-weight:800;letter-spacing:.04em;color:#f3e7cf;text-transform:uppercase;overflow-wrap:anywhere;word-break:break-word}
 .names span small{display:block;font-size:7.5px;font-weight:600;color:#e8b977;letter-spacing:.06em}
 @keyframes nmy{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .decal{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
@@ -543,6 +543,19 @@ header.home{display:none}
 .ar-cta a+a{background:var(--ar);color:#1a0d02}
 .ar-cta b{display:block;font-size:12px;font-weight:900}.ar-cta small{font-size:10px;opacity:.8}
 @media (prefers-reduced-motion:reduce){.ban .tr,.names,.stand .crowd{animation:none}}
+
+.arena-wrap{display:block;overflow-y:auto;padding:0}
+.ar-scr{height:100dvh;display:flex;flex-direction:column;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 12px 10px}
+.ar-giu{text-align:center;font-size:9px;letter-spacing:.3em;color:#7f9c9b;font-weight:700;animation:giu 1.6s ease-in-out infinite}
+@keyframes giu{50%{transform:translateY(3px)}}
+.spl{display:flex;flex-direction:column;gap:8px}
+#splCampo{padding:6px 12px 40px}
+.spl h5{margin:14px 2px 2px;font-size:10px;letter-spacing:.22em;color:var(--tq);font-weight:800}
+.spc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:rgba(11,71,77,.35);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left}
+.spc .lg{width:64px;height:64px;border-radius:12px;background:#0a1f21;display:grid;place-items:center;overflow:hidden}
+.spc .lg img{width:88%;height:88%;object-fit:contain}
+.spc b{font-size:14px;font-weight:900;display:block;color:#fff}.spc span{font-size:12px;color:#c9dad8;line-height:1.35}
+.spc.big{grid-template-columns:84px 1fr;padding:12px 14px;border-color:rgba(232,185,119,.35)}.spc.big .lg{width:84px;height:84px}
 </style>
 </head>
 <body>
@@ -655,11 +668,7 @@ header.home{display:none}
           <a class="btn" href="/foto">Carica le foto</a><p class="nota">Galleria in arrivo.</p></div></details>
 
         <details class="sch" id="sch-spo"><summary><span class="ic">🤝</span><b>Sponsor</b><small>Chi ci sostiene</small></summary>
-          <div class="in"><div class="spo">
-            <h5>Serie B femminile</h5><span>Farmacia San Paolo</span><span>Pedramare</span><span>Cugusi</span><span>Taula</span>
-            <h5>Promozione DR2</h5><span>Gatto Fuori</span><span>Holiday Rent Sardinia</span><span>Eccellentemente</span><span>Farmacia Ena</span>
-            <h5>UISP</h5><span>New Gate 25</span><span>La Barberia Doro</span>
-          </div><p class="nota">Loghi in arrivo. Vuoi sostenere i Fenix con la tua attività? Scrivici.</p></div></details>
+          <div class="in"><div class="spl" id="splClub"></div><p class="nota">Vuoi sostenere i Fenix con la tua attività? <a href="mailto:fenixsassariasd@gmail.com?subject=Sponsor%20Fenix%202026%2F27">Scrivici</a>.</p></div></details>
 
         <details class="sch"><summary><span class="ic">i</span><b>Chi siamo e contatti</b><small>Direttivo, email</small></summary>
           <div class="in"><ul class="dir"><li><b>Paolo Casu</b> presidente</li><li><b>Fabrizio Ruiu</b> vicepresidente</li><li><b>Alessandro Paolo Anselmi</b> segretario</li><li><b>Enrico Longo</b> consigliere</li><li><b>Antonio Murgia</b> consigliere</li></ul>
@@ -681,7 +690,7 @@ header.home{display:none}
   <div class="zoom" id="zoom"><button class="close" aria-label="Chiudi">✕</button><div class="stack"></div><p class="cnt"></p></div>
 
   <!-- CAMPO -->
-  <div class="court-wrap arena-wrap" id="campo">
+  <div class="court-wrap arena-wrap" id="campo"><div class="ar-scr">
     <div class="ar-top"><span class="ar-k">IL CAMPO DEI FENIX</span><button class="close" id="chiudi">Chiudi ✕</button></div>
     <div class="arena">
       <div class="ban" id="banT"></div>
@@ -702,6 +711,9 @@ header.home{display:none}
       <a href="/soci"><b>Il tuo nome in tribuna</b><small>Diventa Amico Fenix</small></a>
       <a href="mailto:fenixsassariasd@gmail.com?subject=Sponsor%20Fenix%202026%2F27"><b>Il tuo marchio in campo</b><small>Diventa sponsor</small></a>
     </div>
+    <div class="ar-giu">I NOSTRI SPONSOR ↓</div>
+    </div>
+    <div class="spl" id="splCampo"></div>
   </div>
 
   <nav>
@@ -939,9 +951,22 @@ $('#entraCampo').onclick = () => $('#campo').classList.add('on');
 $('#chiudi').onclick = () => $('#campo').classList.remove('on');
 // sponsor: livello decide la dimensione nel campo (bronze grandi nelle lunette, base piccoli)
 const SPONSOR = [
-  {n:'Farmacia San Paolo', f:'farmacia-san-paolo', l:'bronze'}, {n:'Gatto Fuori', f:'gatto-fuori', l:'bronze'}, {n:'Holiday Rent Sardinia', f:'holiday-rent-sardinia', l:'bronze'},
-  {n:'Eccellentemente', f:'eccellentemente', l:'bronze'}, {n:'Farmacia Ena', f:'farmacia-ena', l:'bronze'}, {n:'New Gate 25', f:'new-gate-25', l:'bronze'},
-  {n:'Pedramare', f:'pedramare', l:'base'}, {n:'Cugusi', f:'cugusi', l:'base'}, {n:'Taula', f:'taula', l:'base'}, {n:'La Barberia Doro', f:'barberia-doro', l:'base'}];
+  {n:'Farmacia San Paolo', f:'farmacia-san-paolo', l:'bronze', t:'bf', d:'Farmacia di quartiere in via Besta 4 a Sassari: consiglio professionale e attenzione alla salute di tutta la famiglia.'},
+  {n:'Gatto Fuori', f:'gatto-fuori', l:'bronze', t:'dr2', d:''},
+  {n:'Holiday Rent Sardinia', f:'holiday-rent-sardinia', l:'bronze', t:'dr2', d:''},
+  {n:'Eccellentemente', f:'eccellentemente', l:'bronze', t:'dr2', d:'Agenzia di marketing e comunicazione a 360 gradi.'},
+  {n:'Farmacia Ena', f:'farmacia-ena', l:'bronze', t:'dr2', d:''},
+  {n:'New Gate 25', f:'new-gate-25', l:'bronze', t:'uisp', d:'Il circolo di via Fermi, con noi da dieci anni: un compagno di squadra che non ha mai smesso di crederci.'},
+  {n:'Pedramare', f:'pedramare', l:'base', t:'bf', d:'Emotional Land: bar panoramico, ristorante e location per eventi tra Alghero e Bosa.'},
+  {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
+  {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
+  {n:'La Barberia Doro', f:'barberia-doro', l:'base', t:'uisp', d:'In via Grazia Deledda 155A a Sassari: barba e capelli sempre in ordine, in campo e fuori.'}];
+function listaSponsor(){
+  const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
+  return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => x.t === k).sort((a,b) => (a.l==='bronze'?0:1) - (b.l==='bronze'?0:1)).map(x =>
+    `<div class="spc ${x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.svg" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
+}
+if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 // posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
 const POSTI = {bronze:[[22,15,26],[78,15,26],[50,29.5,20],[22,85,26],[78,85,26],[50,70.5,20]], base:[[15,41,17],[85,41,17],[15,59,17],[85,59,17]]};
 let SOCI = [];
@@ -955,6 +980,7 @@ function arena(){
   const nomi = SOCI.length ? SOCI : ['Il tuo|nome qui','Amico|Fenix 26/27'];
   const chip = n => { const [a, ...b] = n.includes('|') ? n.split('|') : n.split(' '); return `<span>${a}${b.length ? `<small>${b.join(' ')}</small>` : ''}</span>`; };
   const col = k => { let a = nomi.slice(k % nomi.length).concat(nomi.slice(0, k % nomi.length)); while (a.length < 14) a = a.concat(a); const h = a.map(chip).join(''); return h + h; };
+  $('#splCampo').innerHTML = listaSponsor(); $('#campo').scrollTop = 0;
   $('#nmL').innerHTML = col(0); $('#nmR').innerHTML = col(Math.ceil(nomi.length/2));
 }
 $('#entraCampo').addEventListener('click', arena);
