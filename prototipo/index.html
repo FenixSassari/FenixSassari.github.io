@@ -556,6 +556,27 @@ header.home{display:none}
 .spc .lg img{width:88%;height:88%;object-fit:contain}
 .spc b{font-size:14px;font-weight:900;display:block;color:#fff}.spc span{font-size:12px;color:#c9dad8;line-height:1.35}
 .spc.big{grid-template-columns:84px 1fr;padding:12px 14px;border-color:rgba(232,185,119,.35)}.spc.big .lg{width:84px;height:84px}
+
+/* richiamo campo in home */
+.gocampo{position:relative;display:block;width:100%;height:190px;margin-top:14px;border:0;border-radius:20px;overflow:hidden;padding:0;cursor:pointer;font:inherit;color:#fff;text-align:left;box-shadow:0 0 0 1px rgba(237,112,27,.5),0 12px 30px rgba(237,112,27,.18)}
+.gocampo .gc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotate(90deg) scale(2.1);filter:brightness(.55) saturate(.9)}
+.gocampo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,24,.92) 30%,rgba(7,21,24,.2))}
+.gocampo .gc-led{position:absolute;left:0;right:0;bottom:0;height:26px;background:#050607;overflow:hidden;white-space:nowrap;z-index:2;display:flex}
+.gocampo .gc-led i{font-style:normal;font-weight:900;font-size:11px;letter-spacing:.18em;line-height:26px;color:#ffb36b;text-shadow:0 0 6px rgba(237,112,27,.9);animation:banx 30s linear infinite;padding-right:0}
+.gocampo .gc-tx{position:absolute;left:16px;top:16px;right:40%;z-index:2;display:flex;flex-direction:column;gap:4px}
+.gocampo small{font-size:10px;letter-spacing:.25em;color:var(--tq);font-weight:800}
+.gocampo b{font-size:26px;font-weight:900;line-height:1}
+.gocampo em{font-style:normal;font-size:12px;color:#c9dad8}
+.gocampo .gc-btn{align-self:flex-start;margin-top:8px;background:var(--ar);color:#1a0d02;font-weight:900;font-size:12px;letter-spacing:.14em;border-radius:999px;padding:8px 14px;animation:pulsa 1.8s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 8px rgba(237,112,27,0)}0%,100%{box-shadow:0 0 0 0 rgba(237,112,27,.55)}}
+.gocampo .gc-lg{position:absolute;right:-6%;top:12%;width:44%;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6));animation:gira 12s ease-in-out infinite alternate}
+@keyframes gira{to{transform:rotate(8deg) scale(1.05)}}
+/* campo: menu sempre visibile */
+#campo{bottom:calc(58px + env(safe-area-inset-bottom))}
+.ar-scr{height:calc((100dvh - 58px) * .8);min-height:520px}
+.ban{flex:0 0 64px}.ban .tr img{height:58px;width:58px}
+.stand .crowd{inset:-14px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cg fill='%23315f63'%3E%3Ccircle cx='7' cy='7' r='4'/%3E%3Cpath d='M0 23c0-6 3-10 7-10s7 4 7 10z'/%3E%3C/g%3E%3Cg fill='%23285256'%3E%3Ccircle cx='21' cy='18' r='4'/%3E%3Cpath d='M14 34c0-6 3-10 7-10s7 4 7 10z'/%3E%3Cpath d='M15 25l-3-8 1.6-.6 3 7zM27 25l3-8-1.6-.6-3 7z'/%3E%3C/g%3E%3C/svg%3E") 0 0/28px 32px;opacity:.9}
+.names span{background:rgba(7,21,24,.72)}
 </style>
 </head>
 <body>
@@ -589,18 +610,19 @@ header.home{display:none}
         <div class="lab rev">ULTIMI RISULTATI<small>TOCCA PER IL DIARIO</small></div>
         <div class="rs rev" id="rs"></div>
         <div id="hfig"></div>
+        <button class="gocampo rev" id="entraCampo">
+          <img class="gc-bg" src="/prototipo/img/campo.jpg" alt="">
+          <span class="gc-led"><i>FARMACIA SAN PAOLO ● GATTO FUORI ● HOLIDAY RENT SARDINIA ● ECCELLENTEMENTE ● FARMACIA ENA ● NEW GATE 25 ● PEDRAMARE ● CUGUSI ● TAULA ● LA BARBERIA DORO ● </i><i>FARMACIA SAN PAOLO ● GATTO FUORI ● HOLIDAY RENT SARDINIA ● ECCELLENTEMENTE ● FARMACIA ENA ● NEW GATE 25 ● PEDRAMARE ● CUGUSI ● TAULA ● LA BARBERIA DORO ● </i></span>
+          <span class="gc-tx"><small>IL CAMPO DEI FENIX</small><b>Entra in campo</b><em>Gli sponsor sul parquet, gli Amici Fenix in tribuna</em><span class="gc-btn">ENTRA →</span></span>
+          <img class="gc-lg" src="/prototipo/img/loghi/fenix-2627-semplice.svg" alt="">
+        </button>
         <div class="lab rev">SOSTIENI I FENIX</div>
         <a class="am rev" href="/soci"><img src="/img/tessera-3d.jpg" alt=""><div><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></div><i>→</i></a>
         <a class="am dk rev" href="/dona"><img src="/prototipo/img/sostieni.jpg" alt=""><div><b>Fai una donazione</b><small>Libera: palestra, trasferte e divise</small></div><i>→</i></a>
         <a class="am dk rev" href="/foto"><img src="/prototipo/img/idini-azione.jpg" alt=""><div><b>Carica le tue foto</b><small>Partite, trasferte e terzi tempi</small></div><i>→</i></a>
       </div>
 
-      <div class="sec">
-        <button class="entra" id="entraCampo">
-          <svg viewBox="0 0 64 90" aria-hidden="true"><rect x="2" y="2" width="60" height="86" fill="none" stroke="#fff" stroke-width="2"/><line x1="2" y1="45" x2="62" y2="45" stroke="#fff" stroke-width="2"/><circle cx="32" cy="45" r="9" fill="#ed701b" stroke="#fff" stroke-width="2"/><rect x="21" y="2" width="22" height="22" fill="#088289" stroke="#fff" stroke-width="2"/><rect x="21" y="66" width="22" height="22" fill="#088289" stroke="#fff" stroke-width="2"/></svg>
-          <span><b>Entra in campo</b><small>Il campo dei Fenix: gli sponsor sul parquet, gli Amici Fenix in tribuna</small></span>
-        </button>
-      </div>
+
     </section>
 
     <!-- TABELLONE -->
@@ -931,7 +953,7 @@ function diario(){
 }
 
 function vai(s){
-  S = s;
+  S = s; const cp = document.getElementById('campo'); if (cp) cp.classList.remove('on');
   document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-'+s));
   document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === s));
   if (s==='fig') figurine(); if (s==='dia') diario(); if (s==='home') home();
@@ -977,7 +999,13 @@ function arena(){
   const cnt = {bronze:0, base:0};
   $('#decals').innerHTML = SPONSOR.map(x => { const p = POSTI[x.l][cnt[x.l]++]; if (!p) return '';
     return `<div class="decal" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[2]*0.6}%"><img src="${src(x)}" alt="${x.n}"></div>`; }).join('');
-  const nomi = SOCI.length ? SOCI : ['Il tuo|nome qui','Amico|Fenix 26/27'];
+  const vis = new Set(), nomi = [];
+  const add = n => { n = (n||'').trim(); if (n && !vis.has(n.toLowerCase())) { vis.add(n.toLowerCase()); nomi.push(n); } };
+  SOCI.forEach(add);
+  if (ROSTER) Object.values(ROSTER).forEach(r => { r.atleti.forEach(a => { if (a[5] === 'segreta' || !a[1]) return; add(a[1] === 'Ali' ? 'Ali' : `${a[2]} ${a[1]}`); });
+    r.staff.forEach(x => { if (x[2]) add(`${x[2]} ${x[1]}`); }); });
+  for (let i = nomi.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [nomi[i], nomi[j]] = [nomi[j], nomi[i]]; }
+  nomi.push('Il tuo|nome qui');
   const chip = n => { const [a, ...b] = n.includes('|') ? n.split('|') : n.split(' '); return `<span>${a}${b.length ? `<small>${b.join(' ')}</small>` : ''}</span>`; };
   const col = k => { let a = nomi.slice(k % nomi.length).concat(nomi.slice(0, k % nomi.length)); while (a.length < 14) a = a.concat(a); const h = a.map(chip).join(''); return h + h; };
   $('#splCampo').innerHTML = listaSponsor(); $('#campo').scrollTop = 0;
