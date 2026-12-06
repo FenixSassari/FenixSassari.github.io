@@ -583,6 +583,67 @@ header.home{display:none}
 .tees .tee{flex:0 0 auto;width:240px;position:relative;border-radius:12px;overflow:hidden;background:#fff}
 .tees .tee img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .tees .tee span{position:absolute;left:8px;top:8px;background:rgba(7,21,24,.85);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:999px;padding:4px 10px}
+
+/* CLUB NUOVO */
+.cl2{padding-bottom:20px}
+.cl2 button{font:inherit;color:inherit;border:0;padding:0;text-align:left;cursor:pointer}
+.cl-hero{position:relative;display:block;width:100%;height:250px;border-radius:22px;overflow:hidden;background:#0a1f21;margin-top:14px}
+.cl-hero img,.cl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cl-hero:after,.cl-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,21,24,0) 35%,rgba(7,21,24,.95))}
+.cl-hero .t{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:block}
+.cl-hero small{font-size:10px;letter-spacing:.22em;color:#e8b977;font-weight:800}
+.cl-hero b{display:block;font-size:24px;font-weight:900;margin:2px 0 6px;color:#fff}
+.cl-hero .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9dad8;gap:8px}
+.btn2{background:var(--ar);color:#1a0d02;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:999px;padding:9px 14px;white-space:nowrap}
+.cl-lab{font-size:10px;letter-spacing:.22em;color:var(--tq);font-weight:700;margin:20px 2px 8px;display:flex;justify-content:space-between}.cl-lab small{color:#7f9c9b;font-size:10px}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-tile{position:relative;display:block;height:150px;border-radius:18px;overflow:hidden;background:#0b474d}
+.cl-tile .t{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;display:block}
+.cl-tile b{font-size:15px;font-weight:900;display:block;color:#fff}.cl-tile .t span{font-size:11px;color:#c9dad8}
+.cl-tile.spo{background:#050607}
+.cl-logos{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.cl-logos .r{display:flex;gap:14px;width:max-content;animation:banx 22s linear infinite}.cl-logos .r+.r{animation-direction:reverse;animation-duration:26s}
+.cl-logos img{position:static;width:46px;height:46px;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,190,120,.7))}
+.cl-tl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}.cl-tl::-webkit-scrollbar{display:none}
+.cl-tl button{flex:0 0 auto;border:1px solid var(--line)!important;border-radius:14px;padding:10px 12px!important;background:rgba(11,71,77,.35);min-width:120px}
+.cl-tl i{font-style:normal;font-size:11px;color:var(--tq);font-weight:800;letter-spacing:.1em;display:block}.cl-tl b{display:block;font-size:14px;font-weight:900;margin-top:2px;color:#fff;white-space:nowrap}
+.cl-tl .oro{border-color:#e8b977!important}.cl-tl .oro i{color:#e8b977}
+.cl-dir{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.cl-dir::-webkit-scrollbar{display:none}
+.cl-dir div{flex:0 0 auto;text-align:center;width:78px}
+.cl-dir .av{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;background:linear-gradient(135deg,#0b474d,#0a1f21);border:2px solid var(--tq);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--tq)}
+.cl-dir b{font-size:11px;display:block;line-height:1.15}.cl-dir small{font-size:9px;color:#9fb6b5;letter-spacing:.08em;text-transform:uppercase}
+.cl-mail{margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:#e9eeee;color:#0a1f21;border-radius:14px;padding:12px 14px;font-weight:800;font-size:13px;text-decoration:none}.cl-mail .go{color:var(--ar)}
+/* foglio a tutto schermo */
+.sheet{position:absolute;left:0;right:0;top:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:19;background:#071518;color:#fff;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;overflow-y:auto}
+.sheet.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sh-in{padding:calc(14px + env(safe-area-inset-top)) 18px 30px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sh-top b{font-size:20px;font-weight:900}.sh-top .close{position:static}
+#shB .in{padding:0}
+/* storia */
+.sto-num{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sto-num div{background:linear-gradient(160deg,#0e3c40,#081a1c);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.sto-num b{display:block;font-size:36px;font-weight:900;line-height:1;color:var(--ar)}.sto-num .oro b{color:#e8b977}
+.sto-num span{display:block;font-size:9px;letter-spacing:.14em;color:#c9dad8;text-transform:uppercase;margin-top:6px;line-height:1.3}
+.sto-bars{margin-top:10px;background:linear-gradient(160deg,#0e3c40,#081a1c);border:1px solid var(--line);border-radius:16px;padding:14px 12px 10px}
+.sto-bars h4{margin:0 0 10px;font-size:10px;letter-spacing:.2em;color:#9fb6b5;font-weight:700}
+.sto-bg{display:flex;align-items:flex-end;gap:5px;height:120px}
+.sto-bg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.sto-bg i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#3fb8b0,#0b474d);height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.sto-bg div.ult i{background:linear-gradient(180deg,#ed701b,#6a2c08)}
+.sto-bg em{font-style:normal;font-size:10px;font-weight:800;margin-bottom:3px}.sto-bg small{font-size:8px;color:#7f9c9b;margin-top:4px}
+.sto-lab{font-size:10px;letter-spacing:.22em;color:var(--tq);font-weight:700;margin:20px 2px 10px}
+.sto-tl{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px 8px}.sto-tl::-webkit-scrollbar{display:none}
+.sto-trk{display:flex;gap:12px;width:max-content;position:relative;padding-top:20px}
+.sto-trk:before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:linear-gradient(90deg,#3fb8b0,#e8b977 45%,#ed701b)}
+.sto-s{width:230px;scroll-snap-align:center;position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0d2b2e,#081a1c);border:1px solid var(--line);padding:16px 14px;min-height:300px;display:flex;flex-direction:column}
+.sto-s .y{position:absolute;right:-8px;top:-14px;font-size:96px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);letter-spacing:-4px}
+.sto-s .st{font-size:12px;letter-spacing:.16em;font-weight:800;color:#9fb6b5}
+.sto-s svg{width:72px;height:72px;margin:18px 0 12px}
+.sto-s b{font-size:19px;font-weight:900;line-height:1.1;color:#fff}.sto-s p{margin:6px 0 0;font-size:12px;color:#c9dad8;line-height:1.4}
+.sto-s .tess{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-size:11px;color:#9fb6b5}.sto-s .tess i{font-style:normal;font-weight:900;font-size:16px;color:#fff}
+.sto-s.oro{background:linear-gradient(180deg,#5b4220,#140f06);border-color:#e8b977}.sto-s.oro .st{color:#e8b977}
+.sto-s.arg{background:linear-gradient(180deg,#2c363c,#0c1214);border-color:#7f8f96}.sto-s.off{opacity:.6}
+.sto-s.now{background:linear-gradient(180deg,#6a2c08,#140904);border-color:var(--ar)}.sto-s.now .st{color:#ffb36b}
 </style>
 </head>
 <body>
@@ -656,44 +717,53 @@ header.home{display:none}
     <section class="screen" id="s-club">
       <div class="kicker">FENIX SASSARI A.S.D. · DAL 2017</div>
       <h2>Il club<br><span>dei Fenix</span></h2>
-      <div class="club">
+      <div class="cl2">
+        <button class="cl-hero" data-sh="amico"><img src="/img/tessera-3d.jpg" alt=""><span class="t"><small>TESSERA 2026/27</small><b>Diventa Amico Fenix</b><span class="row"><span>Maglietta, albo, libro soci · da 40 €</span><span class="btn2">ENTRA →</span></span></span></button>
+        <div class="cl-lab">SOSTIENI E SCOPRI</div>
+        <div class="cl-grid">
+          <button class="cl-tile" data-sh="dona"><img src="/prototipo/img/sostieni.jpg" alt=""><span class="t"><b>Dona</b><span>Libera, per palestra e trasferte</span></span></button>
+          <button class="cl-tile" data-sh="vetrina"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt=""><span class="t"><b>Vetrina</b><span>Divise, felpe e T-shirt</span></span></button>
+          <button class="cl-tile spo" data-sh="sponsor"><span class="cl-logos" id="clLogos"></span><span class="t"><b>Sponsor</b><span>Chi ci sostiene</span></span></button>
+          <button class="cl-tile" data-sh="foto"><img src="/prototipo/img/idini-azione.jpg" alt=""><span class="t"><b>Foto e terzi tempi</b><span>Carica le tue foto</span></span></button>
+        </div>
+        <div class="cl-lab">10 ANNI DI FENIX<small>SCORRI →</small></div>
+        <div class="cl-tl" id="clTl"></div>
+        <div class="cl-lab">CHI SIAMO</div>
+        <div class="cl-dir">
+          <div><span class="av">PC</span><b>Paolo Casu</b><small>Presidente</small></div>
+          <div><span class="av">FR</span><b>Fabrizio Ruiu</b><small>Vice</small></div>
+          <div><span class="av">AA</span><b>Alessandro Anselmi</b><small>Segretario</small></div>
+          <div><span class="av">EL</span><b>Enrico Longo</b><small>Consigliere</small></div>
+          <div><span class="av">AM</span><b>Antonio Murgia</b><small>Consigliere</small></div>
+        </div>
+        <a class="cl-mail" href="mailto:fenixsassariasd@gmail.com"><span>fenixsassariasd@gmail.com</span><span class="go">SCRIVICI →</span></a>
+      </div>
+      <div class="club" style="display:none">
 
-        <details class="sch" open><summary><span class="ic">♥</span><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></summary>
+        <details class="sch" data-k="amico"><summary><span class="ic">♥</span><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></summary>
           <div class="in"><img class="hero" src="/img/tessera-3d.jpg" alt="">
           <ul class="li"><li>Tessera Amico Fenix 2026/27</li><li>Maglietta commemorativa degli Amici</li><li>Il tuo nome nell'albo degli Amici Fenix</li><li>Entri nel libro soci della società</li></ul>
           <a class="btn" href="/soci">Diventa Amico Fenix</a></div></details>
 
-        <details class="sch"><summary><span class="ic">€</span><b>Sostieni i Fenix</b><small>Donazione libera</small></summary>
+        <details class="sch" data-k="dona"><summary><span class="ic">€</span><b>Sostieni i Fenix</b><small>Donazione libera</small></summary>
           <div class="in"><img class="hero" src="/prototipo/img/sostieni.jpg" alt="">
           <p>Ogni euro va in campo: affitto delle palestre, trasferte in tutta la Sardegna, divise e iscrizioni ai campionati di tre squadre.</p>
           <a class="btn" href="/dona">Fai una donazione</a></div></details>
 
-        <details class="sch"><summary><span class="ic">👕</span><b>Vetrina</b><small>Divise, felpe e T-shirt</small></summary>
+        <details class="sch" data-k="vetrina"><summary><span class="ic">👕</span><b>Vetrina</b><small>Divise, felpe e T-shirt</small></summary>
           <div class="in"><h5 class="teeh">Divise</h5><div class="tees"><div class="tees-tr" style="animation-duration:30s"><div class="tee"><img src="/prototipo/img/merch/divisa-woman-2026-scura.jpg" alt="" loading="lazy"><span>WOMAN 2026</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-woman-2026-chiara.jpg" alt="" loading="lazy"><span>WOMAN 2026</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-guest-2025.jpg" alt="" loading="lazy"><span>GUEST 2025</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-home-2023.jpg" alt="" loading="lazy"><span>HOME 2023</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-woman-2026-scura.jpg" alt="" loading="lazy"><span>WOMAN 2026</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-woman-2026-chiara.jpg" alt="" loading="lazy"><span>WOMAN 2026</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-guest-2025.jpg" alt="" loading="lazy"><span>GUEST 2025</span></div><div class="tee"><img src="/prototipo/img/merch/divisa-home-2023.jpg" alt="" loading="lazy"><span>HOME 2023</span></div></div></div><h5 class="teeh">T-shirt</h5><div class="tees"><div class="tees-tr" style="animation-duration:45s"><div class="tee"><img src="/img/maglietta.jpg" alt="" loading="lazy"><span>AMICI 26/27</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-1.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2026.jpg" alt="" loading="lazy"><span>2026</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2024.jpg" alt="" loading="lazy"><span>2024</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2023.jpg" alt="" loading="lazy"><span>2023</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2022.jpg" alt="" loading="lazy"><span>2022</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2019.jpg" alt="" loading="lazy"><span>2019</span></div><div class="tee"><img src="/img/maglietta.jpg" alt="" loading="lazy"><span>AMICI 26/27</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-1.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2026.jpg" alt="" loading="lazy"><span>2026</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2024.jpg" alt="" loading="lazy"><span>2024</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2023.jpg" alt="" loading="lazy"><span>2023</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2022.jpg" alt="" loading="lazy"><span>2022</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2019.jpg" alt="" loading="lazy"><span>2019</span></div></div></div><p class="nota">Per ora niente vendita: la maglietta arriva con la tessera Amico Fenix.</p></div></details>
 
-        <details class="sch"><summary><span class="ic">★</span><b>History</b><small>10 anni di Fenix</small></summary>
-          <div class="in"><ol class="tl">
-            <li><i>2017</i><b>Nascono i Fenix</b><span>Fondati da Paolo Casu, Fabrizio Ruiu, Alessandro Paolo Anselmi, Enrico Longo e Antonio Murgia. Primo campionato UISP.</span></li>
-            <li><i>2017/18</i><b>Finale Pole B vinta</b><span>La finale dei playout della prima stagione.</span></li>
-            <li><i>2018/19</i><b>Semifinale UISP</b></li>
-            <li><i>2019/20</i><b>Campionato interrotto</b></li>
-            <li><i>2020/21</i><b>Campionato interrotto</b></li>
-            <li class="oro"><i>2021/22</i><b>Campioni UISP</b><span>Il primo titolo.</span></li>
-            <li><i>2022/23</i><b>2° posto UISP</b><span>Finale a Uri.</span></li>
-            <li><i>2023/24</i><b>2° posto UISP</b><span>Finale a Olmedo.</span></li>
-            <li><i>2024/25</i><b>2° posto UISP</b><span>Finale a Sassari.</span></li>
-            <li class="oro"><i>2025/26</i><b>Campioni UISP · 4° a Rimini</b><span>Secondo titolo con la finale vinta a Sassari contro Team Sassari, poi la coppa del 4° posto alle finali nazionali di Rimini. Nasce la Serie B femminile: 5° posto al primo anno.</span></li>
-            <li><i>2026/27</i><b>Tre squadre</b><span>Serie B femminile, UISP e il salto in FIP con la Promozione DR2.</span></li>
-          </ol><p class="nota">In arrivo: le rose di ogni stagione e le foto di squadra.</p></div></details>
+        <details class="sch" data-k="storia"><summary><span class="ic">★</span><b>History</b><small>10 anni di Fenix</small></summary>
+          <div class="in"><div id="storia"></div></div></details>
 
-        <details class="sch"><summary><span class="ic">📷</span><b>Foto e terzi tempi</b><small>Carica le tue foto</small></summary>
+        <details class="sch" data-k="foto"><summary><span class="ic">📷</span><b>Foto e terzi tempi</b><small>Carica le tue foto</small></summary>
           <div class="in"><p>Hai foto delle partite, delle trasferte o dei terzi tempi? Caricale: finiscono nell'archivio dei Fenix.</p>
           <a class="btn" href="/foto">Carica le foto</a><p class="nota">Galleria in arrivo.</p></div></details>
 
-        <details class="sch" id="sch-spo"><summary><span class="ic">🤝</span><b>Sponsor</b><small>Chi ci sostiene</small></summary>
+        <details class="sch" id="sch-spo" data-k="sponsor"><summary><span class="ic">🤝</span><b>Sponsor</b><small>Chi ci sostiene</small></summary>
           <div class="in"><div class="spl" id="splClub"></div><p class="nota">Vuoi sostenere i Fenix con la tua attività? <a href="mailto:fenixsassariasd@gmail.com?subject=Sponsor%20Fenix%202026%2F27">Scrivici</a>.</p></div></details>
 
-        <details class="sch"><summary><span class="ic">i</span><b>Chi siamo e contatti</b><small>Direttivo, email</small></summary>
+        <details class="sch" data-k="chi"><summary><span class="ic">i</span><b>Chi siamo e contatti</b><small>Direttivo, email</small></summary>
           <div class="in"><ul class="dir"><li><b>Paolo Casu</b> presidente</li><li><b>Fabrizio Ruiu</b> vicepresidente</li><li><b>Alessandro Paolo Anselmi</b> segretario</li><li><b>Enrico Longo</b> consigliere</li><li><b>Antonio Murgia</b> consigliere</li></ul>
           <a class="btn out" href="mailto:fenixsassariasd@gmail.com">fenixsassariasd@gmail.com</a></div></details>
 
@@ -736,6 +806,8 @@ header.home{display:none}
     </div>
     <div class="spl" id="splCampo"></div>
   </div>
+
+  <div class="sheet" id="sheet"><div class="sh-in"><div class="sh-top"><b id="shT"></b><button class="close" id="shX">Chiudi ✕</button></div><div id="shB"></div></div></div>
 
   <nav>
     <button data-go="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Partite</button>
@@ -952,7 +1024,7 @@ function diario(){
 }
 
 function vai(s){
-  S = s; const cp = document.getElementById('campo'); if (cp) cp.classList.remove('on');
+  S = s; const cp = document.getElementById('campo'); if (cp) cp.classList.remove('on'); if (typeof chiudiFoglio === 'function') chiudiFoglio();
   document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-'+s));
   document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === s));
   if (s==='fig') figurine(); if (s==='dia') diario(); if (s==='home') home();
@@ -1010,6 +1082,53 @@ function arena(){
   $('#splCampo').innerHTML = listaSponsor(); $('#campo').scrollTop = 0;
   $('#nmL').innerHTML = col(0); $('#nmR').innerHTML = col(Math.ceil(nomi.length/2));
 }
+
+// ---- CLUB: storia, fogli a tutto schermo
+const SVGI={coppa:'<svg viewBox="0 0 64 64"><path d="M18 10h28v14a14 14 0 0 1-28 0z" fill="#e8b977"/><path d="M18 14H8c0 10 6 14 10 14M46 14h10c0 10-6 14-10 14" stroke="#e8b977" stroke-width="3" fill="none"/><rect x="28" y="38" width="8" height="10" fill="#e8b977"/><rect x="20" y="48" width="24" height="6" rx="2" fill="#e8b977"/></svg>',
+ palla:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#ed701b"/><path d="M8 32h48M32 8v48M15 15c9 9 9 25 0 34M49 15c-9 9-9 25 0 34" stroke="#071518" stroke-width="2.5" fill="none"/></svg>',
+ medaglia:'<svg viewBox="0 0 64 64"><path d="M22 6l10 16 10-16" stroke="#c9d2d6" stroke-width="5" fill="none"/><circle cx="32" cy="38" r="17" fill="#c9d2d6"/><text x="32" y="45" font-size="18" font-weight="900" text-anchor="middle" fill="#2c363c" font-family="Montserrat">2</text></svg>',
+ semi:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#3fb8b0" stroke-width="4"/><path d="M32 18v14l9 6" stroke="#3fb8b0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ pausa:'<svg viewBox="0 0 64 64"><rect x="18" y="14" width="10" height="36" rx="3" fill="#9fb6b5"/><rect x="36" y="14" width="10" height="36" rx="3" fill="#9fb6b5"/></svg>',
+ tre:'<svg viewBox="0 0 64 64"><circle cx="16" cy="36" r="11" fill="#3fb8b0"/><circle cx="32" cy="28" r="13" fill="#ed701b"/><circle cx="48" cy="36" r="11" fill="#e8b977"/></svg>'};
+// tesserati per stagione dallo storico roster (giocatori, staff e dirigenti)
+const STORIA=[
+ {st:'2017/18',y:'17',ic:'palla',t:'Nascono i Fenix',p:'Primo campionato UISP e finale Pole B vinta.',n:18},
+ {st:'2018/19',y:'18',ic:'semi',t:'Semifinale UISP',n:18},
+ {st:'2019/20',y:'19',ic:'pausa',t:'Campionato interrotto',n:20,c:'off'},
+ {st:'2020/21',y:'20',ic:'pausa',t:'Campionato interrotto',n:19,c:'off'},
+ {st:'2021/22',y:'21',ic:'coppa',t:'Campioni UISP',p:'Il primo titolo.',n:21,c:'oro'},
+ {st:'2022/23',y:'22',ic:'medaglia',t:'2° posto UISP',p:'Finale a Uri.',n:22,c:'arg'},
+ {st:'2023/24',y:'23',ic:'medaglia',t:'2° posto UISP',p:'Finale a Olmedo.',n:26,c:'arg'},
+ {st:'2024/25',y:'24',ic:'medaglia',t:'2° posto UISP',p:'Finale a Sassari.',n:23,c:'arg'},
+ {st:'2025/26',y:'25',ic:'coppa',t:'Campioni UISP · 4° a Rimini',p:'Finale vinta a Sassari e coppa del 4° posto alle finali nazionali. Nasce la Serie B femminile: 5ª al primo anno.',n:38,c:'oro'},
+ {st:'2026/27',y:'26',ic:'tre',t:'Tre squadre',p:'Serie B femminile, UISP e il salto in FIP con la Promozione DR2.',n:49,c:'now'}];
+const STORIA_TOT = 89, STORIA_TITOLI = 2;
+(function(){
+  const mx = Math.max(...STORIA.map(s => s.n));
+  $('#storia').innerHTML = `<div class="sto-num"><div class="oro"><b data-n="${STORIA_TITOLI}">0</b><span>Titoli UISP</span></div><div><b data-n="${STORIA[STORIA.length-1].n}">0</b><span>Tesserati 2026/27</span></div><div><b data-n="${STORIA_TOT}">0</b><span>Tesserati dal 2017</span></div></div>
+   <div class="sto-bars"><h4>TESSERATI STAGIONE PER STAGIONE</h4><div class="sto-bg">${STORIA.map((s,i) => `<div class="${i===STORIA.length-1?'ult':''}"><em>${s.n}</em><i data-h="${s.n/mx*100}"></i><small>${s.y}</small></div>`).join('')}</div></div>
+   <div class="sto-lab">STAGIONE PER STAGIONE →</div>
+   <div class="sto-tl"><div class="sto-trk">${STORIA.map(s => `<div class="sto-s ${s.c||''}" id="sto-${s.y}"><div class="y">${s.y}</div><div class="st">${s.st}</div>${SVGI[s.ic]}<b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}<div class="tess"><i>${s.n}</i> tesserati</div></div>`).join('')}</div></div>`;
+  $('#clTl').innerHTML = STORIA.map(s => `<button class="${s.c==='oro'?'oro':''}" data-sh="storia" data-y="${s.y}"><i>${s.st}</i><b>${s.t.split(' · ')[0]}</b></button>`).join('');
+  const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.svg" alt="">`).join('');
+  $('#clLogos').innerHTML = `<span class="r">${lg}${lg}</span><span class="r">${lg}${lg}</span>`;
+})();
+const TITOLI_SH = {amico:'Diventa Amico Fenix', dona:'Sostieni i Fenix', vetrina:'Vetrina', sponsor:'Sponsor', foto:'Foto e terzi tempi', storia:'10 anni di Fenix', chi:'Chi siamo'};
+let SH = null;
+function apriFoglio(k, y){
+  chiudiFoglio();
+  const d = document.querySelector(`#s-club details[data-k="${k}"]`); if (!d) return;
+  const inn = d.querySelector('.in'); SH = {d, inn};
+  $('#shT').textContent = TITOLI_SH[k] || ''; $('#shB').appendChild(inn); $('#sheet').scrollTop = 0; const ap = $('#sheet').parentElement; if (ap) ap.scrollTop = 0; $('#sheet').classList.add('on');
+  if (k === 'storia'){
+    setTimeout(() => { inn.querySelectorAll('.sto-bg i').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h + '%', i*80));
+      inn.querySelectorAll('.sto-num b[data-n]').forEach(b => { const N = +b.dataset.n, t0 = performance.now(); const f = t => { const q = Math.min((t-t0)/1200,1); b.textContent = Math.round(N*(1-Math.pow(1-q,3))); if (q<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      if (y){ const c = document.getElementById('sto-'+y), tl = inn.querySelector('.sto-tl'); if (c && tl) tl.scrollTo({left: c.offsetLeft - (tl.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); } }, 350);
+  }
+}
+function chiudiFoglio(){ if (SH){ SH.d.appendChild(SH.inn); SH = null; } $('#sheet').classList.remove('on'); }
+$('#shX').onclick = chiudiFoglio;
+document.querySelectorAll('#s-club [data-sh]').forEach(b => b.onclick = () => apriFoglio(b.dataset.sh, b.dataset.y));
 $('#entraCampo').addEventListener('click', arena);
 let USCITE = [];
 document.addEventListener('click', e => { const z = $('#zoom'); if (z && z.classList.contains('on') && (e.target === z || e.target.closest('#zoom .close'))) z.classList.remove('on'); });
