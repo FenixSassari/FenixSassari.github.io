@@ -440,6 +440,10 @@ nav button.on{color:#fff}
 .board-in .topsc{text-align:center;font-size:11px;letter-spacing:.18em;color:#9fb6b5;margin-bottom:8px}
 .board-in .topsc b{color:var(--ar)}
 .board-in .where{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.board-in .pq{display:grid;grid-template-columns:minmax(70px,1.4fr) repeat(var(--n),1fr) 1fr;gap:2px 0;text-align:center;font-size:13px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.board-in .pq>div{padding:3px 0;color:#c9dad8}.board-in .pq .h{font-size:9px;letter-spacing:.15em;color:#9fb6b5}
+.board-in .pq .n{text-align:left;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-in .pq .w{color:var(--tq);font-weight:900}.board-in .pq .t{font-weight:900;color:#fff}
 .board-in .where .vai{color:var(--tq);font-weight:800;font-size:11px;letter-spacing:.15em;white-space:nowrap}
 .ultima .vs2{font-family:Montserrat,sans-serif;font-weight:900;color:var(--ar);font-size:18px}
 .ultima .cdq{color:var(--ar);font-weight:900;letter-spacing:.05em;font-size:12px}
@@ -640,6 +644,14 @@ const img = n => `/prototipo/img/${n}.jpg`;
 
 function badge(nome, sigla){ const u = logo(nome); return u ? `<div class="badge fx"><img src="${u}" alt=""></div>` : `<div class="badge">${sigla || nome.slice(0,3).toUpperCase()}</div>`; }
 
+function parz(g){
+  const m = g.note && /parziali/i.test(g.note) ? [...g.note.split(' · ')[0].matchAll(/(\d+)-(\d+)/g)].map(x => [+x[1], +x[2]]) : [];
+  if (!m.length || m.reduce((a,q)=>a+q[0],0) !== g.pc || m.reduce((a,q)=>a+q[1],0) !== g.po) return '';
+  const cella = (a,b) => `<div class="${a>b?'w':''}">${a}</div>`;
+  return `<div class="pq" style="--n:${m.length}"><div></div>${m.map((q,i)=>`<div class="h">${i<4?(i+1)+'Q':'OT'+(m.length>5?i-3:'')}</div>`).join('')}<div class="h">TOT</div>
+    <div class="n">${g.c}</div>${m.map(q=>cella(q[0],q[1])).join('')}<div class="t">${g.pc}</div>
+    <div class="n">${g.o}</div>${m.map(q=>cella(q[1],q[0])).join('')}<div class="t">${g.po}</div></div>`;
+}
 function tabellone(anim){
   const d = D[T], n = d.next, b = $('#board');
   const l = d.last, v = l.noi > l.loro;
@@ -652,7 +664,8 @@ function tabellone(anim){
         <div class="score"><b class="${gl.pc<gl.po?'lo':''}">${gl.pc}</b><i>–</i><b class="${gl.po<gl.pc?'lo':''}">${gl.po}</b></div>
         <div class="team ${gl.po<gl.pc?'lo':''}">${badge(gl.o)}${gl.o.toUpperCase()}</div></div>
       ${tops.length ? `<div class="topsc">TOP SCORER · <b>${tops.join(' · ')}</b> ${mx}</div>` : ''}
-      <div class="where">${gl.note ? gl.note.split(' · ')[0] : ''}<span class="vai">TABELLINO →</span></div>`;
+      ${parz(gl)}
+      <div class="where"><span></span><span class="vai">TABELLINO →</span></div>`;
     b.onclick = () => vai('dia');
   } else { b.innerHTML = '<div class="row small"><span>ULTIMA PARTITA</span></div><p class="where">Nessuna partita ancora giocata.</p>'; b.onclick = null; }
   if (anim){ b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); }
