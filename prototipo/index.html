@@ -649,6 +649,21 @@ header.home{display:none}
 .vtr .tee{position:relative;border-radius:16px;overflow:hidden;background:#fff}
 .vtr .tee img{display:block;width:100%;height:auto}
 .vtr .tee span{position:absolute;left:10px;top:10px;background:rgba(7,21,24,.85);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:999px;padding:5px 11px}
+.sto-v{list-style:none;margin:0;padding:0 0 10px;position:relative}
+.sto-v:before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:3px;border-radius:2px;background:linear-gradient(180deg,#3fb8b0,#e8b977 55%,#ed701b)}
+.sto-v li{position:relative;display:grid;grid-template-columns:50px 1fr;gap:12px;padding:8px 0;transition:transform .4s}
+.sto-v .nd{width:50px;height:50px;border-radius:50%;background:#0a1f21;border:2px solid #16383c;display:grid;place-items:center;position:relative;z-index:1}
+.sto-v .nd svg{width:30px;height:30px;margin:0}
+.sto-v .cv{background:linear-gradient(160deg,#0d2b2e,#081a1c);border:1px solid var(--line);border-radius:16px;padding:12px 14px;position:relative;overflow:hidden}
+.sto-v .st{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.14em;font-weight:800;color:#9fb6b5}
+.sto-v .st em{font-style:normal;font-size:10px;letter-spacing:.06em;font-weight:600;color:#7f9c9b}
+.sto-v b{display:block;font-size:17px;font-weight:900;margin-top:4px;color:#fff;line-height:1.15}
+.sto-v p{margin:5px 0 0;font-size:12px;color:#c9dad8;line-height:1.4}
+.sto-v .oro .nd{border-color:#e8b977;box-shadow:0 0 16px rgba(232,185,119,.35)}.sto-v .oro .cv{background:linear-gradient(160deg,#4a3519,#140f06);border-color:#e8b977}.sto-v .oro .st{color:#e8b977}
+.sto-v .arg .nd{border-color:#9fb6b5}.sto-v .arg .cv{background:linear-gradient(160deg,#283238,#0c1214);border-color:#5f6f76}
+.sto-v .off{opacity:.6}
+.sto-v .now .nd{border-color:#ed701b}.sto-v .now .cv{background:linear-gradient(160deg,#5a2507,#140904);border-color:#ed701b}.sto-v .now .st{color:#ffb36b}
+.sto-v li.hl .cv{box-shadow:0 0 0 2px #fff}
 </style>
 </head>
 <body>
@@ -1114,8 +1129,8 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
   const mx = Math.max(...STORIA.map(s => s.n));
   $('#storia').innerHTML = `<div class="sto-num"><div class="oro"><b data-n="${STORIA_TITOLI}">0</b><span>Titoli UISP</span></div><div><b data-n="${STORIA[STORIA.length-1].n}">0</b><span>Tesserati 2026/27</span></div><div><b data-n="${STORIA_TOT}">0</b><span>Tesserati dal 2017</span></div></div>
    <div class="sto-bars"><h4>TESSERATI STAGIONE PER STAGIONE</h4><div class="sto-bg">${STORIA.map((s,i) => `<div class="${i===STORIA.length-1?'ult':''}"><em>${s.n}</em><i data-h="${s.n/mx*100}"></i><small>${s.y}</small></div>`).join('')}</div></div>
-   <div class="sto-lab">STAGIONE PER STAGIONE →</div>
-   <div class="sto-tl"><div class="sto-trk">${STORIA.map(s => `<div class="sto-s ${s.c||''}" id="sto-${s.y}"><div class="y">${s.y}</div><div class="st">${s.st}</div>${SVGI[s.ic]}<b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}<div class="tess"><i>${s.n}</i> tesserati</div></div>`).join('')}</div></div>`;
+   <div class="sto-lab">STAGIONE PER STAGIONE</div>
+   <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#clTl').innerHTML = STORIA.map(s => `<button class="${s.c==='oro'?'oro':''}" data-sh="storia" data-y="${s.y}"><i>${s.st}</i><b>${s.t.split(' · ')[0]}</b></button>`).join('');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
   $('#clLogos').innerHTML = `<span class="r">${lg}${lg}</span><span class="r">${lg}${lg}</span>`;
@@ -1130,7 +1145,7 @@ function apriFoglio(k, y){
   if (k === 'storia'){
     setTimeout(() => { inn.querySelectorAll('.sto-bg i').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h + '%', i*80));
       inn.querySelectorAll('.sto-num b[data-n]').forEach(b => { const N = +b.dataset.n, t0 = performance.now(); const f = t => { const q = Math.min((t-t0)/1200,1); b.textContent = Math.round(N*(1-Math.pow(1-q,3))); if (q<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
-      if (y){ const c = document.getElementById('sto-'+y), tl = inn.querySelector('.sto-tl'); if (c && tl) tl.scrollTo({left: c.offsetLeft - (tl.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); } }, 350);
+      if (y){ const c = document.getElementById('sto-'+y), sh = $('#sheet'); if (c){ c.classList.add('hl'); sh.scrollTo({top: c.offsetTop - 120, behavior:'smooth'}); setTimeout(() => c.classList.remove('hl'), 2200); } } }, 350);
   }
 }
 function chiudiFoglio(){ if (SH){ SH.d.appendChild(SH.inn); SH = null; } $('#sheet').classList.remove('on'); }
