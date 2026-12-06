@@ -389,7 +389,7 @@ nav button.on{color:#fff}
 .sch .li{padding-left:18px;margin:6px 0}
 .merch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .merch>div{border-radius:12px;background:#071518;padding:8px;display:flex;flex-direction:column;gap:2px;min-height:120px;justify-content:flex-end}
-.merch img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.merch img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px}.merch img.tee{height:120px;object-fit:cover;object-position:50% 40%}
 .merch .vuoto span{font-size:34px;flex:1;display:grid;place-items:center;opacity:.6}
 .merch b{font-size:13px}.merch small{font-size:11px;color:#9fb6b5}
 .tl{list-style:none;padding:0;margin:4px 0;position:relative}
@@ -524,8 +524,8 @@ header.home{display:none}
 .ban .tr i{font-style:normal;font-weight:900;font-size:13px;letter-spacing:.2em;color:#ffb36b;text-shadow:0 0 6px rgba(237,112,27,.9)}
 @keyframes banx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ar-mid{flex:1;min-height:0;display:flex;gap:6px;align-items:stretch;justify-content:center}
-.ar-mid .court{flex:0 0 auto;height:100%;width:auto;aspect-ratio:988/1660;max-width:66%;margin:0;transform:none;background:#e9dcc4;border-radius:6px;box-shadow:0 0 0 3px #f3e7cf,0 18px 50px rgba(0,0,0,.6);align-self:center;max-height:100%}
-.stand{flex:1;min-width:0;position:relative;overflow:hidden;border-radius:8px;background:#0a1d20;box-shadow:inset 0 0 24px rgba(0,0,0,.8)}
+.ar-mid .court{flex:0 0 auto;height:100%;width:auto;aspect-ratio:988/1660;max-width:none;margin:0;transform:none;background:#e9dcc4;border-radius:6px;box-shadow:0 0 0 3px #f3e7cf,0 18px 50px rgba(0,0,0,.6);align-self:center;max-height:100%}
+.stand{flex:1;min-width:48px;position:relative;overflow:hidden;border-radius:8px;background:#0a1d20;box-shadow:inset 0 0 24px rgba(0,0,0,.8)}
 .stand .crowd{position:absolute;inset:-12px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='22'%3E%3Ccircle cx='6' cy='6' r='3.6' fill='%23e9c7a0'/%3E%3Cpath d='M0 20a6 6 0 0 1 12 0z' fill='%23ed701b'/%3E%3Ccircle cx='18' cy='13' r='3.6' fill='%23d7a77c'/%3E%3Cpath d='M12 27a6 6 0 0 1 12 0z' fill='%233fb8b0'/%3E%3C/svg%3E") 0 0/24px 22px;opacity:.55;animation:tifo 1.4s ease-in-out infinite alternate}
 .stand.r .crowd{animation-delay:.7s;background-position:12px 0}
 @keyframes tifo{to{transform:translateY(-4px)}}
@@ -665,6 +665,8 @@ header.home{display:none}
         <details class="sch"><summary><span class="ic">👕</span><b>Merchandising</b><small>In arrivo</small></summary>
           <div class="in"><div class="merch">
             <div><img src="/img/maglietta.jpg" alt=""><b>Maglietta Amici Fenix</b><small>Inclusa con la tessera</small></div>
+            <div><img class="tee" src="/prototipo/img/merch/tshirt-2026.jpg" alt=""><b>T-shirt 2026</b><small>Edizione 2026</small></div>
+            <div><img class="tee" src="/prototipo/img/merch/tshirt-2019.jpg" alt=""><b>T-shirt 2019</b><small>Edizione 2019</small></div>
             <div class="vuoto"><span>👕</span><b>Divise 2026/27</b><small>In arrivo</small></div>
             <div class="vuoto"><span>🧢</span><b>Gadget Fenix</b><small>In arrivo</small></div>
             <div class="vuoto"><span>🧣</span><b>Sciarpa</b><small>Idea</small></div>
@@ -722,8 +724,6 @@ header.home{display:none}
           <img class="parq" src="/prototipo/img/campo.jpg" alt="">
           <div id="decals"></div>
           <img class="clg c1 smp" src="/prototipo/img/loghi/fenix-2627-semplice.svg" alt="">
-          <img class="clg c2" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
-          <img class="clg c3" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
         </div>
         <div class="stand r" id="stR"><div class="crowd"></div><div class="names" id="nmR"></div></div>
       </div>
