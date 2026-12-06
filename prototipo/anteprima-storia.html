@@ -47,7 +47,7 @@ h2{margin:6px 0 0;font-size:28px;font-weight:900;line-height:1.05}h2 span{color:
 <div class="lab">I NUMERI</div>
 <div class="num">
   <div class="oro"><b data-n="2">0</b><span>Titoli UISP</span></div>
-  <div><b data-n="48">0</b><span>Tesserati 2026/27</span></div>
+  <div><b data-n="49">0</b><span>Tesserati 2026/27</span></div>
   <div><b data-n="89">0</b><span>Tesserati dal 2017</span></div>
 </div>
 <div class="bars" id="bars"><h4>TESSERATI STAGIONE PER STAGIONE</h4><div class="bg" id="bg"></div></div>
@@ -64,16 +64,16 @@ const SEMI='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" 
 const PAUSA='<svg viewBox="0 0 64 64"><rect x="18" y="14" width="10" height="36" rx="3" fill="#9fb6b5"/><rect x="36" y="14" width="10" height="36" rx="3" fill="#9fb6b5"/></svg>';
 const TRE='<svg viewBox="0 0 64 64"><circle cx="16" cy="36" r="11" fill="#3fb8b0"/><circle cx="32" cy="28" r="13" fill="#ed701b"/><circle cx="48" cy="36" r="11" fill="#e8b977"/></svg>';
 const S=[
- {st:'2017/18',y:'17',ic:PALLA,t:'Nascono i Fenix',p:'Primo campionato UISP e finale Pole B vinta.',n:17},
- {st:'2018/19',y:'18',ic:SEMI,t:'Semifinale UISP',n:17},
- {st:'2019/20',y:'19',ic:PAUSA,t:'Campionato interrotto',p:'',n:19,c:'off'},
- {st:'2020/21',y:'20',ic:PAUSA,t:'Campionato interrotto',p:'',n:18,c:'off'},
+ {st:'2017/18',y:'17',ic:PALLA,t:'Nascono i Fenix',p:'Primo campionato UISP e finale Pole B vinta.',n:18},
+ {st:'2018/19',y:'18',ic:SEMI,t:'Semifinale UISP',n:18},
+ {st:'2019/20',y:'19',ic:PAUSA,t:'Campionato interrotto',p:'',n:20,c:'off'},
+ {st:'2020/21',y:'20',ic:PAUSA,t:'Campionato interrotto',p:'',n:19,c:'off'},
  {st:'2021/22',y:'21',ic:COPPA,t:'Campioni UISP',p:'Il primo titolo.',n:21,c:'oro'},
  {st:'2022/23',y:'22',ic:MEDAGLIA,t:'2° posto UISP',p:'Finale a Uri.',n:22,c:'arg'},
  {st:'2023/24',y:'23',ic:MEDAGLIA,t:'2° posto UISP',p:'Finale a Olmedo.',n:26,c:'arg'},
  {st:'2024/25',y:'24',ic:MEDAGLIA,t:'2° posto UISP',p:'Finale a Sassari.',n:23,c:'arg'},
  {st:'2025/26',y:'25',ic:COPPA,t:'Campioni UISP · 4° a Rimini',p:'Finale vinta a Sassari e coppa del 4° posto alle finali nazionali. Nasce la Serie B femminile: 5ª al primo anno.',n:38,c:'oro'},
- {st:'2026/27',y:'26',ic:TRE,t:'Tre squadre',p:'Serie B femminile, UISP e il salto in FIP con la Promozione DR2.',n:48,c:'now'}];
+ {st:'2026/27',y:'26',ic:TRE,t:'Tre squadre',p:'Serie B femminile, UISP e il salto in FIP con la Promozione DR2.',n:49,c:'now'}];
 document.getElementById('trk').innerHTML=S.map(s=>`<div class="s ${s.c||''}"><div class="y">${s.y}</div><div class="st">${s.st}</div>${s.ic}<b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}<div class="tess"><i>${s.n}</i> tesserati</div></div>`).join('');
 const mx=Math.max(...S.map(s=>s.n));
 document.getElementById('bg').innerHTML=S.map((s,i)=>`<div class="${i===S.length-1?'ult':''}"><em>${s.n}</em><i data-h="${s.n/mx*100}"></i><small>${s.y}</small></div>`).join('');
