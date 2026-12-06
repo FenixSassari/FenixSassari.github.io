@@ -80,14 +80,21 @@
    "fascia": "CAPITANO",
    "motivo": "Capitano UISP maschile",
    "squadra": "uisp",
-   "numero": "16",
+   "numero": "69",
    "nome": "Paolo",
    "cognome": "Carta",
-   "foto": "carta.png",
-   "stile": "scontornata",
+   "foto": "carta-2.jpg",
+   "stile": "azione",
    "valore": "004",
    "etichetta_valore": "n. serie",
-   "svg": "svg/004-carta-base.svg"
+   "svg": "svg/004-carta-base.svg",
+   "fuoco": [
+    280,
+    420
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0
   },
   {
    "n": 5,
@@ -100,11 +107,11 @@
    "numero": "12",
    "nome": "Roberta",
    "cognome": "Usai",
-   "foto": "usai.jpg",
+   "foto": "usai-3.jpg",
    "stile": "azione",
    "fuoco": [
-    220,
-    330
+    255,
+    310
    ],
    "fuoco_v": 0.5,
    "fuoco_pos": 0.5,
