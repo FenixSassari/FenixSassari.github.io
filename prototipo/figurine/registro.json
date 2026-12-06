@@ -119,6 +119,30 @@
    "valore": "005",
    "etichetta_valore": "n. serie",
    "svg": "svg/005-usai-base.svg"
+  },
+  {
+   "n": 6,
+   "data": "2026-12-06",
+   "tipo": "base",
+   "fascia": "TRENTELLO",
+   "motivo": "Trentello · 32 punti alla 1ª giornata contro Virtus Olbia",
+   "squadra": "dr2",
+   "numero": "45",
+   "nome": "Mirko",
+   "cognome": "Pilo",
+   "foto": "pilo-trentello.jpg",
+   "stile": "azione",
+   "fuoco": [
+    250,
+    390
+   ],
+   "fuoco_v": 0.52,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0,
+   "valore": "32",
+   "etichetta_valore": "punti",
+   "svg": "svg/006-pilo-base.svg",
+   "livello": "silver"
   }
  ]
 }
