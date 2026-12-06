@@ -404,6 +404,20 @@ nav button.on{color:#fff}
 .spo h5{width:100%;margin:8px 0 0;font-size:11px;letter-spacing:.2em;color:var(--tq);text-transform:uppercase}
 .spo span{background:#071518;border-radius:999px;padding:6px 12px;font-size:13px}
 .dir{list-style:none;padding:0}.dir li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}.dir b{color:#fff}
+.ultima{display:block;width:100%;text-align:left;color:#fff;font:inherit;cursor:pointer;background:rgba(5,14,16,.78);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:12px}
+.ultima .row{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.18em;color:#9fb6b5;font-weight:700}
+.ultima .es{padding:3px 8px;border-radius:999px;font-size:10px;letter-spacing:.14em;color:#06281f;background:#6fe3a5}
+.ultima .es.p{background:#ff8a7a;color:#2a0905}
+.ultima .ris{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0}
+.ultima .sq{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;min-width:0}
+.ultima .sq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ultima .sq.dx{justify-content:flex-end}
+.ultima .sq img.lg{width:24px;height:24px;flex:none}
+.ultima .sq.lo{opacity:.6}
+.ultima .pt{display:flex;align-items:center;gap:4px;font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;line-height:1}
+.ultima .pt i{font-style:normal;color:#9fb6b5;font-size:22px}
+.ultima .pt b.lo{color:#9fb6b5}
+.tiles.uno{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -465,15 +479,15 @@ nav button.on{color:#fff}
 
     <!-- TABELLONE -->
     <section class="screen" id="s-tab">
+      <button class="ultima" id="ultima"></button>
       <div class="board"><div class="board-in" id="board"></div></div>
-      <div class="tiles">
-        <button class="tile" id="t-last"></button>
+      <div class="tiles uno">
         <button class="tile" id="t-cl"></button>
       </div>
       <div class="table" id="classifica"></div>
       <a class="cta" href="/soci">Diventa Amico Fenix · da 40 €</a>
       <a class="cta out" href="/dona">Sostieni i Fenix</a>
-      <p class="upd">Dati di prova aggiornati al 3/12. Nel sito vero arrivano da soli dai fogli dei risultati.</p>
+      <p class="upd" id="upd"></p>
     </section>
 
     <!-- FIGURINE -->
@@ -606,7 +620,16 @@ function tabellone(anim){
     <div id="cd"></div><div class="where">${n.dove}</div>`;
   if (anim){ b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); }
   const l = d.last, v = l.noi > l.loro;
-  $('#t-last').innerHTML = `<div class="kicker">Ultimo risultato</div><div class="big ${v?'win':'loss'}">${l.noi}–${l.loro}</div><div class="sub">${l.testo} · ${v?'vinta':'persa'}</div>`;
+  const gl = [...d.gare].reverse().find(g => g.pc != null);
+  if (gl){
+    const tl = gl.tab || gl.top || [], mx = tl.length ? tl[0][1] : 0, tops = tl.filter(t => t[1] === mx && mx > 0).map(t => t[0].toUpperCase());
+    $('#ultima').innerHTML = `<div class="row small"><span>ULTIMA PARTITA · GIORNATA ${gl.g}</span><span class="es ${v?'v':'p'}">${v?'VITTORIA':'SCONFITTA'}</span></div>
+      <div class="ris"><div class="sq ${gl.pc<gl.po?'lo':''}">${mini(gl.c)}<span>${gl.c}</span></div><div class="pt"><b class="${gl.pc<gl.po?'lo':''}">${gl.pc}</b><i>–</i><b class="${gl.po<gl.pc?'lo':''}">${gl.po}</b></div><div class="sq dx ${gl.po<gl.pc?'lo':''}"><span>${gl.o}</span>${mini(gl.o)}</div></div>
+      <div class="row small"><span>${tops.length ? `TOP: ${tops.join(' · ')} ${mx}` : ''}</span><span style="color:var(--tq)">TABELLINO →</span></div>`;
+    $('#ultima').onclick = () => vai('dia');
+  }
+  const ag = window.AGG ? new Date(window.AGG) : null;
+  $('#upd').textContent = ag ? `Aggiornato al ${ag.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'})} alle ${ag.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}` : '';
   const pos = d.cl.findIndex(r => r[0] === 'Fenix') + 1;
   $('#t-cl').innerHTML = `<div class="kicker">Classifica</div><div class="big">${pos}°</div><div class="sub">${d.cl[pos-1][1]} punti · tocca per vederla</div>`;
   $('#classifica').innerHTML = d.cl.map((r,i) => `<div class="${r[0]==='Fenix'?'me':''}"><span>${i+1}. ${mini(r[0])}${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -749,7 +772,6 @@ function squadra(t){
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => squadra(c.dataset.t));
 document.querySelectorAll('nav [data-go]').forEach(b => b.onclick = () => vai(b.dataset.go));
 $('#t-cl').onclick = () => $('#classifica').classList.toggle('on');
-$('#t-last').onclick = () => vai('dia');
 $('#entraCampo').onclick = () => $('#campo').classList.add('on');
 $('#chiudi').onclick = () => $('#campo').classList.remove('on');
 document.querySelectorAll('#campo [data-go]').forEach(z => z.onclick = () => { if (z.dataset.t) squadra(z.dataset.t); vai(z.dataset.go); $('#campo').classList.remove('on'); });
@@ -760,7 +782,7 @@ fetch("/prototipo/figurine/registro.json?t="+Date.now()).then(r=>r.json()).then(
   if (PROVA) return fetch("/prototipo/figurine/prova/registro-prova.json?t="+Date.now()).then(r=>r.json()).then(p=>{ USCITE = USCITE.concat(p.uscite); });
 }).then(()=>{ if (S==='fig') figurine(); }).catch(()=>{});
 fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
-  D=j.squadre; ROSTER=j.rose;
+  D=j.squadre; ROSTER=j.rose; window.AGG=j.aggiornato;
   if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";}
   tabellone(false); home();
 });
