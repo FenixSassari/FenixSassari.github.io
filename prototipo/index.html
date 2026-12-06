@@ -959,7 +959,7 @@ function home(){
   document.querySelectorAll('#rs .r').forEach(b => b.onclick = () => { squadra(b.dataset.t); vai('dia'); });
   const u = USCITE.length ? USCITE[USCITE.length-1] : null;
   $('#hfig').innerHTML = u ? `<div class="lab rev">ULTIMA FIGURINA<small>${String(u.n).padStart(3,'0')}</small></div>
-    <button class="hfig rev" id="hfigb"><img src="/prototipo/figurine/svg/ultima.svg?v=${u.n}" alt=""><div><b>${u.fascia.split(' · ')[0].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())}</b><small>${u.nome} ${u.cognome} · ${D[u.squadra] ? D[u.squadra].nome : ''}</small><span class="go">APRI L'ALBUM →</span></div></button>` : '';
+    <button class="hfig rev" id="hfigb"><img src="/prototipo/figurine/svg/ultima.svg?v=${u.n}-${u.foto}" alt=""><div><b>${u.fascia.split(' · ')[0].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())}</b><small>${u.nome} ${u.cognome} · ${D[u.squadra] ? D[u.squadra].nome : ''}</small><span class="go">APRI L'ALBUM →</span></div></button>` : '';
   if (u) $('#hfigb').onclick = () => { squadra(u.squadra); vai('fig'); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in');
     e.target.querySelectorAll('.hsc[data-n]').forEach(s => { const N = +s.dataset.n, Lo = +s.dataset.l, t0 = performance.now(); const f = t => { const k = Math.min((t-t0)/1100,1), e2 = 1-Math.pow(1-k,3); s.innerHTML = `${Math.round(N*e2)}<span>–${Math.round(Lo*e2)}</span>`; if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -998,7 +998,7 @@ function figurine(){
   const ZD = [];
   const retro = (g, u) => `<div class="kicker">${d.nome}</div>${media(g)!=null ? `<small class="lab">MEDIA PUNTI</small><div class="pts">${media(g)}</div><p>${g[6]} ${g[6]==1?'partita':'partite'} a referto · ${g[4]} punti</p>` : `<small class="lab">MEDIA PUNTI</small><div class="pts">–</div><p>Non ancora a referto</p>`}${g[7]||g[8] ? `<p class="meta">${[g[7], g[8] ? (g[8]==1 ? '1ª stagione' : g[8]+' stagioni') + ' Fenix' : ''].filter(Boolean).join(' · ')}</p>` : ''}<p class="coll">Figurina n. ${nn(u.n)} · ${((t => t.charAt(0) + t.slice(1).toLowerCase())((u.fascia || u.tipo).toString()))}</p>${u.motivo && u.motivo !== 'PROVA' ? `<p class="mot">${u.motivo}</p>` : ''}`;
   const uscita = (g, us) => { ZD.push({g, us}); return `<button class="card fig usc" data-z="${ZD.length-1}" aria-label="${g[2]} ${g[1]}"><div class="card-in">
-      <div class="face"><div class="in"><img class="svgc" src="/prototipo/figurine/${us[0].svg}" alt="Figurina n. ${nn(us[0].n)} ${g[2]} ${g[1]}" loading="lazy"></div>${us.length > 1 ? `<span class="molt">×${us.length}</span>` : ''}</div>
+      <div class="face"><div class="in"><img class="svgc" src="/prototipo/figurine/${us[0].svg}?v=${us[0].foto}" alt="Figurina n. ${nn(us[0].n)} ${g[2]} ${g[1]}" loading="lazy"></div>${us.length > 1 ? `<span class="molt">×${us.length}</span>` : ''}</div>
     </div></button>`; };
   let sbl = 0;
   const atl = r.atleti.map((g,i) => { if (g[5]==='segreta') return segreta(g[0]); const us = sue(g); if (us.length) { sbl++; return uscita(g, us); } return indizi(g); }).join('');
@@ -1018,7 +1018,7 @@ function zoom(z, retro){
   const box = $('#zoom'), st = box.querySelector('.stack');
   const draw = () => {
     st.innerHTML = ord.map((k,pos) => { const u = z.us[k]; return `<div class="zc${pos?'':' top'}" data-k="${k}" style="--p:${pos}"><div class="card-in">
-      <div class="face"><img src="/prototipo/figurine/${u.svg}" alt="Figurina n. ${nn(u.n)}"></div>
+      <div class="face"><img src="/prototipo/figurine/${u.svg}?v=${u.foto}" alt="Figurina n. ${nn(u.n)}"></div>
       <div class="face back"><div class="in">${retro(z.g, u)}</div></div></div></div>`; }).reverse().join('');
     box.querySelector('.cnt').textContent = z.us.length > 1 ? `${ord[0] + 1 > 0 ? z.us.length - ord.indexOf(0) : ''}` : '';
     box.querySelector('.cnt').textContent = z.us.length > 1 ? `${z.us.length} figurine di ${z.g[2]} ${z.g[1]} · scorri o tocca quelle dietro · tocca per girarla` : 'Tocca la figurina per girarla';
