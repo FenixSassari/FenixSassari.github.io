@@ -669,9 +669,13 @@ header.home{display:none}
 .fx3 a b{font-size:15px;font-weight:900;text-transform:uppercase}.fx3 a em{float:right;font-style:normal;font-weight:900;color:var(--ar);font-size:17px}
 .fx3 a span{display:block;font-size:12px;color:#c9dad8;margin-top:4px}
 .fx3 a.top{border-color:#e8b977}.fx3 a i{position:absolute;top:-9px;right:12px;font-style:normal;background:#e8b977;color:#1a0d02;font-size:9px;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:2px 8px}
-.hspo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;align-items:center;justify-items:center;width:100%;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 0,#12292c,#050607 80%);padding:16px 14px;cursor:pointer;font:inherit}
-.hspo img{width:100%;height:40px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
-.hspo img.g{grid-column:1/-1;height:24px}.hspo img.b{height:30px;opacity:.75}
+.hspo{display:flex;flex-direction:column;gap:14px;width:100%;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 0,#12292c,#050607 80%);padding:16px 14px;cursor:pointer;font:inherit;color:#fff}
+.hs-r small{display:block;text-align:center;font-size:9px;letter-spacing:.25em;color:#7f9c9b;font-weight:700;margin-bottom:8px}
+.hs-r>div{display:grid;align-items:center;justify-items:center;gap:12px 14px}
+.hs-r img{width:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
+.hs-r.g1 small{color:#e8b977}.hs-r.g1>div{grid-template-columns:1fr}.hs-r.g1 img{height:26px;max-width:86%}
+.hs-r.g3>div{grid-template-columns:repeat(3,1fr)}.hs-r.g3 img{height:38px}
+.hs-r.g4{border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.hs-r.g4>div{grid-template-columns:repeat(4,1fr)}.hs-r.g4 img{height:26px;opacity:.75}
 </style>
 </head>
 <body>
@@ -1147,7 +1151,8 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#storia').innerHTML = stoHTML; $('#clSto').innerHTML = stoHTML.replace(/id="sto-/g,'id="cs-');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
-  $('#hSpo').innerHTML = [...SPONSOR].sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x => `<img class="${x.l==='gold'?'g':x.l==='base'?'b':''}" src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="${x.n}">`).join('');
+  const lgi = x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="${x.n}">`;
+  $('#hSpo').innerHTML = [['gold','GOLD SPONSOR','g1'],['bronze','BRONZE SPONSOR','g3'],['base','SPONSOR','g4']].map(([l,t,c]) => { const xs = SPONSOR.filter(x => x.l === l); return xs.length ? `<div class="hs-r ${c}"><small>${t}</small><div>${xs.map(lgi).join('')}</div></div>` : ''; }).join('');
   $('#hSpo').onclick = () => { vai('club'); setTimeout(() => apriFoglio('sponsor'), 50); };
   $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
 })();
