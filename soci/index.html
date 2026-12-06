@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diventa Amico Fenix · Fenix Sassari a.s.d.</title>
-<meta name="description" content="Diventa Amico Fenix 2026/27: tessera socio, albo Amici Fenix, maglietta di fine stagione. Quota da 40 €.">
+<meta name="description" content="Diventa Amico Fenix 2026/27: tessera socio, albo Amici Fenix, maglietta di fine stagione. Tre fasce: Cuore Fenix 10 €, Orgoglio Fenix 20 €, Anima Fenix 50 €.">
 <meta name="theme-color" content="#09242a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:title" content="Diventa Amico Fenix 2026/27">
-<meta property="og:description" content="Tessera socio Fenix Sassari a.s.d. · da 40 €">
+<meta property="og:description" content="Tessera socio Fenix Sassari a.s.d. · da 10 €">
 <meta property="og:image" content="https://fenixsassari.it/img/icon-512.png">
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/figtree.css">
@@ -100,31 +100,42 @@
   .pay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px;padding:13px;border-radius:999px;
     background:#ffc439;color:#0a1f21;font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
   .pay img{height:28px;width:auto}
+  .fasce{margin:18px 0}
+  .fasce h2{font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+  .fa{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;margin:0 0 10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.12)}
+  .fa .fn{font-weight:800;font-size:1.1rem;text-transform:uppercase}
+  .fa .fp{float:right;font-weight:800;font-size:1.3rem;color:var(--arancio)}
+  .fa ul{margin:8px 0 0;padding-left:18px;font-size:.92rem;color:#cfdedd}
+  .fa.on{border-color:var(--arancio);background:rgba(237,112,27,.12)}
+  .fa.top{border-color:rgba(232,185,119,.6)}
+  .fa.top.on{border-color:var(--arancio)}
+  .fa .tag{position:absolute;top:-10px;right:14px;background:#e8b977;color:#1a0d02;font-size:.68rem;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><img src="/img/logo.png" alt=""><a href="/">← Fenix Sassari a.s.d.</a></div>
+  <div class="top"><img src="/img/logo.png" alt=""><a href="/prototipo/">← Fenix Sassari a.s.d.</a></div>
 
   <div id="pagina">
     <h1>Diventa<br><span>Amico Fenix</span></h1>
-    <div class="prezzo">Tessera socio 2026/27 · da 40 €</div>
+    <div class="prezzo">Tessera socio 2026/27 · da 10 €</div>
 
     <img class="render" src="/img/tessera-3d.jpg" alt="Tessera Amico Fenix 2026/27" width="1200" height="670">
 
-    <div class="vantaggi">
-      <h2>Cosa comprende</h2>
-      <ul>
-        <li>Iscrizione al libro soci e <b>tessera socio 26/27</b></li>
-        <li>Il tuo nome nell'<b>albo "Amici Fenix"</b> su sito e social</li>
-        <li>La <b>maglietta commemorativa</b> di fine stagione con i nomi di tutti i soci</li>
-        <li>Un ringraziamento pubblico della squadra sui social</li>
-        <li>L'invito alla <b>"FeniX"</b>, la festa di fine stagione per i 10 anni</li>
-        <li>Promozioni esclusive al bar del campo</li>
-      </ul>
+    <div class="fasce" id="fasce">
+      <h2>Scegli la tua fascia</h2>
+      <button type="button" class="fa" data-f="cuore" data-v="10"><span class="fn">Cuore Fenix</span><span class="fp">10 €</span>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li></ul></button>
+      <button type="button" class="fa on" data-f="orgoglio" data-v="20"><span class="fn">Orgoglio Fenix</span><span class="fp">20 €</span>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li></ul></button>
+      <button type="button" class="fa top" data-f="anima" data-v="50"><span class="tag">COMPLETA</span><span class="fn">Anima Fenix</span><span class="fp">50 €</span>
+        <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li><li>Invito "FeniX - 10 anni di Fenix"</li><li>Promozione 4+1 al campo</li></ul></button>
     </div>
 
+    <div id="conMaglia">
     <img class="render" src="/img/maglietta.jpg" alt="Maglietta commemorativa Amici Fenix 2026/27, fronte e retro" width="1600" height="893" loading="lazy">
+
+    </div>
 
     <form id="modulo" novalidate>
       <fieldset>
@@ -152,10 +163,10 @@
       </fieldset>
 
       <fieldset>
-        <legend>Maglietta e albo</legend>
-        <label class="f" for="albo">Nome sulla maglietta e nell'albo "Amici Fenix"</label>
+        <legend id="legAlbo">Maglietta e albo</legend>
+        <label class="f" for="albo" id="labAlbo">Nome sulla maglietta e nell'albo "Amici Fenix"</label>
         <input type="text" id="albo" name="entry.1907756801" placeholder="Es. Mario Rossi, Mario R., Famiglia Rossi">
-        <p class="f" style="margin:4px 0 8px;color:var(--muted);font-size:.9rem">Taglia (facoltativa)</p>
+        <div id="boxTaglia"><p class="f" style="margin:4px 0 8px;color:var(--muted);font-size:.9rem">Taglia della maglietta (facoltativa)</p>
         <div class="taglie">
           <label><input type="radio" name="entry.1967469765" value="XS"><span>XS</span></label>
           <label><input type="radio" name="entry.1967469765" value="S"><span>S</span></label>
@@ -163,7 +174,7 @@
           <label><input type="radio" name="entry.1967469765" value="L"><span>L</span></label>
           <label><input type="radio" name="entry.1967469765" value="XL"><span>XL</span></label>
           <label><input type="radio" name="entry.1967469765" value="XXL"><span>XXL</span></label>
-        </div>
+        </div></div>
       </fieldset>
 
       <fieldset>
@@ -177,7 +188,7 @@
       </fieldset>
 
       <div id="errori" role="alert"></div>
-      <button type="submit" id="invia">🔥 Invia e paga la quota</button>
+      <button type="submit" id="invia">🔥 Invia e paga <span id="impBtn">20 €</span></button>
       <p class="help" style="margin-top:12px;text-align:center">Dopo l'invio paghi la quota con PayPal, carta o bonifico istantaneo.</p>
     </form>
   </div>
@@ -188,11 +199,7 @@
     <p>La tua richiesta è arrivata a Fenix Sassari a.s.d. 🔥🏀</p>
     <div class="paga">
       <h3>Paga ora la quota: <span id="impTit">40 €</span></h3>
-      <p class="help" style="margin:0 0 10px">La quota associativa è <b>40 €</b>. Se vuoi sostenere ancora di più la squadra, scegli un importo più alto: la parte oltre i 40 € è un <b>contributo liberale</b> a Fenix Sassari a.s.d.</p>
-      <div class="importi" id="importi">
-        <button type="button" data-v="40" class="on">40 €</button><button type="button" data-v="50">50 €</button><button type="button" data-v="70">70 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="altro">Altro</button>
-      </div>
-      <div id="altroBox" style="display:none;margin:0 0 12px"><input id="altroVal" type="number" min="40" step="1" inputmode="numeric" placeholder="Importo in € (minimo 40)"></div>
+      <p class="help" style="margin:0 0 10px">Hai scelto <b id="fasciaTxt">Orgoglio Fenix</b>. Se vuoi sostenere ancora di più la squadra puoi anche <a href="/dona/" style="color:var(--giallo)">fare una donazione libera</a>.</p>
       <a class="pay" id="paypalQuota" href="#" target="_blank" rel="noopener">Paga con <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal"></a>
       <p class="help" style="margin:8px 0 18px;text-align:center">anche con carta di credito o debito, senza account PayPal</p>
       <p class="help" style="margin:0 0 12px"><b style="color:#e6eeed">Oppure con bonifico istantaneo:</b> arriva in pochi secondi e non costa più di un bonifico normale.</p>
@@ -202,10 +209,10 @@
       <div class="riga"><span>Importo</span><b id="impRiga">40,00 €</b></div>
       <div class="riga"><span>Causale</span><b id="causale">Quota Amico Fenix 2026/27</b><button type="button" class="copia" id="copiaCausale">Copia</button></div>
       <p class="help" style="margin:12px 0 6px">Nella tua app scegli <b>bonifico istantaneo</b>.</p>
-      <p class="help" style="margin:0"><b style="color:#e6eeed">A pagamento confermato:</b> vieni iscritto/a al libro soci di Fenix Sassari a.s.d., prendiamo in carico la stampa della tua maglietta commemorativa e ti rilasciamo la tessera Amico Fenix 2026/27.</p>
+      <p class="help" style="margin:0"><b style="color:#e6eeed">A pagamento confermato:</b> vieni iscritto/a al libro soci di Fenix Sassari a.s.d. e ti rilasciamo la tessera 2026/27<span id="extraMsg">; prendiamo in carico la tua maglietta e la tua figurina</span>.</p>
     </div>
     <a class="btn2" href="/soci/">Iscrivi un'altra persona</a><br>
-    <a class="btn2" href="/" style="background:transparent;border:1px solid rgba(255,255,255,.25)">Torna alla home</a>
+    <a class="btn2" href="/prototipo/" style="background:transparent;border:1px solid rgba(255,255,255,.25)">Torna alla home</a>
   </div>
 
   <footer>Fenix Sassari a.s.d. · Sassari</footer>
@@ -215,7 +222,8 @@
 <script src="/js/comuni.js" defer></script>
 <script>
 
-let CAUSALE = 'Quota Amico Fenix 2026/27', IMPORTO = 40;
+const FASCE = {cuore:{n:'Cuore Fenix', v:10}, orgoglio:{n:'Orgoglio Fenix', v:20}, anima:{n:'Anima Fenix', v:50}};
+let FASCIA = 'orgoglio', CAUSALE = 'Quota Orgoglio Fenix 2026/27', IMPORTO = 20;
 const PAYPAL_QUOTA = 'https://www.paypal.com/ncp/payment/THYACPWSGQBWN';
 document.getElementById('paypalQuota').href = PAYPAL_QUOTA;
 function disegnaQR() {
@@ -230,22 +238,21 @@ function disegnaQR() {
   } catch (e) { $('qrbox').style.display = 'none'; }
 }
 function mostraPagamento(nome) {
-  CAUSALE = ('Quota Amico Fenix 2026/27 - ' + nome).slice(0, 140);
+  CAUSALE = ('Quota ' + FASCE[FASCIA].n + ' 2026/27 - ' + nome).slice(0, 140); IMPORTO = FASCE[FASCIA].v; $('fasciaTxt').textContent = FASCE[FASCIA].n + ' · ' + IMPORTO + ' €'; $('extraMsg').style.display = FASCIA === 'cuore' ? 'none' : '';
   $('causale').textContent = CAUSALE;
   $('copiaCausale').dataset.copy = CAUSALE;
   disegnaQR();
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('#importi button'); if (!b) return;
-  document.querySelectorAll('#importi button').forEach(x => x.classList.toggle('on', x === b));
-  if (b.dataset.v === 'altro') { $('altroBox').style.display = ''; $('altroVal').focus(); const v = parseInt($('altroVal').value, 10); if (v >= 40) { IMPORTO = v; disegnaQR(); } return; }
-  $('altroBox').style.display = 'none'; IMPORTO = parseInt(b.dataset.v, 10); disegnaQR();
-});
-document.addEventListener('input', e => {
-  if (e.target.id !== 'altroVal') return;
-  const v = parseInt(e.target.value, 10);
-  if (v >= 40 && v <= 5000) { IMPORTO = v; disegnaQR(); }
-});
+function scegliFascia(f){ if (!FASCE[f]) return; FASCIA = f; IMPORTO = FASCE[f].v;
+  document.querySelectorAll('#fasce .fa').forEach(x => x.classList.toggle('on', x.dataset.f === f));
+  const maglia = f !== 'cuore';
+  document.getElementById('conMaglia').style.display = maglia ? '' : 'none';
+  document.getElementById('boxTaglia').style.display = maglia ? '' : 'none';
+  document.getElementById('legAlbo').textContent = maglia ? 'Maglietta e albo' : 'Albo';
+  document.getElementById('labAlbo').textContent = maglia ? 'Nome sulla maglietta e nell\'albo "Amici Fenix"' : 'Nome nell\'albo "Amici Fenix"';
+  document.getElementById('impBtn').textContent = IMPORTO + ' €'; }
+document.addEventListener('click', e => { const b = e.target.closest('#fasce .fa'); if (b) scegliFascia(b.dataset.f); });
+scegliFascia((new URLSearchParams(location.search).get('fascia') || 'orgoglio').toLowerCase());
 document.addEventListener('click', async e => {
   const b = e.target.closest('.copia'); if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiato ✔'; }
@@ -336,7 +343,7 @@ form.addEventListener('submit', async e => {
     $('pagina').style.display = 'none'; $('grazie').style.display = 'block'; window.scrollTo(0, 0);
   } catch (err) {
     $('errori').textContent = 'Invio non riuscito: controlla la connessione e riprova.';
-    btn.disabled = false; btn.textContent = '🔥 Invia e paga la quota';
+    btn.disabled = false; btn.innerHTML = '🔥 Invia e paga <span id="impBtn">' + IMPORTO + ' €</span>';
   }
 });
 

@@ -664,6 +664,14 @@ header.home{display:none}
 .sto-v .off{opacity:.6}
 .sto-v .now .nd{border-color:#ed701b}.sto-v .now .cv{background:linear-gradient(160deg,#5a2507,#140904);border-color:#ed701b}.sto-v .now .st{color:#ffb36b}
 .sto-v li.hl .cv{box-shadow:0 0 0 2px #fff}
+.fx3{display:flex;flex-direction:column;gap:8px}
+.fx3 a{position:relative;display:block;text-decoration:none;color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.fx3 a b{font-size:15px;font-weight:900;text-transform:uppercase}.fx3 a em{float:right;font-style:normal;font-weight:900;color:var(--ar);font-size:17px}
+.fx3 a span{display:block;font-size:12px;color:#c9dad8;margin-top:4px}
+.fx3 a.top{border-color:#e8b977}.fx3 a i{position:absolute;top:-9px;right:12px;font-style:normal;background:#e8b977;color:#1a0d02;font-size:9px;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:2px 8px}
+.hspo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;align-items:center;justify-items:center;width:100%;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 0,#12292c,#050607 80%);padding:16px 14px;cursor:pointer;font:inherit}
+.hspo img{width:100%;height:40px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
+.hspo img.g{grid-column:1/-1;height:24px}.hspo img.b{height:30px;opacity:.75}
 </style>
 </head>
 <body>
@@ -703,8 +711,10 @@ header.home{display:none}
           <span class="gc-tx"><small>IL CAMPO DEI FENIX</small><b>Entra in campo</b><em>Gli sponsor sul parquet, gli Amici Fenix in tribuna</em><span class="gc-btn">ENTRA →</span></span>
           <img class="gc-lg" src="/prototipo/img/loghi/fenix-2627-semplice.svg" alt="">
         </button>
+        <div class="lab rev">I NOSTRI SPONSOR<small>TOCCA PER CONOSCERLI</small></div>
+        <button class="hspo rev" id="hSpo"></button>
         <div class="lab rev">SOSTIENI I FENIX</div>
-        <a class="am rev" href="/soci"><img src="/img/tessera-3d.jpg" alt=""><div><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></div><i>→</i></a>
+        <a class="am rev" href="/soci"><img src="/img/tessera-3d.jpg" alt=""><div><b>Diventa Amico Fenix</b><small>Cuore 10 € · Orgoglio 20 € · Anima 50 €</small></div><i>→</i></a>
         <a class="am dk rev" href="/dona"><img src="/prototipo/img/sostieni.jpg" alt=""><div><b>Fai una donazione</b><small>Libera: palestra, trasferte e divise</small></div><i>→</i></a>
         <a class="am dk rev" href="/foto"><img src="/prototipo/img/idini-azione.jpg" alt=""><div><b>Carica le tue foto</b><small>Partite, trasferte e terzi tempi</small></div><i>→</i></a>
       </div>
@@ -729,7 +739,7 @@ header.home{display:none}
       <h2>La squadra,<br><span>una figurina alla volta</span></h2>
       <div class="album" id="album"></div>
       <p class="hint">Le figurine escono dopo le partite e nei momenti speciali. Tocca una figurina per girarla: dietro ci sono media, ruolo e la tua collezione.</p>
-      <a class="cta" href="/soci">Diventa Amico Fenix · da 40 €</a>
+      <a class="cta" href="/soci">Diventa Amico Fenix · da 10 €</a>
       <a class="cta out" href="/dona">Sostieni i Fenix</a>
     </section>
 
@@ -738,7 +748,7 @@ header.home{display:none}
       <div class="kicker">FENIX SASSARI A.S.D. · DAL 2017</div>
       <h2>Il club<br><span>dei Fenix</span></h2>
       <div class="cl2">
-        <button class="cl-hero" data-sh="amico"><img src="/img/tessera-3d.jpg" alt=""><span class="t"><small>TESSERA 2026/27</small><b>Diventa Amico Fenix</b><span class="row"><span>Maglietta, albo, libro soci · da 40 €</span><span class="btn2">ENTRA →</span></span></span></button>
+        <button class="cl-hero" data-sh="amico"><img src="/img/tessera-3d.jpg" alt=""><span class="t"><small>TESSERA 2026/27</small><b>Diventa Amico Fenix</b><span class="row"><span>Cuore 10 € · Orgoglio 20 € · Anima 50 €</span><span class="btn2">ENTRA →</span></span></span></button>
         <div class="cl-lab">SOSTIENI E SCOPRI</div>
         <div class="cl-grid">
           <button class="cl-tile" data-sh="dona"><img src="/prototipo/img/sostieni.jpg" alt=""><span class="t"><b>Dona</b><span>Libera, per palestra e trasferte</span></span></button>
@@ -761,10 +771,13 @@ header.home{display:none}
       </div>
       <div class="club" style="display:none">
 
-        <details class="sch" data-k="amico"><summary><span class="ic">♥</span><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></summary>
+        <details class="sch" data-k="amico"><summary><span class="ic">♥</span><b>Diventa Amico Fenix</b><small>Tre fasce · da 10 €</small></summary>
           <div class="in"><img class="hero" src="/img/tessera-3d.jpg" alt="">
-          <ul class="li"><li>Tessera Amico Fenix 2026/27</li><li>Maglietta commemorativa degli Amici</li><li>Il tuo nome nell'albo degli Amici Fenix</li><li>Entri nel libro soci della società</li></ul>
-          <a class="btn" href="/soci">Diventa Amico Fenix</a></div></details>
+          <div class="fx3">
+            <a href="/soci/?fascia=cuore"><b>Cuore Fenix</b><em>10 €</em><span>Albo soci e tessera 26/27</span></a>
+            <a href="/soci/?fascia=orgoglio"><b>Orgoglio Fenix</b><em>20 €</em><span>+ figurina digitale "Amico Fenix" e maglietta "Family Fenix 26/27"</span></a>
+            <a href="/soci/?fascia=anima" class="top"><i>COMPLETA</i><b>Anima Fenix</b><em>50 €</em><span>+ invito "FeniX - 10 anni di Fenix" e promozione 4+1 al campo</span></a>
+          </div></div></details>
 
         <details class="sch" data-k="dona"><summary><span class="ic">€</span><b>Sostieni i Fenix</b><small>Donazione libera</small></summary>
           <div class="in"><img class="hero" src="/prototipo/img/sostieni.jpg" alt="">
@@ -1134,6 +1147,8 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#storia').innerHTML = stoHTML; $('#clSto').innerHTML = stoHTML.replace(/id="sto-/g,'id="cs-');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
+  $('#hSpo').innerHTML = [...SPONSOR].sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x => `<img class="${x.l==='gold'?'g':x.l==='base'?'b':''}" src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="${x.n}">`).join('');
+  $('#hSpo').onclick = () => { vai('club'); setTimeout(() => apriFoglio('sponsor'), 50); };
   $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
 })();
 (function(){ const box = $('#clSto'); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
