@@ -579,8 +579,8 @@ header.home{display:none}
 .names span{background:rgba(7,21,24,.72)}
 
 .teeh{margin:2px 0 8px;font-size:10px;letter-spacing:.22em;color:var(--tq);font-weight:800;text-transform:uppercase}
-.tees{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 12px;padding:0 0 4px;scrollbar-width:none}.tees::-webkit-scrollbar{display:none}
-.tees .tee{flex:0 0 72%;scroll-snap-align:start;position:relative;border-radius:12px;overflow:hidden;background:#e9e9e9}
+.tees{overflow:hidden;margin:0 0 10px;border-radius:12px}.tees-tr{display:flex;gap:8px;width:max-content;animation:teex 45s linear infinite}.tees:hover .tees-tr,.tees:active .tees-tr{animation-play-state:paused}@keyframes teex{to{transform:translateX(calc(-50% - 4px))}}
+.tees .tee{flex:0 0 auto;width:240px;position:relative;border-radius:12px;overflow:hidden;background:#e9e9e9}
 .tees .tee img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .tees .tee span{position:absolute;left:8px;top:8px;background:rgba(7,21,24,.85);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:999px;padding:4px 10px}
 </style>
@@ -668,14 +668,8 @@ header.home{display:none}
           <p>Ogni euro va in campo: affitto delle palestre, trasferte in tutta la Sardegna, divise e iscrizioni ai campionati di tre squadre.</p>
           <a class="btn" href="/dona">Fai una donazione</a></div></details>
 
-        <details class="sch"><summary><span class="ic">👕</span><b>Merchandising</b><small>In arrivo</small></summary>
-          <div class="in"><h5 class="teeh">Le T-shirt dei Fenix</h5><div class="tees"><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-1.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2026.jpg" alt="" loading="lazy"><span>2026</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2024.jpg" alt="" loading="lazy"><span>2024</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2023.jpg" alt="" loading="lazy"><span>2023</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2022.jpg" alt="" loading="lazy"><span>2022</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2019.jpg" alt="" loading="lazy"><span>2019</span></div></div>
-          <div class="merch">
-            <div><img src="/img/maglietta.jpg" alt=""><b>Maglietta Amici Fenix</b><small>Inclusa con la tessera</small></div>
-            <div class="vuoto"><span>👕</span><b>Divise 2026/27</b><small>In arrivo</small></div>
-            <div class="vuoto"><span>🧢</span><b>Gadget Fenix</b><small>In arrivo</small></div>
-            <div class="vuoto"><span>🧣</span><b>Sciarpa</b><small>Idea</small></div>
-          </div><p class="nota">Per ora niente vendita: la maglietta arriva con la tessera Amico Fenix.</p></div></details>
+        <details class="sch"><summary><span class="ic">👕</span><b>Merchandising</b><small>Le T-shirt dei Fenix</small></summary>
+          <div class="in"><div class="tees"><div class="tees-tr"><div class="tee"><img src="/img/maglietta.jpg" alt="" loading="lazy"><span>AMICI 26/27</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-1.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2026.jpg" alt="" loading="lazy"><span>2026</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2024.jpg" alt="" loading="lazy"><span>2024</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2023.jpg" alt="" loading="lazy"><span>2023</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2022.jpg" alt="" loading="lazy"><span>2022</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2019.jpg" alt="" loading="lazy"><span>2019</span></div><div class="tee"><img src="/img/maglietta.jpg" alt="" loading="lazy"><span>AMICI 26/27</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-1.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt="" loading="lazy"><span>2027</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2026.jpg" alt="" loading="lazy"><span>2026</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2024.jpg" alt="" loading="lazy"><span>2024</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2023.jpg" alt="" loading="lazy"><span>2023</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2022.jpg" alt="" loading="lazy"><span>2022</span></div><div class="tee"><img src="/prototipo/img/merch/tshirt-2019.jpg" alt="" loading="lazy"><span>2019</span></div></div></div><p class="nota">Per ora niente vendita: la maglietta arriva con la tessera Amico Fenix.</p></div></details>
 
         <details class="sch"><summary><span class="ic">★</span><b>History</b><small>10 anni di Fenix</small></summary>
           <div class="in"><ol class="tl">
