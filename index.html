@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fenix Sassari a.s.d. · basket a Sassari dal 2017. Serie B femminile, Promozione DR2 e UISP: partite, figurine, foto e terzi tempi.">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon-v2.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon-v2.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fenix">
 <meta property="og:title" content="Fenix Sassari a.s.d. · Basket">
 <meta property="og:description" content="Partite, figurine, foto e terzi tempi dei Fenix.">
 <meta property="og:image" content="https://fenixsassari.it/img/dona-hero.jpg?v=10">
@@ -685,6 +689,15 @@ header.home{display:none}
 .fx3 .thumbs{display:flex!important;gap:5px;margin-top:8px;flex-wrap:wrap}
 .fx3 .thumbs img{height:38px;width:56px;object-fit:cover;border-radius:7px;background:#0b2c30}
 .fx3 .thumbs img.fg{width:27px;object-fit:contain;background:none}.fx3 .thumbs img.ic{object-fit:contain}
+.inst{position:absolute;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:11;display:none;align-items:center;gap:10px;background:linear-gradient(135deg,#0d4a50,#0a2a2e);border:1px solid #1d5a60;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:instIn .4s ease}
+.inst.on{display:flex}
+.inst img{width:40px;height:40px;border-radius:10px;flex:none}
+.inst .tx{flex:1;font:500 12.5px/1.35 Figtree;color:#dfeeee}
+.inst .tx b{display:block;font:800 13.5px Montserrat,Figtree;color:#fff;margin-bottom:1px}
+.inst .tx svg{width:14px;height:14px;vertical-align:-2px;color:var(--sab)}
+.inst .go{flex:none;background:var(--ar);color:#fff;border:0;border-radius:999px;font:800 12.5px Figtree;padding:8px 14px;cursor:pointer}
+.inst .x{flex:none;background:none;border:0;color:#9dbcb9;font-size:20px;line-height:1;padding:4px;cursor:pointer}
+@keyframes instIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -863,6 +876,33 @@ header.home{display:none}
     <button data-go="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>Diario</button>
     <button data-go="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Club</button>
   </nav>
+<div class="inst" id="inst"><img src="/img/apple-touch-icon-v2.png" alt=""><div class="tx" id="instTx"></div><button class="go" id="instGo" hidden>Installa</button><button class="x" id="instX" aria-label="Chiudi">×</button></div>
+<script>
+(function(){
+  var el=document.getElementById('inst'),tx=document.getElementById('instTx'),go=document.getElementById('instGo');
+  function get(){try{return localStorage.getItem('fenixInst')}catch(e){return null}}
+  function set(){try{localStorage.setItem('fenixInst','1')}catch(e){}}
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var mobile=ios||/Android/.test(ua);
+  if(standalone||!mobile||get()) return;
+  function show(){setTimeout(function(){el.classList.add('on')},2500)}
+  var share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  if(ios){
+    var safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV/.test(ua);
+    tx.innerHTML=safari?'<b>Fenix sulla schermata Home</b>Tocca '+share+' <b style="display:inline;font-size:12.5px">Condividi</b> e poi «Aggiungi alla schermata Home»'
+                       :'<b>Fenix sulla schermata Home</b>Apri il sito in Safari, poi Condividi '+share+' → «Aggiungi alla schermata Home»';
+    show();
+  } else {
+    var ev=null;
+    addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;tx.innerHTML='<b>Installa l\'app Fenix</b>Partite, figurine e foto a portata di tocco';go.hidden=false;show()});
+    go.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){set();el.classList.remove('on')});};
+  }
+  document.getElementById('instX').onclick=function(){set();el.classList.remove('on')};
+  addEventListener('appinstalled',function(){set();el.classList.remove('on')});
+})();
+</script>
+
 </div>
 
 <script>

@@ -1,6 +1,6 @@
 // Service worker Fenix: rende il sito installabile e lo apre anche con rete debole.
-const CACHE = 'fenix-v1';
-const CORE = ['/', '/index.html', '/manifest.webmanifest', '/img/logo.png', '/img/icon-192.png', '/favicon.png'];
+const CACHE = 'fenix-v2';
+const CORE = ['/', '/index.html', '/manifest.webmanifest', '/img/logo.png', '/img/icon-v2-192.png', '/favicon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
