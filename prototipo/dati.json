@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04T16:45:00+01:00",
+ "aggiornato": "2026-12-06T09:30:00+01:00",
  "avviso": {
   "testo": "Lun 7/12 · Fenix Monday · festa degli Amici Fenix",
   "link": "/foto"
@@ -172,29 +172,33 @@
   "dr2": {
    "nome": "Promozione DR2",
    "next": {
-    "casa": "Demones",
-    "ospite": "Fenix",
-    "sigla": "DEM",
-    "quando": "2026-12-05T18:00:00+01:00",
-    "dove": "Sab 5/12 · 18:00 · Palestra Murratzu, Ozieri"
+    "casa": "Fenix",
+    "ospite": "Nuoro",
+    "sigla": "NUO",
+    "quando": "2026-12-13T20:30:00+01:00",
+    "dove": "Dom 13/12 · 20:30 · Palazzetto di Uri"
    },
    "last": {
-    "testo": "Fenix – Team Sassari",
-    "noi": 68,
-    "loro": 47
+    "testo": "Demones – Fenix",
+    "noi": 62,
+    "loro": 55
    },
    "cl": [
     [
      "Macomer",
-     10
+     12
+    ],
+    [
+     "Fenix",
+     12
     ],
     [
      "Masters",
      10
     ],
     [
-     "Fenix",
-     10
+     "MBA",
+     8
     ],
     [
      "Arzachena",
@@ -209,16 +213,12 @@
      6
     ],
     [
-     "MBA",
+     "Nova",
      6
     ],
     [
      "Team SS",
      6
-    ],
-    [
-     "Nova",
-     4
     ],
     [
      "Olimpia Olbia",
@@ -254,28 +254,28 @@
      "Idini",
      "Marco",
      "idini",
-     70
+     79
     ],
     [
      "55",
      "Masia",
      "Paolo",
      "masia",
-     36
+     38
     ],
     [
-     "20",
+     "13",
+     "Fiori",
+     "Andrea",
+     "fiori",
+     19
+    ],
+    [
+     "8",
      "Curreli",
      "Gabriele",
      "curreli",
      17
-    ],
-    [
-     "91",
-     "Fiori",
-     "Andrea",
-     "fiori",
-     15
     ]
    ],
    "gare": [
@@ -351,7 +351,30 @@
      "g": 8,
      "c": "Demones",
      "o": "Fenix",
-     "futura": "Sab 5/12 · 18:00"
+     "pc": 55,
+     "po": 62,
+     "f": "ali-azione",
+     "top": [
+      [
+       "Aliadam",
+       19
+      ],
+      [
+       "Lusso",
+       19
+      ],
+      [
+       "Idini",
+       9
+      ]
+     ],
+     "note": "Parziali 16-14, 14-16, 16-19, 9-13 · Palestra G.P. Murratzu, Ozieri"
+    },
+    {
+     "g": 9,
+     "c": "Fenix",
+     "o": "Nuoro",
+     "futura": "Dom 13/12 · 20:30"
     }
    ]
   },
@@ -712,9 +735,9 @@
      "Ruiu",
      "Fabrizio",
      null,
-     7,
+     8,
      null,
-     5,
+     6,
      "Centro",
      10
     ],
@@ -725,7 +748,7 @@
      null,
      12,
      null,
-     5,
+     6,
      "Guardia",
      10
     ],
@@ -734,20 +757,20 @@
      "Lusso",
      "Nicola",
      null,
-     55,
+     74,
      null,
-     6,
+     7,
      "Ala",
      1
     ],
     [
-     "20",
+     "8",
      "Curreli",
      "Gabriele",
      "curreli",
      17,
      null,
-     4,
+     5,
      "Play",
      4
     ],
@@ -756,9 +779,9 @@
      "Idini",
      "Marco",
      "idini",
-     70,
+     79,
      null,
-     5,
+     6,
      "Play",
      2
     ],
@@ -778,9 +801,9 @@
      "Masia",
      "Paolo",
      "masia",
-     36,
+     38,
      null,
-     6,
+     7,
      "Ala",
      7
     ],
@@ -789,20 +812,20 @@
      "Milia",
      "Raimondo",
      null,
-     35,
+     43,
      null,
-     5,
+     6,
      "Ala",
      1
     ],
     [
-     "91",
+     "13",
      "Fiori",
      "Andrea",
      "fiori",
-     15,
+     19,
      null,
-     4,
+     5,
      "Guardia",
      8
     ],
@@ -833,9 +856,9 @@
      "Aliadam",
      "Noura",
      null,
+     19,
      null,
-     null,
-     null,
+     1,
      "Centro",
      4
     ]
