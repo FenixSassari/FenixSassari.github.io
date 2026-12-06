@@ -369,6 +369,41 @@ nav button.on{color:#fff}
 .gg.cl.on b{color:#fff}
 .sheet .top.corto{min-height:0;height:auto;padding-top:22px;padding-bottom:18px}
 .clt img{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+/* sezione club */
+.club{display:flex;flex-direction:column;gap:10px;padding:6px 0 24px}
+.sch{background:rgba(11,71,77,.35);border:1px solid var(--line,#16383c);border-radius:18px;overflow:hidden}
+.sch[open]{background:rgba(11,71,77,.55);border-color:rgba(63,184,176,.4)}
+.sch summary{list-style:none;display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px;cursor:pointer}
+.sch summary::-webkit-details-marker{display:none}
+.sch summary .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--ar);display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff}
+.sch summary b{font-size:17px;font-weight:900}
+.sch summary small{grid-column:2;font-size:12px;color:#9fb6b5}
+.sch summary::after{content:"+";grid-column:3;grid-row:1/span 2;font-size:22px;color:var(--tq);transition:transform .2s}
+.sch[open] summary::after{transform:rotate(45deg)}
+.sch .in{padding:0 16px 16px;font-size:14px;line-height:1.5;color:#e6eeed}
+.sch .in p{margin:8px 0}
+.sch .hero{width:100%;border-radius:12px;display:block;margin-bottom:10px;max-height:220px;object-fit:cover}
+.sch .btn{display:block;text-align:center;background:var(--ar);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px;margin-top:12px;letter-spacing:.03em}
+.sch .btn.out{background:none;border:2px solid var(--tq);color:var(--tq)}
+.sch .nota{font-size:12px;color:#9fb6b5}
+.sch .li{padding-left:18px;margin:6px 0}
+.merch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.merch>div{border-radius:12px;background:#071518;padding:8px;display:flex;flex-direction:column;gap:2px;min-height:120px;justify-content:flex-end}
+.merch img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.merch .vuoto span{font-size:34px;flex:1;display:grid;place-items:center;opacity:.6}
+.merch b{font-size:13px}.merch small{font-size:11px;color:#9fb6b5}
+.tl{list-style:none;padding:0;margin:4px 0;position:relative}
+.tl::before{content:"";position:absolute;left:60px;top:6px;bottom:6px;width:2px;background:rgba(63,184,176,.35)}
+.tl li{display:grid;grid-template-columns:50px 1fr;column-gap:24px;padding:7px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:55px;top:12px;width:12px;height:12px;border-radius:50%;background:#0b474d;border:2px solid var(--tq)}
+.tl li.oro::before{background:#f5c451;border-color:#ffe39a;box-shadow:0 0 10px rgba(245,196,81,.6)}
+.tl i{font-style:normal;font-size:11px;font-weight:800;color:var(--tq);padding-top:2px}
+.tl b{grid-column:2;font-size:14px}.tl li.oro b{color:#f5c451}
+.tl span{grid-column:2;font-size:12px;color:#9fb6b5}
+.spo{display:flex;flex-wrap:wrap;gap:6px}
+.spo h5{width:100%;margin:8px 0 0;font-size:11px;letter-spacing:.2em;color:var(--tq);text-transform:uppercase}
+.spo span{background:#071518;border-radius:999px;padding:6px 12px;font-size:13px}
+.dir{list-style:none;padding:0}.dir li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}.dir b{color:#fff}
 </style>
 </head>
 <body>
@@ -450,6 +485,61 @@ nav button.on{color:#fff}
     </section>
 
     <!-- DIARIO -->
+    <section class="screen" id="s-club">
+      <div class="kicker">FENIX SASSARI A.S.D. · DAL 2017</div>
+      <h2>Il club<br><span>dei Fenix</span></h2>
+      <div class="club">
+
+        <details class="sch" open><summary><span class="ic">♥</span><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></summary>
+          <div class="in"><img class="hero" src="/img/tessera-3d.jpg" alt="">
+          <ul class="li"><li>Tessera Amico Fenix 2026/27</li><li>Maglietta commemorativa degli Amici</li><li>Il tuo nome nell'albo degli Amici Fenix</li><li>Entri nel libro soci della società</li></ul>
+          <a class="btn" href="/soci">Diventa Amico Fenix</a></div></details>
+
+        <details class="sch"><summary><span class="ic">€</span><b>Sostieni i Fenix</b><small>Donazione libera</small></summary>
+          <div class="in"><img class="hero" src="/prototipo/img/sostieni.jpg" alt="">
+          <p>Ogni euro va in campo: affitto delle palestre, trasferte in tutta la Sardegna, divise e iscrizioni ai campionati di tre squadre.</p>
+          <a class="btn" href="/dona">Fai una donazione</a></div></details>
+
+        <details class="sch"><summary><span class="ic">👕</span><b>Merchandising</b><small>In arrivo</small></summary>
+          <div class="in"><div class="merch">
+            <div><img src="/img/maglietta.jpg" alt=""><b>Maglietta Amici Fenix</b><small>Inclusa con la tessera</small></div>
+            <div class="vuoto"><span>👕</span><b>Divise 2026/27</b><small>In arrivo</small></div>
+            <div class="vuoto"><span>🧢</span><b>Gadget Fenix</b><small>In arrivo</small></div>
+            <div class="vuoto"><span>🧣</span><b>Sciarpa</b><small>Idea</small></div>
+          </div><p class="nota">Per ora niente vendita: la maglietta arriva con la tessera Amico Fenix.</p></div></details>
+
+        <details class="sch"><summary><span class="ic">★</span><b>History</b><small>10 anni di Fenix</small></summary>
+          <div class="in"><ol class="tl">
+            <li><i>2017</i><b>Nascono i Fenix</b><span>Fondati da Paolo Casu, Fabrizio Ruiu, Alessandro Paolo Anselmi, Enrico Longo e Antonio Murgia. Primo campionato UISP.</span></li>
+            <li><i>2017/18</i><b>Finale Pole B vinta</b><span>La finale dei playout della prima stagione.</span></li>
+            <li><i>2018/19</i><b>Semifinale UISP</b></li>
+            <li><i>2019/20</i><b>Stagione interrotta</b><span>Il Covid ferma il campionato.</span></li>
+            <li><i>2020/21</i><b>Campionato non disputato</b><span>Restiamo tesserati e uniti.</span></li>
+            <li class="oro"><i>2021/22</i><b>Campioni UISP</b><span>Il primo titolo.</span></li>
+            <li><i>2022/23</i><b>Finale UISP</b><span>Persa a Uri contro Team Sassari.</span></li>
+            <li><i>2024/25</i><b>Finale UISP</b><span>Persa a Olmedo contro Onda Energetica.</span></li>
+            <li class="oro"><i>2025/26</i><b>Campioni UISP · 4° a Rimini</b><span>Secondo titolo e coppa del 4° posto alle finali nazionali. Nasce la Serie B femminile: 5° posto al primo anno.</span></li>
+            <li><i>2026/27</i><b>Tre squadre</b><span>Serie B femminile, UISP e il salto in FIP con la Promozione DR2.</span></li>
+          </ol><p class="nota">In arrivo: le rose di ogni stagione e le foto di squadra.</p></div></details>
+
+        <details class="sch"><summary><span class="ic">📷</span><b>Foto e terzi tempi</b><small>Carica le tue foto</small></summary>
+          <div class="in"><p>Hai foto delle partite, delle trasferte o dei terzi tempi? Caricale: finiscono nell'archivio dei Fenix.</p>
+          <a class="btn" href="/foto">Carica le foto</a><p class="nota">Galleria in arrivo.</p></div></details>
+
+        <details class="sch"><summary><span class="ic">🤝</span><b>Sponsor</b><small>Chi ci sostiene</small></summary>
+          <div class="in"><div class="spo">
+            <h5>Serie B femminile</h5><span>Farmacia San Paolo</span><span>Pedramare</span><span>Cugusi</span><span>Taula</span>
+            <h5>Promozione DR2</h5><span>Gatto Fuori</span><span>Holiday Rent Sardinia</span><span>Eccellentemente</span><span>Farmacia Ena</span>
+            <h5>UISP</h5><span>New Gate 25</span><span>La Barberia Doro</span>
+          </div><p class="nota">Loghi in arrivo. Vuoi sostenere i Fenix con la tua attività? Scrivici.</p></div></details>
+
+        <details class="sch"><summary><span class="ic">i</span><b>Chi siamo e contatti</b><small>Direttivo, email</small></summary>
+          <div class="in"><ul class="dir"><li><b>Paolo Casu</b> presidente</li><li><b>Fabrizio Ruiu</b> vicepresidente</li><li><b>Alessandro Paolo Anselmi</b> segretario</li><li><b>Enrico Longo</b> consigliere</li><li><b>Antonio Murgia</b> consigliere</li></ul>
+          <a class="btn out" href="mailto:fenixsassariasd@gmail.com">fenixsassariasd@gmail.com</a></div></details>
+
+      </div>
+    </section>
+
     <section class="screen" id="s-dia">
       <div class="kicker" id="dia-k"></div>
       <h2>Il diario<br><span>della stagione</span></h2>
@@ -491,7 +581,7 @@ nav button.on{color:#fff}
     <button data-go="fig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/></svg>Album</button>
     <button class="ball on" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg></button>
     <button data-go="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>Diario</button>
-    <a class="nl" href="/soci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Amici</a>
+    <button data-go="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Club</button>
   </nav>
 </div>
 
@@ -647,7 +737,7 @@ function vai(s){
   document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-'+s));
   document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === s));
   if (s==='fig') figurine(); if (s==='dia') diario(); if (s==='home') home();
-  $('#chips').classList.toggle('hide', s==='home');
+  $('#chips').classList.toggle('hide', s==='home' || s==='club');
   $('#hd').classList.toggle('home', s==='home');
   document.querySelector('main').scrollTop = 0;
 }
