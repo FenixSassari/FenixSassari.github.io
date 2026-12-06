@@ -34,7 +34,7 @@
    "squadra": "dr2",
    "numero": "4",
    "nome": "Noura",
-   "cognome": "Aliadam",
+   "cognome": "Ali",
    "foto": "ali-azione.jpg",
    "stile": "azione",
    "fuoco": [
@@ -46,7 +46,7 @@
    "zoom": 1.05,
    "valore": "002",
    "etichetta_valore": "N. serie",
-   "svg": "svg/002-aliadam-base.svg"
+   "svg": "svg/002-ali-base.svg"
   },
   {
    "n": 3,

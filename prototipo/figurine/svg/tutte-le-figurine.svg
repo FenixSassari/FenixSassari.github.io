@@ -25,7 +25,7 @@
 <text x="598" y="812" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="46" fill="#3fb8b0">001</text><text x="598" y="836" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="3" fill="#fff">N. SERIE</text>
 
 </svg><svg x="710" y="120" width="630" height="882" viewBox="0 0 630 882">
-<title>Figurina Fenix n. 002 · Noura Aliadam · BILLY BOY · MR DOPPIA DOPPIA</title>
+<title>Figurina Fenix n. 002 · Noura Ali · BILLY BOY · MR DOPPIA DOPPIA</title>
 <defs>
  <linearGradient id="uscite1_cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e9aa3"/><stop offset=".5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
  <linearGradient id="uscite1_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#8e9aa3"/></linearGradient>
@@ -47,7 +47,7 @@
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#f4f7f9"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#f4f7f9">NOURA</text>
-<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALIADAM</text>
+<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALI</text>
 <text x="598" y="812" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="46" fill="#f4f7f9">002</text><text x="598" y="836" text-anchor="end" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="3" fill="#fff">N. SERIE</text>
 <g id="effetto-metallo"><path d="M38,0 H592 A38,38 0 0 1 630,38 V844 A38,38 0 0 1 592,882 H38 A38,38 0 0 1 0,844 V38 A38,38 0 0 1 38,0 Z M78,8 H592 A30,30 0 0 1 622,38 V844 A30,30 0 0 1 592,874 H78 Z" fill-rule="evenodd" fill="#fff" filter="url(#uscite1_spazz)"/><rect width="630" height="882" rx="38" fill="url(#uscite1_lucc)"/></g>
 </svg><svg x="1380" y="120" width="630" height="882" viewBox="0 0 630 882">
@@ -563,7 +563,7 @@
  <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#dr25_fa)"/>
 </g>
 <text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#9fe6df">ROSA 2026/27</text>
-<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">20</text>
+<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">8</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">GABRIELE</text>
@@ -693,7 +693,7 @@
  <rect id="fascia" x="8" y="8" width="70" height="866" fill="url(#dr210_fa)"/>
 </g>
 <text id="testo-fascia" transform="translate(52 441) rotate(-90)" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="9" fill="#9fe6df">ROSA 2026/27</text>
-<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">91</text>
+<text id="numero" x="100" y="100" font-family="Montserrat" font-weight="900" font-size="88" fill="#fff">13</text>
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">ANDREA</text>
@@ -753,7 +753,7 @@
 
 
 </svg><svg x="4060" y="4128" width="630" height="882" viewBox="0 0 630 882">
-<title>Figurina Fenix n. 000 · Noura Aliadam · ROSA 2026/27</title>
+<title>Figurina Fenix n. 000 · Noura Ali · ROSA 2026/27</title>
 <defs>
  <linearGradient id="dr213_cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ed701b"/><stop offset=".5" stop-color="#e8b977"/><stop offset="1" stop-color="#ed701b"/></linearGradient>
  <linearGradient id="dr213_fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
@@ -775,7 +775,7 @@
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">NOURA</text>
-<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALIADAM</text>
+<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALI</text>
 
 
 </svg><text x="40" y="5170" font-family="Montserrat" font-weight="900" font-size="56" letter-spacing="6" fill="#e8b977">UISP MASCHILE · 17</text><svg x="40" y="5210" width="630" height="882" viewBox="0 0 630 882">

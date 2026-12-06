@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 882" width="630" height="882">
-<title>Figurina Fenix n. 000 · Noura Aliadam · ROSA 2026/27</title>
+<title>Figurina Fenix n. 000 · Noura Ali · ROSA 2026/27</title>
 <defs>
  <linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ed701b"/><stop offset=".5" stop-color="#e8b977"/><stop offset="1" stop-color="#ed701b"/></linearGradient>
  <linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b474d"/><stop offset="1" stop-color="#0b474d"/></linearGradient>
@@ -21,7 +21,7 @@
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">DR2</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">NOURA</text>
-<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALIADAM</text>
+<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="64" letter-spacing="2" fill="#fff">ALI</text>
 
 
 </svg>
