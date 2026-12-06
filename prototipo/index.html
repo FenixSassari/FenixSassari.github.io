@@ -1059,7 +1059,7 @@ const SPONSOR = [
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
   {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
   {n:'La Barberia Doro', f:'barberia-doro', l:'base', t:'uisp', d:'In via Grazia Deledda 155A a Sassari: barba e capelli sempre in ordine, in campo e fuori.'},
-  {n:'Paolo Casu architetto', f:'p-casu-architetto', e:'png', l:'gold', t:['bf','dr2'], d:''}];
+  {n:'Paolo Casu architetto', f:'p-casu-architetto', w:1, l:'gold', t:['bf','dr2'], d:''}];
 function listaSponsor(){
   const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
   return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => [].concat(x.t).includes(k)).sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x =>
@@ -1067,11 +1067,11 @@ function listaSponsor(){
 }
 if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 // posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
-const POSTI = {gold:[[50,29.5,34],[50,70.5,34]], bronze:[[22,15,26],[78,15,26],[22,85,26],[78,85,26],[15,40,19],[85,40,19]], base:[[15,53,16],[85,53,16],[15,64,16],[85,64,16]]};
+const POSTI = {gold:[[50,29.5,64],[50,70.5,64]], bronze:[[22,15,26],[78,15,26],[22,85,26],[78,85,26],[15,40,19],[85,40,19]], base:[[15,53,16],[85,53,16],[15,64,16],[85,64,16]]};
 let SOCI = [];
 function arena(){
   const src = x => `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}`;
-  const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}">`).join('<i>●</i>');
+  const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}"${x.w?' style="width:190px;height:46px"':''}>`).join('<i>●</i>');
   ['#banT','#banB'].forEach(id => $(id).innerHTML = `<div class="tr">${tr}<i>●</i>${tr}<i>●</i></div>`);
   const cnt = {gold:0, bronze:0, base:0}, ng = SPONSOR.filter(x => x.l === 'gold').length || 1;
   const dec = (x,p) => `<div class="decal ${x.l}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[2]*0.6}%"><img src="${src(x)}" alt="${x.n}"></div>`;
