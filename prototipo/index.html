@@ -510,6 +510,39 @@ header.home{display:none}
 .court .z.box{width:24%;background:rgba(7,21,24,.88);border:1px solid rgba(255,255,255,.12);font-size:11px;padding:7px 4px}
 .court .z.box.tri{color:#e8b977}
 .court .z small{display:block;font-size:9px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:2px}
+
+/* ARENA SPONSOR E SOCI */
+.arena-wrap{padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 50%,#0b2a2e,#020809 75%);gap:8px}
+.ar-top{display:flex;justify-content:space-between;align-items:center}.ar-top .close{position:static}
+.ar-k{font-size:10px;letter-spacing:.3em;color:var(--tq);font-weight:800}
+.arena{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.ban{flex:0 0 50px;position:relative;overflow:hidden;border-radius:5px;background:#050607;box-shadow:0 0 14px rgba(237,112,27,.25),inset 0 0 0 1px #1d2a2c}
+.ban:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 48%,rgba(0,0,0,.5) 50%) 0 0/3px 3px;pointer-events:none}
+.ban .tr{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:22px;padding-left:22px;white-space:nowrap;animation:banx 34s linear infinite}
+.ban.b .tr{animation-direction:reverse}
+.ban .tr img{height:46px;width:46px;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,190,120,.8))}
+.ban .tr i{font-style:normal;font-weight:900;font-size:13px;letter-spacing:.2em;color:#ffb36b;text-shadow:0 0 6px rgba(237,112,27,.9)}
+@keyframes banx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ar-mid{flex:1;min-height:0;display:flex;gap:6px;align-items:stretch;justify-content:center}
+.ar-mid .court{flex:0 0 auto;height:100%;width:auto;aspect-ratio:988/1660;max-width:66%;margin:0;transform:none;background:#e9dcc4;border-radius:6px;box-shadow:0 0 0 3px #f3e7cf,0 18px 50px rgba(0,0,0,.6);align-self:center;max-height:100%}
+.stand{flex:1;min-width:0;position:relative;overflow:hidden;border-radius:8px;background:#0a1d20;box-shadow:inset 0 0 24px rgba(0,0,0,.8)}
+.stand .crowd{position:absolute;inset:-12px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='22'%3E%3Ccircle cx='6' cy='6' r='3.6' fill='%23e9c7a0'/%3E%3Cpath d='M0 20a6 6 0 0 1 12 0z' fill='%23ed701b'/%3E%3Ccircle cx='18' cy='13' r='3.6' fill='%23d7a77c'/%3E%3Cpath d='M12 27a6 6 0 0 1 12 0z' fill='%233fb8b0'/%3E%3C/svg%3E") 0 0/24px 22px;opacity:.55;animation:tifo 1.4s ease-in-out infinite alternate}
+.stand.r .crowd{animation-delay:.7s;background-position:12px 0}
+@keyframes tifo{to{transform:translateY(-4px)}}
+.stand:before,.stand:after{content:"";position:absolute;left:0;right:0;height:18%;z-index:2;pointer-events:none}
+.stand:before{top:0;background:linear-gradient(#020809,transparent)}.stand:after{bottom:0;background:linear-gradient(transparent,#020809)}
+.names{position:absolute;left:4px;right:4px;top:0;display:flex;flex-direction:column;gap:9px;animation:nmy 40s linear infinite;z-index:1}
+.stand.r .names{animation-duration:46s;animation-direction:reverse}
+.names span{display:block;background:rgba(7,21,24,.86);border:1px solid rgba(232,185,119,.35);border-radius:6px;padding:4px 3px;text-align:center;font-size:8.5px;line-height:1.15;font-weight:800;letter-spacing:.04em;color:#f3e7cf;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.names span small{display:block;font-size:7.5px;font-weight:600;color:#e8b977;letter-spacing:.06em}
+@keyframes nmy{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.decal{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
+.decal img{width:100%;height:100%;object-fit:contain;filter:brightness(0);opacity:.5;mix-blend-mode:multiply}
+.ar-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ar-cta a{display:block;text-decoration:none;border-radius:12px;padding:9px 10px;background:#e9eeee;color:#0a1f21}
+.ar-cta a+a{background:var(--ar);color:#1a0d02}
+.ar-cta b{display:block;font-size:12px;font-weight:900}.ar-cta small{font-size:10px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.ban .tr,.names,.stand .crowd{animation:none}}
 </style>
 </head>
 <body>
@@ -552,7 +585,7 @@ header.home{display:none}
       <div class="sec">
         <button class="entra" id="entraCampo">
           <svg viewBox="0 0 64 90" aria-hidden="true"><rect x="2" y="2" width="60" height="86" fill="none" stroke="#fff" stroke-width="2"/><line x1="2" y1="45" x2="62" y2="45" stroke="#fff" stroke-width="2"/><circle cx="32" cy="45" r="9" fill="#ed701b" stroke="#fff" stroke-width="2"/><rect x="21" y="2" width="22" height="22" fill="#088289" stroke="#fff" stroke-width="2"/><rect x="21" y="66" width="22" height="22" fill="#088289" stroke="#fff" stroke-width="2"/></svg>
-          <span><b>Entra in campo</b><small>Squadre, soci e sponsor sul campo dei Fenix: tocca una zona e ci vai</small></span>
+          <span><b>Entra in campo</b><small>Il campo dei Fenix: gli sponsor sul parquet, gli Amici Fenix in tribuna</small></span>
         </button>
       </div>
     </section>
@@ -648,24 +681,27 @@ header.home{display:none}
   <div class="zoom" id="zoom"><button class="close" aria-label="Chiudi">✕</button><div class="stack"></div><p class="cnt"></p></div>
 
   <!-- CAMPO -->
-  <div class="court-wrap" id="campo">
-    <button class="close" id="chiudi">Chiudi ✕</button>
-    <div class="court">
-      <img class="parq" src="/prototipo/img/campo.jpg" alt="">
-      <img class="clg c1 smp" src="/prototipo/img/loghi/fenix-2627-semplice.svg" alt="">
-      <img class="clg c2" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
-      <img class="clg c3" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
-      <button class="z pill" style="top:4%" data-go="fig" data-t="bf">SERIE B FEMMINILE<small>figurine</small></button>
-      <button class="z mid" data-go="tab"><span>PARTITE<small>il tabellone</small></span></button>
-      <button class="z pill" style="bottom:4%" data-go="fig" data-t="dr2">DR2 MASCHILE<small>figurine</small></button>
-      <button class="z box" style="left:4%;top:30%" data-go="dia">Diario<small>la stagione</small></button>
-      <button class="z box" style="left:4%;top:45%" data-go="club" data-open="spo">Sponsor<small>chi ci sostiene</small></button>
-      <a class="z box" style="left:4%;top:60%" href="/foto">Spogliatoio<small>foto e terzi tempi</small></a>
-      <a class="z box tri" style="right:4%;top:30%" href="/soci">Tribuna<small>Amici Fenix</small></a>
-      <button class="z box" style="right:4%;top:45%" data-go="club">Club<small>la nostra storia</small></button>
-      <button class="z box" style="right:4%;top:60%" data-go="tab" data-t="uisp">UISP<small>i veterani</small></button>
+  <div class="court-wrap arena-wrap" id="campo">
+    <div class="ar-top"><span class="ar-k">IL CAMPO DEI FENIX</span><button class="close" id="chiudi">Chiudi ✕</button></div>
+    <div class="arena">
+      <div class="ban" id="banT"></div>
+      <div class="ar-mid">
+        <div class="stand" id="stL"><div class="crowd"></div><div class="names" id="nmL"></div></div>
+        <div class="court">
+          <img class="parq" src="/prototipo/img/campo.jpg" alt="">
+          <div id="decals"></div>
+          <img class="clg c1 smp" src="/prototipo/img/loghi/fenix-2627-semplice.svg" alt="">
+          <img class="clg c2" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
+          <img class="clg c3" src="/prototipo/img/loghi/fenix-2627.svg" alt="">
+        </div>
+        <div class="stand r" id="stR"><div class="crowd"></div><div class="names" id="nmR"></div></div>
+      </div>
+      <div class="ban b" id="banB"></div>
     </div>
-    <p class="hint">Tocca una zona del campo</p>
+    <div class="ar-cta">
+      <a href="/soci"><b>Il tuo nome in tribuna</b><small>Diventa Amico Fenix</small></a>
+      <a href="mailto:fenixsassariasd@gmail.com?subject=Sponsor%20Fenix%202026%2F27"><b>Il tuo marchio in campo</b><small>Diventa sponsor</small></a>
+    </div>
   </div>
 
   <nav>
@@ -901,7 +937,27 @@ document.querySelectorAll('nav [data-go]').forEach(b => b.onclick = () => vai(b.
 $('#t-cl').onclick = () => { vai('dia'); setTimeout(() => { const c = document.querySelector('.gg.cl'); if (c) c.click(); }, 60); };
 $('#entraCampo').onclick = () => $('#campo').classList.add('on');
 $('#chiudi').onclick = () => $('#campo').classList.remove('on');
-document.querySelectorAll('#campo [data-go]').forEach(z => z.onclick = () => { if (z.dataset.t) squadra(z.dataset.t); vai(z.dataset.go); $('#campo').classList.remove('on'); if (z.dataset.open === 'spo') { const d = $('#sch-spo'); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({behavior:'smooth', block:'start'}), 350); } } });
+// sponsor: livello decide la dimensione nel campo (bronze grandi nelle lunette, base piccoli)
+const SPONSOR = [
+  {n:'Farmacia San Paolo', f:'farmacia-san-paolo', l:'bronze'}, {n:'Gatto Fuori', f:'gatto-fuori', l:'bronze'}, {n:'Holiday Rent Sardinia', f:'holiday-rent-sardinia', l:'bronze'},
+  {n:'Eccellentemente', f:'eccellentemente', l:'bronze'}, {n:'Farmacia Ena', f:'farmacia-ena', l:'bronze'}, {n:'New Gate 25', f:'new-gate-25', l:'bronze'},
+  {n:'Pedramare', f:'pedramare', l:'base'}, {n:'Cugusi', f:'cugusi', l:'base'}, {n:'Taula', f:'taula', l:'base'}, {n:'La Barberia Doro', f:'barberia-doro', l:'base'}];
+// posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
+const POSTI = {bronze:[[22,15,26],[78,15,26],[50,29.5,20],[22,85,26],[78,85,26],[50,70.5,20]], base:[[15,41,17],[85,41,17],[15,59,17],[85,59,17]]};
+let SOCI = [];
+function arena(){
+  const src = x => `/prototipo/img/sponsor/${x.f}.svg`;
+  const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}">`).join('<i>●</i>');
+  ['#banT','#banB'].forEach(id => $(id).innerHTML = `<div class="tr">${tr}<i>●</i>${tr}<i>●</i></div>`);
+  const cnt = {bronze:0, base:0};
+  $('#decals').innerHTML = SPONSOR.map(x => { const p = POSTI[x.l][cnt[x.l]++]; if (!p) return '';
+    return `<div class="decal" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[2]*0.6}%"><img src="${src(x)}" alt="${x.n}"></div>`; }).join('');
+  const nomi = SOCI.length ? SOCI : ['Il tuo|nome qui','Amico|Fenix 26/27'];
+  const chip = n => { const [a, ...b] = n.includes('|') ? n.split('|') : n.split(' '); return `<span>${a}${b.length ? `<small>${b.join(' ')}</small>` : ''}</span>`; };
+  const col = k => { let a = nomi.slice(k % nomi.length).concat(nomi.slice(0, k % nomi.length)); while (a.length < 14) a = a.concat(a); const h = a.map(chip).join(''); return h + h; };
+  $('#nmL').innerHTML = col(0); $('#nmR').innerHTML = col(Math.ceil(nomi.length/2));
+}
+$('#entraCampo').addEventListener('click', arena);
 let USCITE = [];
 document.addEventListener('click', e => { const z = $('#zoom'); if (z && z.classList.contains('on') && (e.target === z || e.target.closest('#zoom .close'))) z.classList.remove('on'); });
 const PROVA = /[?&]prova/.test(location.search);
@@ -909,7 +965,7 @@ fetch("/prototipo/figurine/registro.json?t="+Date.now()).then(r=>r.json()).then(
   if (PROVA) return fetch("/prototipo/figurine/prova/registro-prova.json?t="+Date.now()).then(r=>r.json()).then(p=>{ USCITE = USCITE.concat(p.uscite); });
 }).then(()=>{ if (S==='fig') figurine(); if (D) home(); }).catch(()=>{});
 fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
-  D=j.squadre; ROSTER=j.rose; window.AGG=j.aggiornato;
+  D=j.squadre; ROSTER=j.rose; window.AGG=j.aggiornato; SOCI=j.soci||[];
   if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";}
   tabellone(false); home();
 });
