@@ -555,6 +555,7 @@ header.home{display:none}
 .spc .lg{width:64px;height:64px;border-radius:12px;background:#0a1f21;display:grid;place-items:center;overflow:hidden}
 .spc .lg img{width:88%;height:88%;object-fit:contain}
 .spc b{font-size:14px;font-weight:900;display:block;color:#fff}.spc span{font-size:12px;color:#c9dad8;line-height:1.35}
+.spc.gold{grid-template-columns:100px 1fr!important;border-color:#e8b977!important;background:linear-gradient(135deg,rgba(232,185,119,.18),rgba(11,71,77,.35))}.spc.gold .lg{width:100px!important;height:100px!important}
 .spc.big{grid-template-columns:84px 1fr;padding:12px 14px;border-color:rgba(232,185,119,.35)}.spc.big .lg{width:84px;height:84px}
 
 /* richiamo campo in home */
@@ -1058,23 +1059,24 @@ const SPONSOR = [
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
   {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
   {n:'La Barberia Doro', f:'barberia-doro', l:'base', t:'uisp', d:'In via Grazia Deledda 155A a Sassari: barba e capelli sempre in ordine, in campo e fuori.'},
-  {n:'p.casu.architetto', f:'p-casu-architetto', e:'png', l:'base', t:'bf', d:''}];
+  {n:'Paolo Casu architetto', f:'p-casu-architetto', e:'png', l:'gold', t:['bf','dr2'], d:''}];
 function listaSponsor(){
   const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
-  return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => x.t === k).sort((a,b) => (a.l==='bronze'?0:1) - (b.l==='bronze'?0:1)).map(x =>
-    `<div class="spc ${x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
+  return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => [].concat(x.t).includes(k)).sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x =>
+    `<div class="spc ${x.l==='gold'?'big gold':x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
 }
 if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 // posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
-const POSTI = {bronze:[[22,15,26],[78,15,26],[50,29.5,20],[22,85,26],[78,85,26],[50,70.5,20]], base:[[15,38,17],[85,38,17],[15,50,17],[85,50,17],[15,62,17],[85,62,17]]};
+const POSTI = {gold:[[50,29.5,34],[50,70.5,34]], bronze:[[22,15,26],[78,15,26],[22,85,26],[78,85,26],[15,40,19],[85,40,19]], base:[[15,53,16],[85,53,16],[15,64,16],[85,64,16]]};
 let SOCI = [];
 function arena(){
   const src = x => `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}`;
   const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}">`).join('<i>●</i>');
   ['#banT','#banB'].forEach(id => $(id).innerHTML = `<div class="tr">${tr}<i>●</i>${tr}<i>●</i></div>`);
-  const cnt = {bronze:0, base:0};
-  $('#decals').innerHTML = SPONSOR.map(x => { const p = POSTI[x.l][cnt[x.l]++]; if (!p) return '';
-    return `<div class="decal" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[2]*0.6}%"><img src="${src(x)}" alt="${x.n}"></div>`; }).join('');
+  const cnt = {gold:0, bronze:0, base:0}, ng = SPONSOR.filter(x => x.l === 'gold').length || 1;
+  const dec = (x,p) => `<div class="decal ${x.l}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[2]*0.6}%"><img src="${src(x)}" alt="${x.n}"></div>`;
+  $('#decals').innerHTML = SPONSOR.map(x => { if (x.l === 'gold'){ const ps = POSTI.gold.filter((_,i) => i % ng === cnt.gold); cnt.gold++; return ps.map(p => dec(x,p)).join(''); }
+    const p = (POSTI[x.l]||[])[cnt[x.l]++]; return p ? dec(x,p) : ''; }).join('');
   const vis = new Set(), nomi = [];
   const add = n => { n = (n||'').trim(); if (n && !vis.has(n.toLowerCase())) { vis.add(n.toLowerCase()); nomi.push(n); } };
   SOCI.forEach(add);
