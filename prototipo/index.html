@@ -746,8 +746,8 @@ header.home{display:none}
           <button class="cl-tile spt" data-sh="sponsor"><span class="cl-logos" id="clLogos"></span><span class="t"><b>Sponsor</b><span>Chi ci sostiene</span></span></button>
           <button class="cl-tile" data-sh="foto"><img src="/prototipo/img/idini-azione.jpg" alt=""><span class="t"><b>Foto e terzi tempi</b><span>Carica le tue foto</span></span></button>
         </div>
-        <div class="cl-lab">10 ANNI DI FENIX<small>SCORRI →</small></div>
-        <div class="cl-tl" id="clTl"></div>
+        <div class="cl-lab">10 ANNI DI FENIX</div>
+        <div id="clSto"></div>
         <div class="cl-lab">CHI SIAMO</div>
         <div class="cl-dir">
           <div><span class="av">PC</span><b>Paolo Casu</b><small>Presidente</small></div>
@@ -1127,14 +1127,18 @@ const STORIA=[
 const STORIA_TOT = 89, STORIA_TITOLI = 2;
 (function(){
   const mx = Math.max(...STORIA.map(s => s.n));
-  $('#storia').innerHTML = `<div class="sto-num"><div class="oro"><b data-n="${STORIA_TITOLI}">0</b><span>Titoli UISP</span></div><div><b data-n="${STORIA[STORIA.length-1].n}">0</b><span>Tesserati 2026/27</span></div><div><b data-n="${STORIA_TOT}">0</b><span>Tesserati dal 2017</span></div></div>
+  const stoHTML = `<div class="sto-num"><div class="oro"><b data-n="${STORIA_TITOLI}">0</b><span>Titoli UISP</span></div><div><b data-n="${STORIA[STORIA.length-1].n}">0</b><span>Tesserati 2026/27</span></div><div><b data-n="${STORIA_TOT}">0</b><span>Tesserati dal 2017</span></div></div>
    <div class="sto-bars"><h4>TESSERATI STAGIONE PER STAGIONE</h4><div class="sto-bg">${STORIA.map((s,i) => `<div class="${i===STORIA.length-1?'ult':''}"><em>${s.n}</em><i data-h="${s.n/mx*100}"></i><small>${s.y}</small></div>`).join('')}</div></div>
    <div class="sto-lab">STAGIONE PER STAGIONE</div>
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
-  $('#clTl').innerHTML = STORIA.map(s => `<button class="${s.c==='oro'?'oro':''}" data-sh="storia" data-y="${s.y}"><i>${s.st}</i><b>${s.t.split(' · ')[0]}</b></button>`).join('');
+  $('#storia').innerHTML = stoHTML; $('#clSto').innerHTML = stoHTML.replace(/id="sto-/g,'id="cs-');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
   $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
 })();
+(function(){ const box = $('#clSto'); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  box.querySelectorAll('.sto-bg i').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h + '%', i*80));
+  box.querySelectorAll('.sto-num b[data-n]').forEach(b => { const N = +b.dataset.n, t0 = performance.now(); const f = t => { const q = Math.min((t-t0)/1200,1); b.textContent = Math.round(N*(1-Math.pow(1-q,3))); if (q<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  io.unobserve(e.target); }), {threshold:.2}); io.observe(box); })();
 const TITOLI_SH = {amico:'Diventa Amico Fenix', dona:'Sostieni i Fenix', vetrina:'Vetrina', sponsor:'Sponsor', foto:'Foto e terzi tempi', storia:'10 anni di Fenix', chi:'Chi siamo'};
 let SH = null;
 function apriFoglio(k, y){
