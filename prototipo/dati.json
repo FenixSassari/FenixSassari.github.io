@@ -22,39 +22,75 @@
    "cl": [
     [
      "Astro",
-     14
+     14,
+     7,
+     7,
+     0,
+     318
     ],
     [
      "Antonianum",
-     14
+     14,
+     8,
+     7,
+     1,
+     289
     ],
     [
      "Fenix",
-     10
+     10,
+     7,
+     5,
+     2,
+     118
     ],
     [
      "Elmas",
-     8
+     8,
+     7,
+     4,
+     3,
+     47
     ],
     [
      "Mercede",
-     8
+     8,
+     7,
+     4,
+     3,
+     65
     ],
     [
      "S.A.P.",
-     4
+     4,
+     7,
+     2,
+     5,
+     -114
     ],
     [
      "Settimo",
-     4
+     4,
+     7,
+     2,
+     5,
+     -76
     ],
     [
      "Su Planu",
-     2
+     2,
+     7,
+     1,
+     6,
+     -247
     ],
     [
      "Dinamo Lab",
-     0
+     0,
+     7,
+     0,
+     7,
+     -400
     ]
    ],
    "gioc": [
@@ -94,14 +130,122 @@
      "o": "Fenix",
      "pc": 51,
      "po": 80,
-     "f": "martellini"
+     "f": "martellini",
+     "tab": [
+      [
+       "Martellini",
+       27
+      ],
+      [
+       "C. Augias",
+       16
+      ],
+      [
+       "Loriga",
+       15
+      ],
+      [
+       "Usai",
+       8
+      ],
+      [
+       "G. Augias",
+       8
+      ],
+      [
+       "Campus",
+       4
+      ],
+      [
+       "Faggi",
+       2
+      ],
+      [
+       "Chessa",
+       0
+      ],
+      [
+       "Ferrante",
+       0
+      ],
+      [
+       "Marras",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Martellini",
+       27
+      ],
+      [
+       "C. Augias",
+       16
+      ],
+      [
+       "Loriga",
+       15
+      ]
+     ]
     },
     {
      "g": 2,
      "c": "Fenix",
      "o": "Astro",
      "pc": 43,
-     "po": 71
+     "po": 71,
+     "tab": [
+      [
+       "Martellini",
+       9
+      ],
+      [
+       "Usai",
+       8
+      ],
+      [
+       "C. Augias",
+       7
+      ],
+      [
+       "Faggi",
+       7
+      ],
+      [
+       "Campus",
+       6
+      ],
+      [
+       "Marras",
+       4
+      ],
+      [
+       "Maccioni",
+       2
+      ],
+      [
+       "Ferrante",
+       0
+      ],
+      [
+       "G. Augias",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Martellini",
+       9
+      ],
+      [
+       "Usai",
+       8
+      ],
+      [
+       "C. Augias",
+       7
+      ]
+     ]
     },
     {
      "g": 3,
@@ -109,7 +253,59 @@
      "o": "Fenix",
      "pc": 24,
      "po": 84,
-     "f": "augias-c"
+     "f": "augias-c",
+     "tab": [
+      [
+       "Loriga",
+       19
+      ],
+      [
+       "Usai",
+       16
+      ],
+      [
+       "Campus",
+       12
+      ],
+      [
+       "Martellini",
+       8
+      ],
+      [
+       "Marras",
+       8
+      ],
+      [
+       "Faggi",
+       7
+      ],
+      [
+       "C. Augias",
+       6
+      ],
+      [
+       "Maccioni",
+       6
+      ],
+      [
+       "Ferrante",
+       2
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       19
+      ],
+      [
+       "Usai",
+       16
+      ],
+      [
+       "Campus",
+       12
+      ]
+     ]
     },
     {
      "g": 4,
@@ -117,7 +313,55 @@
      "o": "Settimo",
      "pc": 82,
      "po": 55,
-     "f": "usai"
+     "f": "usai",
+     "tab": [
+      [
+       "Loriga",
+       21
+      ],
+      [
+       "Martellini",
+       20
+      ],
+      [
+       "C. Augias",
+       15
+      ],
+      [
+       "Maccioni",
+       9
+      ],
+      [
+       "Campus",
+       8
+      ],
+      [
+       "Usai",
+       8
+      ],
+      [
+       "Marras",
+       1
+      ],
+      [
+       "Ferrante",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       21
+      ],
+      [
+       "Martellini",
+       20
+      ],
+      [
+       "C. Augias",
+       15
+      ]
+     ]
     },
     {
      "g": 5,
@@ -125,7 +369,59 @@
      "o": "Fenix",
      "pc": 28,
      "po": 67,
-     "f": "marras"
+     "f": "marras",
+     "tab": [
+      [
+       "Loriga",
+       21
+      ],
+      [
+       "Usai",
+       15
+      ],
+      [
+       "Faggi",
+       8
+      ],
+      [
+       "Martellini",
+       7
+      ],
+      [
+       "Campus",
+       6
+      ],
+      [
+       "S. Delogu",
+       5
+      ],
+      [
+       "Marras",
+       4
+      ],
+      [
+       "Maccioni",
+       1
+      ],
+      [
+       "Ferrante",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       21
+      ],
+      [
+       "Usai",
+       15
+      ],
+      [
+       "Faggi",
+       8
+      ]
+     ]
     },
     {
      "g": 6,
@@ -136,7 +432,63 @@
      "c": "Fenix",
      "o": "Antonianum",
      "pc": 62,
-     "po": 82
+     "po": 82,
+     "tab": [
+      [
+       "Loriga",
+       24
+      ],
+      [
+       "C. Augias",
+       12
+      ],
+      [
+       "Martellini",
+       10
+      ],
+      [
+       "Usai",
+       8
+      ],
+      [
+       "Maccioni",
+       6
+      ],
+      [
+       "Faggi",
+       2
+      ],
+      [
+       "Campus",
+       0
+      ],
+      [
+       "S. Delogu",
+       0
+      ],
+      [
+       "Ferrante",
+       0
+      ],
+      [
+       "Marras",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       24
+      ],
+      [
+       "C. Augias",
+       12
+      ],
+      [
+       "Martellini",
+       10
+      ]
+     ]
     },
     {
      "g": 8,
@@ -159,7 +511,41 @@
        9
       ]
      ],
-     "note": "Parziali 17-24, 13-13, 8-11, 13-14 · in trasferta a Elmas"
+     "note": "Parziali 17-24, 13-13, 8-11, 13-14 · in trasferta a Elmas",
+     "tab": [
+      [
+       "Loriga",
+       28
+      ],
+      [
+       "Faggi",
+       14
+      ],
+      [
+       "Usai",
+       9
+      ],
+      [
+       "C. Augias",
+       7
+      ],
+      [
+       "Campus",
+       4
+      ],
+      [
+       "S. Delogu",
+       0
+      ],
+      [
+       "G. Augias",
+       0
+      ],
+      [
+       "Marras",
+       0
+      ]
+     ]
     },
     {
      "g": 9,
@@ -186,59 +572,115 @@
    "cl": [
     [
      "Macomer",
-     12
+     12,
+     7,
+     6,
+     1,
+     123
     ],
     [
      "Fenix",
-     12
+     12,
+     7,
+     6,
+     1,
+     68
     ],
     [
      "Masters",
-     10
+     10,
+     6,
+     5,
+     1,
+     64
     ],
     [
      "MBA",
-     8
+     8,
+     5,
+     4,
+     1,
+     48
     ],
     [
      "Arzachena",
-     8
+     8,
+     7,
+     4,
+     3,
+     0
     ],
     [
      "Nuoro",
-     8
+     8,
+     6,
+     4,
+     2,
+     -14
     ],
     [
      "Virtus Olbia",
-     6
+     6,
+     5,
+     3,
+     2,
+     62
     ],
     [
      "Nova",
-     6
+     6,
+     6,
+     3,
+     3,
+     9
     ],
     [
      "Team SS",
-     6
+     6,
+     7,
+     3,
+     4,
+     1
     ],
     [
      "Olimpia Olbia",
-     4
+     4,
+     8,
+     2,
+     6,
+     -14
     ],
     [
      "Demones",
-     4
+     4,
+     8,
+     2,
+     6,
+     -50
     ],
     [
      "Shardana",
-     2
+     2,
+     4,
+     1,
+     3,
+     -55
     ],
     [
      "Ghilarza",
-     2
+     2,
+     6,
+     1,
+     5,
+     -103
     ],
     [
      "Olmedo",
-     0
+     0,
+     6,
+     0,
+     6,
+     -139
     ]
    ],
    "gioc": [
@@ -285,14 +727,130 @@
      "o": "Fenix",
      "pc": 81,
      "po": 86,
-     "f": "pilo"
+     "f": "pilo",
+     "tab": [
+      [
+       "Pilo",
+       32
+      ],
+      [
+       "Idini",
+       22
+      ],
+      [
+       "Masia",
+       14
+      ],
+      [
+       "Casu",
+       5
+      ],
+      [
+       "Fiori",
+       4
+      ],
+      [
+       "Milia",
+       4
+      ],
+      [
+       "Lusso",
+       3
+      ],
+      [
+       "Sini",
+       2
+      ],
+      [
+       "Ruiu",
+       0
+      ],
+      [
+       "Terrosu",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Pilo",
+       32
+      ],
+      [
+       "Idini",
+       22
+      ],
+      [
+       "Masia",
+       14
+      ]
+     ]
     },
     {
      "g": 2,
      "c": "Fenix",
      "o": "Macomer",
      "pc": 50,
-     "po": 73
+     "po": 73,
+     "tab": [
+      [
+       "Idini",
+       19
+      ],
+      [
+       "Pilo",
+       14
+      ],
+      [
+       "Lusso",
+       3
+      ],
+      [
+       "Terrosu",
+       3
+      ],
+      [
+       "Masia",
+       2
+      ],
+      [
+       "Ruiu",
+       2
+      ],
+      [
+       "Casu",
+       2
+      ],
+      [
+       "Curreli",
+       2
+      ],
+      [
+       "Milia",
+       2
+      ],
+      [
+       "Sini",
+       1
+      ],
+      [
+       "Olia",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Idini",
+       19
+      ],
+      [
+       "Pilo",
+       14
+      ],
+      [
+       "Lusso",
+       3
+      ]
+     ]
     },
     {
      "g": 3,
@@ -306,7 +864,59 @@
      "o": "Arzachena",
      "pc": 82,
      "po": 59,
-     "f": "masia"
+     "f": "masia",
+     "tab": [
+      [
+       "Pilo",
+       33
+      ],
+      [
+       "Lusso",
+       19
+      ],
+      [
+       "Milia",
+       12
+      ],
+      [
+       "Idini",
+       11
+      ],
+      [
+       "Ruiu",
+       3
+      ],
+      [
+       "Terrosu",
+       3
+      ],
+      [
+       "Masia",
+       1
+      ],
+      [
+       "Sini",
+       0
+      ],
+      [
+       "Casu",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Pilo",
+       33
+      ],
+      [
+       "Lusso",
+       19
+      ],
+      [
+       "Milia",
+       12
+      ]
+     ]
     },
     {
      "g": 5,
@@ -314,7 +924,55 @@
      "o": "Olimpia Olbia",
      "pc": 69,
      "po": 60,
-     "f": "curreli"
+     "f": "curreli",
+     "tab": [
+      [
+       "Pilo",
+       33
+      ],
+      [
+       "Pisu",
+       12
+      ],
+      [
+       "Idini",
+       7
+      ],
+      [
+       "Lusso",
+       6
+      ],
+      [
+       "Masia",
+       5
+      ],
+      [
+       "Curreli",
+       4
+      ],
+      [
+       "Fiori",
+       2
+      ],
+      [
+       "Sini",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Pilo",
+       33
+      ],
+      [
+       "Pisu",
+       12
+      ],
+      [
+       "Idini",
+       7
+      ]
+     ]
     },
     {
      "g": 6,
@@ -322,7 +980,55 @@
      "o": "Ghilarza",
      "pc": 79,
      "po": 53,
-     "f": "fiori"
+     "f": "fiori",
+     "tab": [
+      [
+       "Pilo",
+       22
+      ],
+      [
+       "Lusso",
+       18
+      ],
+      [
+       "Curreli",
+       11
+      ],
+      [
+       "Milia",
+       10
+      ],
+      [
+       "Fiori",
+       7
+      ],
+      [
+       "Casu",
+       5
+      ],
+      [
+       "Masia",
+       4
+      ],
+      [
+       "Ruiu",
+       2
+      ]
+     ],
+     "top": [
+      [
+       "Pilo",
+       22
+      ],
+      [
+       "Lusso",
+       18
+      ],
+      [
+       "Curreli",
+       11
+      ]
+     ]
     },
     {
      "g": 7,
@@ -345,7 +1051,49 @@
        11
       ]
      ],
-     "note": "Parziali 28-21, 11-7, 18-7, 11-12 · Palazzetto di Uri"
+     "note": "Parziali 28-21, 11-7, 18-7, 11-12 · Palazzetto di Uri",
+     "tab": [
+      [
+       "Pisu",
+       17
+      ],
+      [
+       "Pilo",
+       15
+      ],
+      [
+       "Idini",
+       11
+      ],
+      [
+       "Masia",
+       10
+      ],
+      [
+       "Milia",
+       7
+      ],
+      [
+       "Lusso",
+       6
+      ],
+      [
+       "Fiori",
+       2
+      ],
+      [
+       "Ruiu",
+       0
+      ],
+      [
+       "Casu",
+       0
+      ],
+      [
+       "Curreli",
+       0
+      ]
+     ]
     },
     {
      "g": 8,
@@ -368,7 +1116,45 @@
        9
       ]
      ],
-     "note": "Parziali 16-14, 14-16, 16-19, 9-13 · Palestra G.P. Murratzu, Ozieri"
+     "note": "Parziali 16-14, 14-16, 16-19, 9-13 · Palestra G.P. Murratzu, Ozieri",
+     "tab": [
+      [
+       "Aliadam",
+       19
+      ],
+      [
+       "Lusso",
+       19
+      ],
+      [
+       "Idini",
+       9
+      ],
+      [
+       "Milia",
+       8
+      ],
+      [
+       "Fiori",
+       4
+      ],
+      [
+       "Masia",
+       2
+      ],
+      [
+       "Ruiu",
+       1
+      ],
+      [
+       "Curreli",
+       0
+      ],
+      [
+       "Casu",
+       0
+      ]
+     ]
     },
     {
      "g": 9,
@@ -395,47 +1181,91 @@
    "cl": [
     [
      "Corbis",
-     8
+     8,
+     4,
+     4,
+     0,
+     117
     ],
     [
      "Shardana",
-     6
+     6,
+     4,
+     3,
+     1,
+     93
     ],
     [
      "Masters",
-     6
+     6,
+     4,
+     3,
+     1,
+     91
     ],
     [
      "Cmb Porto Torres",
-     6
+     6,
+     4,
+     3,
+     1,
+     62
     ],
     [
      "Sportissi",
-     6
+     6,
+     3,
+     3,
+     0,
+     17
     ],
     [
      "Ploaghe",
-     6
+     6,
+     5,
+     3,
+     2,
+     5
     ],
     [
      "Onda Basket",
-     6
+     6,
+     5,
+     3,
+     2,
+     -3
     ],
     [
      "Fenix",
-     2
+     2,
+     4,
+     1,
+     3,
+     -101
     ],
     [
      "Npa Alghero",
-     0
+     0,
+     4,
+     0,
+     4,
+     -39
     ],
     [
      "80&co Ozieri",
-     0
+     0,
+     4,
+     0,
+     4,
+     -73
     ],
     [
      "Olmedo",
-     0
+     0,
+     5,
+     0,
+     5,
+     -169
     ]
    ],
    "gioc": [
@@ -492,6 +1322,21 @@
       [
        "Mura R.",
        15
+      ]
+     ],
+     "note": "Parziali 20-10, 28-12, 8-20, 11-17 · Alberghiero, Sassari",
+     "tab": [
+      [
+       "Tosi",
+       18
+      ],
+      [
+       "Pischedda",
+       16
+      ],
+      [
+       "Mura R.",
+       15
       ],
       [
        "Simula",
@@ -500,9 +1345,28 @@
       [
        "Mura A.",
        4
+      ],
+      [
+       "Congiattu",
+       2
+      ],
+      [
+       "Doro C.",
+       2
+      ],
+      [
+       "Cadoni F.",
+       0
+      ],
+      [
+       "Carta P.",
+       0
+      ],
+      [
+       "Manconi P.",
+       0
       ]
-     ],
-     "note": "Parziali 20-10, 28-12, 8-20, 11-17 · Alberghiero, Sassari"
+     ]
     },
     {
      "g": 6,

@@ -355,6 +355,20 @@ nav button.on{color:#fff}
 .fig .back .cv.sel{opacity:1;border-color:#fff}
 .prova{background:#ed701b;color:#fff;font-weight:800;font-size:11px;letter-spacing:.12em;text-align:center;padding:6px;border-radius:8px;margin-bottom:10px}
 .grid3 .usc .back .pts{font-size:26px}
+/* tabellino + classifica nel diario */
+.tabel .r.tp b{color:var(--ar)}
+.tabel .r.tp span{font-weight:700}
+.gg.cl b{color:var(--ar)}
+.clt{font-size:13px}
+.clt>div{display:grid;grid-template-columns:22px 1fr 26px 40px 40px 28px;gap:4px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.clt>div span:nth-child(n+3){text-align:center;color:#9fb6b5}
+.clt>div b{text-align:right}
+.clt .h{font-size:10px;letter-spacing:.12em;color:#9fb6b5;text-transform:uppercase}
+.clt .me{background:rgba(237,112,27,.15);border-radius:8px}
+.clt .me span:nth-child(2){font-weight:800;color:#0b474d}
+.gg.cl.on b{color:#fff}
+.sheet .top.corto{min-height:0;height:auto;padding-top:22px;padding-bottom:18px}
+.clt img{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -601,7 +615,7 @@ function diario(){
   const d = D[T];
   $('#dia-k').textContent = d.nome;
   const stato = g => g.riposo || g.rinviata || g.futura ? '' : ((g.c==='Fenix' ? g.pc>g.po : g.po>g.pc) ? 'v' : 'p');
-  $('#strip').innerHTML = d.gare.map((g,i) => `<button class="gg" data-i="${i}"><small>G</small><b>${g.g}</b><i class="${stato(g)}"></i></button>`).join('');
+  $('#strip').innerHTML = d.gare.map((g,i) => `<button class="gg" data-i="${i}"><small>G</small><b>${g.g}</b><i class="${stato(g)}"></i></button>`).join('') + `<button class="gg cl"><small>CLASS.</small><b>${d.cl.findIndex(r => r[0]==='Fenix')+1}°</b><i></i></button>`;
   $('#pages').innerHTML = d.gare.map(g => {
     let top, body;
     if (g.riposo){ top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><div class="sc">Turno di riposo</div>`; body = '<p class="note">Settimana di allenamento… e terzo tempo.</p>'; }
@@ -611,10 +625,15 @@ function diario(){
       const v = stato(g) === 'v';
       top = `<div class="kicker" style="color:#fff">GIORNATA ${g.g}</div><span class="esito ${v?'':'p'}">${v?'VITTORIA':'SCONFITTA'}</span>
         <div class="sc ${g.pc<g.po?'lo':''}"><span>${mini(g.c)}${g.c}</span><b>${g.pc}</b></div><div class="sc ${g.po<g.pc?'lo':''}"><span>${mini(g.o)}${g.o}</span><b>${g.po}</b></div>`;
-      body = g.top ? `<h4>MIGLIORI MARCATORI</h4>${g.top.map(t => `<div class="r"><span>${t[0]}</span><b>${t[1]}</b></div>`).join('')}<h4>TERZO TEMPO</h4><p class="note">${g.note}</p>` : '<p class="note">Qui il tabellino dal referto, le foto caricate dai tifosi e il racconto del terzo tempo.</p>';
+      const tab = g.tab || g.top;
+      body = (tab ? `<h4>TABELLINO FENIX</h4><div class="tabel">${tab.map((t,k) => `<div class="r${k<3 && t[1]>0 ? ' tp' : ''}"><span>${t[0]}</span><b>${t[1]}</b></div>`).join('')}</div>` : '<p class="note">Tabellino non disponibile.</p>')
+        + (g.note ? `<h4>NOTE</h4><p class="note">${g.note}</p>` : '');
     }
     return `<div class="page"><div class="sheet"><div class="top ${g.f?'foto':''}" ${g.f?`style="background-image:url(${img(g.f)})"`:''}>${top}</div><div class="body">${body}</div></div></div>`;
-  }).join('');
+  }).join('') + `<div class="page"><div class="sheet"><div class="top corto"><div class="kicker" style="color:#fff">CLASSIFICA</div><div class="sc"><span>${d.nome}</span></div></div><div class="body">
+      <div class="clt"><div class="h"><span>#</span><span>Squadra</span><span>G</span><span>V-P</span><span>DC</span><b>Pt</b></div>
+      ${d.cl.map((r,i) => `<div class="${r[0]==='Fenix'?'me':''}"><span>${i+1}</span><span>${mini(r[0])}${r[0]}</span><span>${r[2]??''}</span><span>${r[3]!=null?r[3]+'-'+r[4]:''}</span><span>${r[5]!=null?(r[5]>0?'+':'')+r[5]:''}</span><b>${r[1]}</b></div>`).join('')}</div>
+      <p class="note">2 punti a vittoria. A pari punti: scontro diretto tra due squadre, differenza canestri tra tre o più.</p></div></div></div>`;
   const pages = $('#pages'), btns = [...document.querySelectorAll('.gg')];
   const sel = i => { btns.forEach((b,j) => b.classList.toggle('on', j===i)); btns[i].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); };
   btns.forEach((b,i) => b.onclick = () => pages.scrollTo({left: i*pages.clientWidth, behavior:'smooth'}));
