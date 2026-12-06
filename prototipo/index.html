@@ -573,7 +573,7 @@ header.home{display:none}
 .gocampo .gc-lg{position:absolute;right:-6%;top:12%;width:44%;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6));animation:gira 12s ease-in-out infinite alternate}
 @keyframes gira{to{transform:rotate(8deg) scale(1.05)}}
 /* campo: menu sempre visibile */
-#campo{bottom:calc(58px + env(safe-area-inset-bottom))}
+#campo{bottom:calc(49px + env(safe-area-inset-bottom))}
 .ar-scr{height:calc((100dvh - 58px) * .8);min-height:520px}
 .ban{flex:0 0 64px}.ban .tr img{height:58px;width:58px}
 .stand .crowd{inset:-14px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cg fill='%23315f63'%3E%3Ccircle cx='7' cy='7' r='4'/%3E%3Cpath d='M0 23c0-6 3-10 7-10s7 4 7 10z'/%3E%3C/g%3E%3Cg fill='%23285256'%3E%3Ccircle cx='21' cy='18' r='4'/%3E%3Cpath d='M14 34c0-6 3-10 7-10s7 4 7 10z'/%3E%3Cpath d='M15 25l-3-8 1.6-.6 3 7zM27 25l3-8-1.6-.6-3 7z'/%3E%3C/g%3E%3C/svg%3E") 0 0/28px 32px;opacity:.9}
@@ -615,7 +615,7 @@ header.home{display:none}
 .cl-dir b{font-size:11px;display:block;line-height:1.15}.cl-dir small{font-size:9px;color:#9fb6b5;letter-spacing:.08em;text-transform:uppercase}
 .cl-mail{margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:#e9eeee;color:#0a1f21;border-radius:14px;padding:12px 14px;font-weight:800;font-size:13px;text-decoration:none}.cl-mail .go{color:var(--ar)}
 /* foglio a tutto schermo */
-#sheet{position:absolute;left:0;right:0;top:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:19;background:#071518;color:#fff;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;overflow-y:auto}
+#sheet{position:absolute;left:0;right:0;top:0;bottom:calc(49px + env(safe-area-inset-bottom));z-index:19;background:#071518;color:#fff;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;overflow-y:auto}
 #sheet.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .sh-in{padding:calc(14px + env(safe-area-inset-top)) 18px 30px}
 .sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sh-top b{font-size:20px;font-weight:900}.sh-top .close{position:static}
@@ -674,8 +674,8 @@ header.home{display:none}
 .hs-r>div{display:grid;align-items:center;justify-items:center;gap:12px 14px}
 .hs-r img{width:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
 .hs-r.g1 small{color:#e8b977}.hs-r.g1>div{grid-template-columns:1fr}.hs-r.g1 img{height:18px;max-width:58%}
-.hs-r.g3>div{grid-template-columns:repeat(3,1fr)}.hs-r.g3 img{height:38px}
-.hs-r.g4{border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.hs-r.g4>div{grid-template-columns:repeat(4,1fr)}.hs-r.g4 img{height:26px;opacity:.75}
+.hs-r.g3>div{grid-template-columns:repeat(3,1fr)}.hs-r.g3 img{height:46px}
+.hs-r.g4{border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.hs-r.g4>div{grid-template-columns:repeat(4,1fr)}.hs-r.g4 img{height:34px;opacity:.8}
 </style>
 </head>
 <body>
@@ -1096,14 +1096,14 @@ const SPONSOR = [
 function listaSponsor(){
   const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
   return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => [].concat(x.t).includes(k)).sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x =>
-    `<div class="spc ${x.l==='gold'?'big gold':x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
+    `<div class="spc ${x.l==='gold'?'big gold':x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
 }
 if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 // posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
 const POSTI = {gold:[[50,29.5,64],[50,70.5,64]], bronze:[[22,15,26],[78,15,26],[22,85,26],[78,85,26],[15,40,19],[85,40,19]], base:[[15,53,16],[85,53,16],[15,64,16],[85,64,16]]};
 let SOCI = [];
 function arena(){
-  const src = x => `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}`;
+  const src = x => `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2`;
   const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}"${x.w?' style="width:190px;height:46px"':''}>`).join('<i>●</i>');
   ['#banT','#banB'].forEach(id => $(id).innerHTML = `<div class="tr">${tr}<i>●</i>${tr}<i>●</i></div>`);
   const cnt = {gold:0, bronze:0, base:0}, ng = SPONSOR.filter(x => x.l === 'gold').length || 1;
@@ -1150,11 +1150,11 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
    <div class="sto-lab">STAGIONE PER STAGIONE</div>
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#storia').innerHTML = stoHTML; $('#clSto').innerHTML = stoHTML.replace(/id="sto-/g,'id="cs-');
-  const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
-  const lgi = x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="${x.n}">`;
+  const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="">`).join('');
+  const lgi = x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="${x.n}">`;
   $('#hSpo').innerHTML = [['gold','GOLD SPONSOR','g1'],['bronze','BRONZE SPONSOR','g3'],['base','SPONSOR','g4']].map(([l,t,c]) => { const xs = SPONSOR.filter(x => x.l === l); return xs.length ? `<div class="hs-r ${c}"><small>${t}</small><div>${xs.map(lgi).join('')}</div></div>` : ''; }).join('');
   $('#hSpo').onclick = () => { vai('club'); setTimeout(() => apriFoglio('sponsor'), 50); };
-  $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
+  $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="">`).join('');
 })();
 (function(){ const box = $('#clSto'); const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
   box.querySelectorAll('.sto-bg i').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h + '%', i*80));
