@@ -601,10 +601,10 @@ header.home{display:none}
 .cl-tile{position:relative;display:block;height:150px;border-radius:18px;overflow:hidden;background:#0b474d}
 .cl-tile .t{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;display:block}
 .cl-tile b{font-size:15px;font-weight:900;display:block;color:#fff}.cl-tile .t span{font-size:11px;color:#c9dad8}
-.cl-tile.spo{background:#050607}
-.cl-logos{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
-.cl-logos .r{display:flex;gap:14px;width:max-content;animation:banx 22s linear infinite}.cl-logos .r+.r{animation-direction:reverse;animation-duration:26s}
-.cl-logos img{position:static;width:46px;height:46px;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,190,120,.7))}
+.cl-tile.spt{background:radial-gradient(circle at 50% 30%,#12292c,#050607 75%)}.cl-tile.spt:after{background:linear-gradient(180deg,transparent 60%,rgba(7,21,24,.9))}
+.cl-logos{position:absolute;left:10px;right:10px;top:10px;height:58%;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:4px 8px;align-items:center;justify-items:center;z-index:1}
+
+.cl-logos img{position:static;inset:auto;width:100%;height:100%;max-height:40px;}.cl-logos img:first-child{grid-column:1/-1;max-height:22px}.cl-logos img{object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
 .cl-tl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}.cl-tl::-webkit-scrollbar{display:none}
 .cl-tl button{flex:0 0 auto;border:1px solid var(--line)!important;border-radius:14px;padding:10px 12px!important;background:rgba(11,71,77,.35);min-width:120px}
 .cl-tl i{font-style:normal;font-size:11px;color:var(--tq);font-weight:800;letter-spacing:.1em;display:block}.cl-tl b{display:block;font-size:14px;font-weight:900;margin-top:2px;color:#fff;white-space:nowrap}
@@ -743,7 +743,7 @@ header.home{display:none}
         <div class="cl-grid">
           <button class="cl-tile" data-sh="dona"><img src="/prototipo/img/sostieni.jpg" alt=""><span class="t"><b>Dona</b><span>Libera, per palestra e trasferte</span></span></button>
           <button class="cl-tile" data-sh="vetrina"><img src="/prototipo/img/merch/tshirt-2027-2.jpg" alt=""><span class="t"><b>Vetrina</b><span>Divise, felpe e T-shirt</span></span></button>
-          <button class="cl-tile spo" data-sh="sponsor"><span class="cl-logos" id="clLogos"></span><span class="t"><b>Sponsor</b><span>Chi ci sostiene</span></span></button>
+          <button class="cl-tile spt" data-sh="sponsor"><span class="cl-logos" id="clLogos"></span><span class="t"><b>Sponsor</b><span>Chi ci sostiene</span></span></button>
           <button class="cl-tile" data-sh="foto"><img src="/prototipo/img/idini-azione.jpg" alt=""><span class="t"><b>Foto e terzi tempi</b><span>Carica le tue foto</span></span></button>
         </div>
         <div class="cl-lab">10 ANNI DI FENIX<small>SCORRI →</small></div>
@@ -1133,7 +1133,7 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#clTl').innerHTML = STORIA.map(s => `<button class="${s.c==='oro'?'oro':''}" data-sh="storia" data-y="${s.y}"><i>${s.st}</i><b>${s.t.split(' · ')[0]}</b></button>`).join('');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
-  $('#clLogos').innerHTML = `<span class="r">${lg}${lg}</span><span class="r">${lg}${lg}</span>`;
+  $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}" alt="">`).join('');
 })();
 const TITOLI_SH = {amico:'Diventa Amico Fenix', dona:'Sostieni i Fenix', vetrina:'Vetrina', sponsor:'Sponsor', foto:'Foto e terzi tempi', storia:'10 anni di Fenix', chi:'Chi siamo'};
 let SH = null;
