@@ -130,7 +130,7 @@
         <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li></ul></button>
       <button type="button" class="fa on" data-f="orgoglio" data-v="20"><span class="fn">Orgoglio Fenix</span><span class="fp">20 €</span>
         <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li></ul></button>
-      <button type="button" class="fa best" data-f="anima" data-v="50"><span class="tag">COMPLETA</span><span class="fn">Anima Fenix</span><span class="fp">50 €</span>
+      <button type="button" class="fa best" data-f="anima" data-v="50"><span class="tag">COMPLETA</span><span class="fn">Anima Fenix</span><span class="fp">da 50 €</span>
         <ul><li>Iscrizione all'albo soci</li><li>Tessera stagione 26/27</li><li>Figurina digitale "Amico Fenix"</li><li>Maglietta "Family Fenix 26/27"</li><li>Invito "FeniX - 10 anni di Fenix"</li><li>Promozione 4+1 al campo</li></ul></button>
     </div>
 
@@ -201,6 +201,9 @@
     <p>La tua richiesta è arrivata a Fenix Sassari a.s.d. 🔥🏀</p>
     <div class="paga">
       <h3>Paga ora la quota: <span id="impTit">40 €</span></h3>
+      <div id="animaBox" style="display:none;margin:0 0 12px"><p class="help" style="margin:0 0 8px">Anima Fenix parte da 50 €: se vuoi, scegli tu quanto dare.</p>
+        <div class="importi" id="importi"><button type="button" data-v="50" class="on">50 €</button><button type="button" data-v="70">70 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="altro">Altro</button></div>
+        <div id="altroBox" style="display:none;margin:8px 0 0"><input id="altroVal" type="number" min="50" step="1" inputmode="numeric" placeholder="Importo in € (minimo 50)"></div></div>
       <p class="help" style="margin:0 0 10px">Hai scelto <b id="fasciaTxt">Orgoglio Fenix</b>. Se vuoi sostenere ancora di più la squadra puoi anche <a href="/dona/" style="color:var(--giallo)">fare una donazione libera</a>.</p>
       <a class="pay" id="paypalQuota" href="#" target="_blank" rel="noopener">Paga con <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal"></a>
       <p class="help" style="margin:8px 0 18px;text-align:center">anche con carta di credito o debito, senza account PayPal</p>
@@ -240,7 +243,7 @@ function disegnaQR() {
   } catch (e) { $('qrbox').style.display = 'none'; }
 }
 function mostraPagamento(nome) {
-  CAUSALE = ('Quota ' + FASCE[FASCIA].n + ' 2026/27 - ' + nome).slice(0, 140); IMPORTO = FASCE[FASCIA].v; $('fasciaTxt').textContent = FASCE[FASCIA].n + ' · ' + IMPORTO + ' €'; $('extraMsg').style.display = FASCIA === 'cuore' ? 'none' : '';
+  CAUSALE = ('Quota ' + FASCE[FASCIA].n + ' 2026/27 - ' + nome).slice(0, 140); IMPORTO = FASCE[FASCIA].v; $('fasciaTxt').textContent = FASCE[FASCIA].n + ' · ' + IMPORTO + ' €'; $('extraMsg').style.display = FASCIA === 'cuore' ? 'none' : ''; $('animaBox').style.display = FASCIA === 'anima' ? '' : 'none';
   $('causale').textContent = CAUSALE;
   $('copiaCausale').dataset.copy = CAUSALE;
   disegnaQR();
@@ -254,6 +257,12 @@ function scegliFascia(f){ if (!FASCE[f]) return; FASCIA = f; IMPORTO = FASCE[f].
   document.getElementById('labAlbo').textContent = maglia ? 'Nome sulla maglietta e nell\'albo "Amici Fenix"' : 'Nome nell\'albo "Amici Fenix"';
   document.getElementById('impBtn').textContent = IMPORTO + ' €'; }
 document.addEventListener('click', e => { const b = e.target.closest('#fasce .fa'); if (b) scegliFascia(b.dataset.f); });
+document.addEventListener('click', e => { const b = e.target.closest('#importi button'); if (!b) return;
+  document.querySelectorAll('#importi button').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.v === 'altro') { $('altroBox').style.display = ''; $('altroVal').focus(); return; }
+  $('altroBox').style.display = 'none'; IMPORTO = parseInt(b.dataset.v, 10); $('fasciaTxt').textContent = 'Anima Fenix · ' + IMPORTO + ' €'; disegnaQR(); });
+document.addEventListener('input', e => { if (e.target.id !== 'altroVal') return; const v = parseInt(e.target.value, 10);
+  if (v >= 50 && v <= 5000) { IMPORTO = v; $('fasciaTxt').textContent = 'Anima Fenix · ' + IMPORTO + ' €'; disegnaQR(); } });
 scegliFascia((new URLSearchParams(location.search).get('fascia') || 'orgoglio').toLowerCase());
 document.addEventListener('click', async e => {
   const b = e.target.closest('.copia'); if (!b) return;
