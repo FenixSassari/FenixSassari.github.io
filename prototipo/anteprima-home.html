@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Anteprima home · Fenix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--bg:#071518;--tq:#3fb8b0;--ar:#ed701b;--sab:#e8b977}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Montserrat;color:#fff;max-width:480px;margin:auto;overflow-x:hidden}
+.hero{position:relative;height:300px;overflow:hidden}.hero img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateX(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,21,24,0) 35%,var(--bg) 96%)}
+.hero .tx{position:absolute;left:18px;right:18px;bottom:14px;z-index:2}.hero .tx img{width:210px}.hero .tx p{margin:6px 0 0;font-size:12px;color:#c9dad8}
+.w{padding:0 16px}
+.avv{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ed701b,#e8b977,#ed701b);background-size:200% 100%;animation:sc 6s linear infinite;color:#1a0d02;border-radius:14px;padding:10px 14px;margin:6px 0 16px;font-size:12px;font-weight:700}
+@keyframes sc{to{background-position:200% 0}}
+.avv b{font-weight:900}.avv i{margin-left:auto;font-style:normal;font-weight:900}
+.lab{font-size:10px;letter-spacing:.22em;color:var(--tq);font-weight:700;margin:20px 2px 8px;display:flex;justify-content:space-between}.lab small{color:#7f9c9b;letter-spacing:.12em;font-size:10px}
+
+/* CAROSELLO PROSSIME */
+.car{position:relative;border-radius:22px;overflow:hidden;touch-action:pan-y}
+.bars{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:5px;z-index:5}
+.bars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.bars span i{display:block;height:100%;width:0;background:#fff}
+.track{display:flex;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.sl{flex:0 0 100%;position:relative;padding:26px 16px 16px;min-height:0;overflow:hidden;--c:var(--tq);--c2:#0e5a5c}
+.sl.dr2{--c:var(--ar);--c2:#6a2c08}.sl.uisp{--c:var(--sab);--c2:#5b4220}
+.sl{background:linear-gradient(150deg,var(--c2),#061113 75%)}
+.sl:before{content:"";position:absolute;inset:-40% -60%;background:repeating-linear-gradient(115deg,transparent 0 46px,color-mix(in srgb,var(--c) 16%,transparent) 46px 50px);animation:str 9s linear infinite}
+@keyframes str{to{transform:translateX(100px)}}
+.sl>*{position:relative}
+.cat{font-size:10px;letter-spacing:.22em;font-weight:800;color:var(--c)}
+.tit{font-size:22px;font-weight:900;margin:2px 0 2px}.sub{font-size:10px;letter-spacing:.2em;color:#c9dad8;font-weight:700}
+.t{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:16px 0 8px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:12px;text-align:center}
+.tm img{width:62px;height:62px;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
+.on .tm img{animation:pop .6s both}.on .tm:last-child img{animation-delay:.12s}
+@keyframes pop{from{transform:scale(.6) rotate(-12deg);opacity:0}}
+.cd{display:flex;gap:5px}.cd div{background:rgba(0,0,0,.35);border-radius:10px;padding:6px 6px;text-align:center;font-weight:900;font-size:21px;color:var(--c);min-width:36px;font-variant-numeric:tabular-nums}
+.cd small{display:block;font-size:8px;color:#c9dad8;letter-spacing:.15em;font-weight:700}
+.cd .s{animation:tic 1s steps(1) infinite}
+.dove{text-align:center;font-size:12px;color:#c9dad8}
+.nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.nav button{font:inherit;font-size:10px;letter-spacing:.14em;font-weight:800;border:1px solid #16383c;background:transparent;color:#9fb6b5;border-radius:999px;padding:6px 10px}
+.nav button.a{color:#06181a;border-color:transparent}
+.nav button.a.bf{background:var(--tq)}.nav button.a.dr2{background:var(--ar)}.nav button.a.uisp{background:var(--sab)}
+
+/* RISULTATI */
+.rs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
+.r{flex:0 0 46%;scroll-snap-align:start;position:relative;border-radius:18px;padding:12px;overflow:hidden;--c:var(--tq);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#061113),#061113 80%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.r.dr2{--c:var(--ar)}.r.uisp{--c:var(--sab)}
+.r .cat{font-size:9px}.r .op{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;margin:8px 0}.r .op img{width:26px;height:26px;border-radius:50%;background:#fff;object-fit:contain}
+.r .sc{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}.r .sc span{color:#8aa}
+.r .v{position:absolute;top:10px;right:10px;font-size:9px;font-weight:900;border-radius:999px;padding:3px 7px;background:rgba(111,227,165,.2);color:#6fe3a5}
+.r .tp{font-size:10px;color:#c9dad8;margin-top:4px}.r .tp b{color:var(--c)}
+.rev{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
+.fig{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,#0b474d,#0a1f21);border-radius:18px;padding:12px;border:1px solid #16383c}
+.fig img{width:110px;border-radius:7px;transform:rotate(-4deg);transition:.4s}.fig:hover img{transform:rotate(0) scale(1.04)}
+.fig b{font-size:16px;font-weight:900;display:block}.fig small{color:#c9dad8;font-size:12px}.fig .go{color:var(--tq);font-weight:800;font-size:11px;letter-spacing:.15em;margin-top:10px;display:block}
+.am{display:flex;align-items:center;gap:12px;background:#e9eeee;color:#0a1f21;border-radius:16px;padding:10px 14px;margin:8px 0 40px}.am img{width:70px;border-radius:8px}.am b{font-weight:900;text-transform:uppercase;font-size:13px;display:block}.am small{color:#5d7272;font-size:11px}.am i{margin-left:auto;font-style:normal;font-weight:900;color:var(--ar)}
+</style></head><body>
+<div class="hero"><img class="bg" src="/img/dona-hero.jpg" alt=""><div class="tx"><img src="/img/lettering.svg" alt="Fenix"><p>Dal 2017 · Serie B femminile, DR2 e UISP · terzi tempi compresi</p></div></div>
+<div class="w">
+<div class="avv"><b>LUN 7/12 · FENIX MONDAY</b> Festa degli Amici<i>→</i></div>
+
+<div class="lab">LE PROSSIME PARTITE<small>SCORRI ←→</small></div>
+<div class="car" id="car"><div class="bars" id="bars"></div><div class="track" id="track"></div></div>
+<div class="nav" id="nav"></div>
+
+<div class="lab rev">ULTIMI RISULTATI<small>TOCCA PER IL DIARIO</small></div>
+<div class="rs rev" id="rs"></div>
+
+<div class="lab rev">ULTIMA FIGURINA<small>003</small></div>
+<div class="fig rev"><img src="/prototipo/figurine/svg/ultima.svg" alt=""><div><b>El Pistolina</b><small>Lusso · 19 punti a Ozieri</small><span class="go">APRI L'ALBUM →</span></div></div>
+<div class="lab rev">SOSTIENI I FENIX</div>
+<div class="am rev"><img src="/img/tessera-3d.jpg" alt=""><div><b>Diventa Amico Fenix</b><small>Tessera 26/27 · da 40 €</small></div><i>→</i></div>
+</div>
+<script>
+const L=n=>({Fenix:'fenix',Mercede:'mercede',Nuoro:'nuoro','80&co Ozieri':'80co',Elmas:'elmas',Demones:'demones',Olmedo:'olmedo'}[n]);
+const img=n=>`/prototipo/img/loghi/${L(n)}.png`;
+const P=[
+ {k:'bf',cat:'SERIE B FEMMINILE',tit:'Fenix – Mercede',c:'Fenix',o:'Mercede',q:'2026-12-09T20:30:00+01:00',sub:'MER 9/12 · 20:30',dove:'Palazzetto di Uri · in casa'},
+ {k:'uisp',cat:'UISP MASCHILE',tit:'80&co – Fenix',c:'80&co Ozieri',o:'Fenix',q:'2026-12-10T21:00:00+01:00',sub:'GIO 10/12 · 21:00',dove:'Pala Murratzu, Ozieri · in trasferta'},
+ {k:'dr2',cat:'PROMOZIONE DR2 MASCHILE',tit:'Fenix – Nuoro',c:'Fenix',o:'Nuoro',q:'2026-12-13T20:30:00+01:00',sub:'DOM 13/12 · 20:30',dove:'Palazzetto di Uri · in casa'}];
+const R=[{k:'bf',cat:'SERIE B FEMM.',o:'Elmas',n:62,l:51,tp:'Top: <b>Loriga 28</b>'},{k:'dr2',cat:'DR2 MASCHILE',o:'Demones',n:62,l:55,tp:'Top: <b>Ali · Lusso 19</b>'},{k:'uisp',cat:'UISP MASCHILE',o:'Olmedo',n:67,l:59,tp:'Top: <b>Tosi 18</b>'}];
+const tr=document.getElementById('track'),bars=document.getElementById('bars'),nav=document.getElementById('nav');
+tr.innerHTML=P.map(p=>`<div class="sl ${p.k}"><div class="cat">${p.cat}</div><div class="tit">${p.tit}</div><div class="sub">${p.sub}</div>
+<div class="t"><div class="tm"><img src="${img(p.c)}">${p.c.toUpperCase()}</div><div class="cd" data-q="${p.q}"></div><div class="tm"><img src="${img(p.o)}">${p.o.toUpperCase()}</div></div><div class="dove">${p.dove}</div></div>`).join('');
+bars.innerHTML=P.map(()=>'<span><i></i></span>').join('');
+nav.innerHTML=P.map((p,i)=>`<button class="${p.k}" data-i="${i}">${p.k==='bf'?'B FEM':p.k.toUpperCase()}</button>`).join('');
+let cur=0,t0=performance.now();const DUR=5000;
+function go(i){cur=(i+P.length)%P.length;t0=performance.now();tr.style.transform=`translateX(-${cur*100}%)`;
+ [...tr.children].forEach((s,j)=>{s.classList.toggle('on',j===cur)});[...nav.children].forEach((b,j)=>b.classList.toggle('a',j===cur));}
+nav.onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+let x0=null;const car=document.getElementById('car');car.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+car.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));x0=null});
+function loop(t){const f=Math.min(1,(t-t0)/DUR);[...bars.children].forEach((b,j)=>b.firstChild.style.width=(j<cur?100:j===cur?f*100:0)+'%');if(f>=1)go(cur+1);requestAnimationFrame(loop)}
+function cd(){document.querySelectorAll('.cd').forEach(c=>{let s=Math.max(0,(new Date(c.dataset.q)-Date.now())/1000|0);const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0,se=s%60;
+ c.innerHTML=`<div>${d}<small>GG</small></div><div>${String(h).padStart(2,'0')}<small>ORE</small></div><div>${String(m).padStart(2,'0')}<small>MIN</small></div><div>${String(se).padStart(2,'0')}<small>SEC</small></div>`})}
+cd();setInterval(cd,1000);go(0);requestAnimationFrame(loop);
+document.getElementById('rs').innerHTML=R.map(r=>`<div class="r ${r.k}"><span class="v">V</span><div class="cat">${r.cat}</div><div class="op"><img src="${img(r.o)}">${r.o}</div><div class="sc" data-n="${r.n}" data-l="${r.l}">0<span>–0</span></div><div class="tp">${r.tp}</div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll&&e.target.querySelectorAll('.sc').forEach(s=>{let k=0;const N=+s.dataset.n,Lo=+s.dataset.l;const iv=setInterval(()=>{k+=.05;if(k>=1){k=1;clearInterval(iv)}s.innerHTML=`${Math.round(N*k)}<span>–${Math.round(Lo*k)}</span>`},30)});io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+</script></body></html>
