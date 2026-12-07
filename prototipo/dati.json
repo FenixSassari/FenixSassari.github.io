@@ -2,7 +2,11 @@
  "aggiornato": "2026-12-06T09:30:00+01:00",
  "avviso": {
   "testo": "Lun 7/12 · Fenix Monday · festa degli Amici Fenix",
-  "link": "/foto"
+  "link": "/foto",
+  "galleria": [
+   "/prototipo/img/news/fenix-monday-locandina.jpg",
+   "/prototipo/img/news/fenix-monday-listino.jpg"
+  ]
  },
  "squadre": {
   "bf": {

@@ -698,6 +698,16 @@ header.home{display:none}
 .inst .go{flex:none;background:var(--ar);color:#fff;border:0;border-radius:999px;font:800 12.5px Figtree;padding:8px 14px;cursor:pointer}
 .inst .x{flex:none;background:none;border:0;color:#9dbcb9;font-size:20px;line-height:1;padding:4px;cursor:pointer}
 @keyframes instIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.gal{position:absolute;inset:0;z-index:30;background:#050e10;display:none;flex-direction:column}
+.gal.on{display:flex}
+.gal .gx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.gal .gs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal .gs::-webkit-scrollbar{display:none}
+.gal .gs img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;padding:56px 10px 10px}
+.gal .gd{display:flex;justify-content:center;gap:7px;padding:8px}
+.gal .gd i{width:7px;height:7px;border-radius:50%;background:#2c4b4f;transition:.2s}
+.gal .gd i.on{background:var(--ar);width:18px;border-radius:4px}
+.gal .ga{margin:4px 16px calc(14px + env(safe-area-inset-bottom));text-align:center;background:var(--ar);color:#fff;text-decoration:none;font:800 14px Figtree;padding:12px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -876,6 +886,7 @@ header.home{display:none}
     <button data-go="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>Diario</button>
     <button data-go="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Club</button>
   </nav>
+<div class="gal" id="gal"><button class="gx" id="galX" aria-label="Chiudi">×</button><div class="gs" id="galS"></div><div class="gd" id="galD"></div><a class="ga" id="galA" href="/foto">Carica le foto della serata →</a></div>
 <div class="inst" id="inst"><img src="/img/apple-touch-icon-v2.png" alt=""><div class="tx" id="instTx"></div><button class="go" id="instGo" hidden>Installa</button><button class="x" id="instX" aria-label="Chiudi">×</button></div>
 <script>
 (function(){
@@ -1234,7 +1245,19 @@ fetch("/prototipo/figurine/registro.json?t="+Date.now()).then(r=>r.json()).then(
 }).then(()=>{ if (S==='fig') figurine(); if (D) home(); }).catch(()=>{});
 fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
   D=j.squadre; ROSTER=j.rose; window.AGG=j.aggiornato; SOCI=j.soci||[];
-  if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";}
+  if(j.avviso){const a=$("#avviso"); a.querySelector("span").textContent=j.avviso.testo; a.href=j.avviso.link||"#";
+    $('#avv2 b').textContent=j.avviso.testo; $('#avv2').href=j.avviso.link||"#"; $('#avv2').style.display=j.avviso.testo?'':'none';
+    const G=j.avviso.galleria||[];
+    if(G.length){
+      const gs=$('#galS'), gd=$('#galD');
+      gs.innerHTML=G.map(u=>'<img src="'+u+'" alt="" loading="lazy">').join(''); gd.innerHTML=G.map((_,k)=>'<i'+(k?'':' class="on"')+'></i>').join('');
+      $('#galA').href=j.avviso.link||'/foto'; $('#galA').style.display=j.avviso.link?'':'none';
+      gs.onscroll=()=>{const k=Math.round(gs.scrollLeft/gs.clientWidth); gd.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k));};
+      const apri=e=>{e.preventDefault(); gs.scrollLeft=0; $("#gal").classList.add("on"); gs.onscroll();};
+      a.onclick=apri; $('#avv2').onclick=apri;
+      $('#galX').onclick=()=>$('#gal').classList.remove('on');
+    }
+  }
   tabellone(false); home();
 });
 </script>
