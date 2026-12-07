@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_vecchio/
+Disallow: /prototipo/index.html
+
+Sitemap: https://fenixsassari.it/sitemap.xml
