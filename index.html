@@ -1152,11 +1152,11 @@ const SPONSOR = [
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
   {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
   {n:'La Barberia Doro', f:'barberia-doro', l:'base', t:'uisp', d:'In via Grazia Deledda 155A a Sassari: barba e capelli sempre in ordine, in campo e fuori.'},
-  {n:'Paolo Casu architetto', f:'p-casu-architetto', w:1, l:'gold', t:['bf','dr2'], d:''}];
+  {n:'Paolo Casu architetto', f:'p-casu-architetto', fl:'p-casu-architetto-hedra', w:1, l:'gold', t:['bf','dr2'], d:''}];
 function listaSponsor(){
   const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
   return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => [].concat(x.t).includes(k)).sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x =>
-    `<div class="spc ${x.l==='gold'?'big gold':x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
+    `<div class="spc ${x.l==='gold'?'big gold':x.l==='bronze'?'big':''}"><div class="lg"><img src="/prototipo/img/sponsor/${x.fl||x.f}.${x.e||'svg'}?v=2" alt="" loading="lazy"></div><div><b>${x.n}</b>${x.d?`<span>${x.d}</span>`:''}</div></div>`).join('')).join('');
 }
 if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 // posti nel campo (% del campo): lunette in alto e in basso per i bronze, ai lati del cerchio per i base
