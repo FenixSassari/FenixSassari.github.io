@@ -36,6 +36,8 @@
   .due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sq{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
   .sq label{flex:1 1 30%}
+  .sq.tg label{flex:1 1 14%}
+  input[type=tel]{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:1rem;margin-bottom:16px}
   .sq input{display:none}
   .sq span{display:block;text-align:center;padding:12px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
     background:rgba(255,255,255,.06);font-weight:700;font-size:.9rem;cursor:pointer}
@@ -75,12 +77,24 @@
     </div>
     <label class="campo" for="email">Email <b>*</b></label>
     <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="80">
+    <label class="campo" for="tel">Telefono <small style="opacity:.7">(facoltativo)</small></label>
+    <input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="20">
 
     <label class="campo">Quale squadra segui?</label>
     <div class="sq">
       <label><input type="checkbox" value="Serie B femminile"><span>B femminile</span></label>
       <label><input type="checkbox" value="Promozione DR2"><span>DR2</span></label>
       <label><input type="checkbox" value="UISP"><span>UISP</span></label>
+    </div>
+
+    <label class="campo">Taglia maglietta <small style="opacity:.7">(facoltativo)</small></label>
+    <div class="sq tg">
+      <label><input type="radio" name="taglia" value="XS"><span>XS</span></label>
+      <label><input type="radio" name="taglia" value="S"><span>S</span></label>
+      <label><input type="radio" name="taglia" value="M"><span>M</span></label>
+      <label><input type="radio" name="taglia" value="L"><span>L</span></label>
+      <label><input type="radio" name="taglia" value="XL"><span>XL</span></label>
+      <label><input type="radio" name="taglia" value="XXL"><span>XXL</span></label>
     </div>
 
     <input type="text" id="sito" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -91,7 +105,7 @@
     <button type="submit" id="invia">Resta in contatto 🔥</button>
     <div id="errori"></div>
 
-    <p class="nota">Titolare del trattamento: Fenix Sassari a.s.d., Sassari. Usiamo nome, email e squadre scelte solo per mandarti le nostre comunicazioni; non cediamo i tuoi dati a terzi, sponsor compresi. Puoi cancellarti dal link in fondo a ogni mail o scrivendo a <a href="mailto:fenixsassariasd@gmail.com">fenixsassariasd@gmail.com</a> (Reg. UE 2016/679).</p>
+    <p class="nota">Titolare del trattamento: Fenix Sassari a.s.d., Sassari. Usiamo nome, email, telefono, squadre e taglia (se li lasci) solo per le nostre comunicazioni e per le magliette; non cediamo i tuoi dati a terzi, sponsor compresi. Puoi cancellarti dal link in fondo a ogni mail o scrivendo a <a href="mailto:fenixsassariasd@gmail.com">fenixsassariasd@gmail.com</a> (Reg. UE 2016/679).</p>
   </form>
 
   <div id="grazie">
@@ -104,7 +118,7 @@
 </main>
 <script>
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd6B_MJknwSjT5S1w3Oslps4v3TdjI7oUmfuxteUM-0BmXXeg/formResponse';
-const ENTRY = { nome: 'entry.319411573', cognome: 'entry.1587683309', email: 'entry.1947398673', squadre: 'entry.174767108', consenso: 'entry.290545325' };
+const ENTRY = { nome: 'entry.319411573', cognome: 'entry.1587683309', email: 'entry.1947398673', tel: 'entry.115965005', taglia: 'entry.1345450544', squadre: 'entry.174767108', consenso: 'entry.290545325' };
 const $ = id => document.getElementById(id);
 
 $('pagina').addEventListener('submit', async e => {
@@ -124,7 +138,9 @@ $('pagina').addEventListener('submit', async e => {
   dati.append(ENTRY.nome, nome);
   dati.append(ENTRY.cognome, cognome);
   dati.append(ENTRY.email, email);
-  document.querySelectorAll('.sq input:checked').forEach(c => dati.append(ENTRY.squadre, c.value));
+  const tel = $('tel').value.trim(); if (tel) dati.append(ENTRY.tel, tel);
+  const tg = document.querySelector('input[name=taglia]:checked'); if (tg) dati.append(ENTRY.taglia, tg.value);
+  document.querySelectorAll('.sq:not(.tg) input:checked').forEach(c => dati.append(ENTRY.squadre, c.value));
   dati.append(ENTRY.consenso, 'Acconsento');
 
   const btn = $('invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
