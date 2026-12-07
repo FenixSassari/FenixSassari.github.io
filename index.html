@@ -1152,7 +1152,7 @@ const SPONSOR = [
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
   {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
   {n:'La Barberia Doro', f:'barberia-doro', l:'base', t:'uisp', d:'In via Grazia Deledda 155A a Sassari: barba e capelli sempre in ordine, in campo e fuori.'},
-  {n:'Paolo Casu architetto', f:'p-casu-architetto', fl:'p-casu-architetto-hedra', w:1, l:'gold', t:['bf','dr2'], d:''}];
+  {n:'Paolo Casu architetto', f:'p-casu-architetto', fl:'p-casu-architetto-hedra', w:1, l:'gold', t:['bf','dr2'], d:'Studio di architettura e ingegneria dal 2017, per committenti pubblici e privati. Sede a Sassari, in via Marsiglia 40/A.'}];
 function listaSponsor(){
   const sq = [['bf','SERIE B FEMMINILE'],['dr2','PROMOZIONE DR2 MASCHILE'],['uisp','UISP MASCHILE']];
   return sq.map(([k,t]) => `<h5>${t}</h5>` + SPONSOR.filter(x => [].concat(x.t).includes(k)).sort((a,b) => ({gold:0,bronze:1,base:2}[a.l]) - ({gold:0,bronze:1,base:2}[b.l])).map(x =>
