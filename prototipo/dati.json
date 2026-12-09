@@ -1,27 +1,20 @@
 {
- "aggiornato": "2026-12-07T08:20:00+01:00",
- "avviso": {
-  "testo": "Lun 7/12 · Fenix Monday · festa degli Amici Fenix",
-  "link": "/foto",
-  "galleria": [
-   "/prototipo/img/news/fenix-monday-locandina.jpg",
-   "/prototipo/img/news/fenix-monday-listino.jpg"
-  ]
- },
+ "aggiornato": "2026-12-09T23:30:00+01:00",
+ "avviso": {},
  "squadre": {
   "bf": {
    "nome": "Serie B femminile",
    "next": {
     "casa": "Fenix",
-    "ospite": "Mercede",
-    "sigla": "MER",
-    "quando": "2026-12-09T20:30:00+01:00",
-    "dove": "Mer 9/12 · 20:30 · Palazzetto di Uri"
+    "ospite": "S.A.P.",
+    "sigla": "SAP",
+    "quando": "2026-12-13T17:30:00+01:00",
+    "dove": "Dom 13/12 · 17:30 · Palazzetto di Uri"
    },
    "last": {
-    "testo": "Elmas – Fenix",
-    "noi": 62,
-    "loro": 51
+    "testo": "Fenix – Mercede",
+    "noi": 61,
+    "loro": 68
    },
    "cl": [
     [
@@ -43,10 +36,18 @@
     [
      "Fenix",
      10,
-     7,
+     8,
      5,
-     2,
-     118
+     3,
+     111
+    ],
+    [
+     "Mercede",
+     10,
+     8,
+     5,
+     3,
+     72
     ],
     [
      "Elmas",
@@ -55,14 +56,6 @@
      5,
      3,
      64
-    ],
-    [
-     "Mercede",
-     8,
-     7,
-     4,
-     3,
-     65
     ],
     [
      "S.A.P.",
@@ -110,7 +103,7 @@
      "Augias",
      "Chiara",
      "augias-c",
-     63
+     72
     ],
     [
      "25",
@@ -124,7 +117,7 @@
      "Usai",
      "Roberta",
      "usai",
-     72
+     82
     ]
    ],
    "gare": [
@@ -555,7 +548,63 @@
      "g": 9,
      "c": "Fenix",
      "o": "Mercede",
-     "futura": "Mer 9/12 · 20:30"
+     "pc": 61,
+     "po": 68,
+     "tab": [
+      [
+       "Loriga",
+       22
+      ],
+      [
+       "Maccioni",
+       14
+      ],
+      [
+       "Usai",
+       10
+      ],
+      [
+       "C. Augias",
+       9
+      ],
+      [
+       "Campus",
+       6
+      ],
+      [
+       "Faggi",
+       0
+      ],
+      [
+       "G. Augias",
+       0
+      ],
+      [
+       "Marras",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       22
+      ],
+      [
+       "Maccioni",
+       14
+      ],
+      [
+       "Usai",
+       10
+      ]
+     ],
+     "note": "Parziali 21-7, 16-24, 9-14, 15-23 · Palazzetto di Uri"
+    },
+    {
+     "g": 10,
+     "c": "Fenix",
+     "o": "S.A.P.",
+     "futura": "Dom 13/12 · 17:30"
     }
    ]
   },
@@ -1390,7 +1439,7 @@
      "Augias",
      "Chiara",
      "augias-c",
-     63,
+     72,
      null,
      6,
      "Guardia",
@@ -1401,7 +1450,7 @@
      "Campus",
      "Giorgia",
      null,
-     40,
+     46,
      null,
      7,
      "Play",
@@ -1412,7 +1461,7 @@
      "Loriga",
      "Gabriella",
      null,
-     128,
+     150,
      null,
      6,
      "Ala",
@@ -1456,7 +1505,7 @@
      "Usai",
      "Roberta",
      "usai",
-     72,
+     82,
      null,
      7,
      "Ala",
@@ -1478,7 +1527,7 @@
      "Maccioni",
      "Ylenia",
      null,
-     24,
+     38,
      null,
      5,
      "Ala",
