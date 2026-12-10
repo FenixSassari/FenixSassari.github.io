@@ -1159,7 +1159,7 @@ const SPONSOR = [
   {n:'Holiday Rent Sardinia', f:'holiday-rent-sardinia', l:'bronze', t:'dr2', d:''},
   {n:'Eccellentemente', f:'eccellentemente', l:'bronze', t:'dr2', d:'Agenzia di marketing e comunicazione a 360 gradi.'},
   {n:'Farmacia Ena', f:'farmacia-ena', l:'bronze', t:'dr2', d:''},
-  {n:'New Gate 25', f:'new-gate-25', l:'bronze', t:'uisp', d:'Il circolo di via Fermi, con noi da dieci anni: un compagno di squadra che non ha mai smesso di crederci.'},
+  {n:'New Gate 25', f:'new-gate-25', fm:'new-gate-25-mono', l:'bronze', t:'uisp', d:'Il circolo di via Fermi, con noi da dieci anni: un compagno di squadra che non ha mai smesso di crederci.'},
   {n:'Pedramare', f:'pedramare', l:'base', t:'bf', d:'Emotional Land: bar panoramico, ristorante e location per eventi tra Alghero e Bosa.'},
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
   {n:'Taula', f:'taula', l:'base', t:'bf', d:'Da oltre 50 anni gasolio e lubrificanti per aziende, privati e barche in tutta la Sardegna.'},
@@ -1175,7 +1175,7 @@ if ($('#splClub')) $('#splClub').innerHTML = listaSponsor();
 const POSTI = {gold:[[50,29.5,64],[50,70.5,64]], bronze:[[22,15,26],[78,15,26],[22,85,26],[78,85,26],[15,40,19],[85,40,19]], base:[[15,53,16],[85,53,16],[15,64,16],[85,64,16]]};
 let SOCI = [];
 function arena(){
-  const src = x => `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2`;
+  const src = x => x.fm ? `/prototipo/img/sponsor/${x.fm}.svg` : `/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2`;
   const tr = SPONSOR.map(x => `<img src="${src(x)}" alt="${x.n}"${x.w?' style="width:190px;height:46px"':''}>`).join('<i>●</i>');
   ['#banT','#banB'].forEach(id => $(id).innerHTML = `<div class="tr">${tr}<i>●</i>${tr}<i>●</i></div>`);
   const cnt = {gold:0, bronze:0, base:0}, ng = SPONSOR.filter(x => x.l === 'gold').length || 1;
@@ -1223,7 +1223,7 @@ const STORIA_TOT = 89, STORIA_TITOLI = 2;
    <ol class="sto-v">${STORIA.map(s => `<li class="${s.c||''}" id="sto-${s.y}"><span class="nd">${SVGI[s.ic]}</span><div class="cv"><div class="st">${s.st}<em>${s.n} tesserati</em></div><b>${s.t}</b>${s.p?`<p>${s.p}</p>`:''}</div></li>`).join('')}</ol>`;
   $('#storia').innerHTML = stoHTML; $('#clSto').innerHTML = stoHTML.replace(/id="sto-/g,'id="cs-');
   const lg = SPONSOR.map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="">`).join('');
-  const lgi = x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="${x.n}">`;
+  const lgi = x => `<img src="/prototipo/img/sponsor/${x.fm ? x.fm+'.svg' : x.f+'.'+(x.e||'svg')+'?v=2'}" alt="${x.n}">`;
   $('#hSpo').innerHTML = [['gold','GOLD SPONSOR','g1'],['bronze','BRONZE SPONSOR','g3'],['base','SPONSOR','g4']].map(([l,t,c]) => { const xs = SPONSOR.filter(x => x.l === l); return xs.length ? `<div class="hs-r ${c}"><small>${t}</small><div>${xs.map(lgi).join('')}</div></div>` : ''; }).join('');
   $('#hSpo').onclick = () => { vai('club'); setTimeout(() => apriFoglio('sponsor'), 50); };
   $('#clLogos').innerHTML = SPONSOR.filter(x => x.l !== 'base').sort((a,b) => (a.l==='gold'?0:1)-(b.l==='gold'?0:1)).slice(0,6).map(x => `<img src="/prototipo/img/sponsor/${x.f}.${x.e||'svg'}?v=2" alt="">`).join('');
