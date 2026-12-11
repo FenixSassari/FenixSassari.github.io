@@ -1306,7 +1306,7 @@ fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
 function goTab(t){ const b=document.querySelector('nav button[data-go="'+t+'"]'); if(b) b.click(); }
 function quandoTra(q){ if(!q) return 'Data da definire'; const ms=new Date(q)-new Date(); if(ms<=0) return ms>-2*3600e3?'● In campo ora':'In attesa del risultato'; const g=Math.floor(ms/864e5); return g>=2?'Tra '+g+' giorni':g===1?'Domani':'Oggi'; }
 function news(j){
-  const N=[], vecchio=q=>q&&(Date.now()-new Date(q))>7*864e5, X=(j.news||[]).filter(x=>!(x.tipo==='locandina'&&vecchio(x.quando))), loc=new Set(X.filter(x=>x.gara).map(x=>x.gara));
+  const N=[], vecchio=q=>q&&(Date.now()-new Date(q))>7*864e5, X=(j.news||[]).filter(x=>!((x.tipo==='locandina'||x.tipo==='figurina')&&vecchio(x.quando))), loc=new Set(X.filter(x=>x.gara).map(x=>x.gara));
   const lgo=n=>{const u=logo(n);return '<div class="lg">'+(u?'<img src="'+u+'" alt="">':'<span>'+n.slice(0,3).toUpperCase()+'</span>')+'</div>';};
   const ord=['bf','uisp','dr2'];
   ord.forEach(k=>{const q=j.squadre[k], l=q&&q.last; if(!l||vecchio(l.quando)||loc.has(k+':'+l.testo)) return;

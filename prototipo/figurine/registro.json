@@ -143,6 +143,22 @@
    "etichetta_valore": "punti",
    "svg": "svg/006-pilo-base.svg",
    "livello": "silver"
+  },
+  {
+   "n": 7,
+   "data": "2026-12-11",
+   "tipo": "base",
+   "fascia": "ROSA 2026/27",
+   "motivo": "Figurina base · Finale 6ª giornata UISP 80&co Ozieri–Fenix 55-54",
+   "squadra": "uisp",
+   "numero": "17",
+   "nome": "Antonio",
+   "cognome": "Piu",
+   "foto": "piu-sc.png",
+   "stile": "scontornata",
+   "valore": "007",
+   "etichetta_valore": "n. serie",
+   "svg": "svg/007-piu-base.svg"
   }
  ]
 }

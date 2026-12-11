@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-09T23:30:00+01:00",
+ "aggiornato": "2026-12-11T10:53:18+01:00",
  "avviso": {},
  "squadre": {
   "bf": {
@@ -2036,6 +2036,18 @@
    "ora": "18:00"
   },
   {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA",
+   "img": "/prototipo/figurine/svg/007-piu-base.svg",
+   "fit": true,
+   "titolo": "Antonio Piu",
+   "testo": "#17 UISP · figurina n. 007",
+   "vai": "fig",
+   "cta": "ANTONIO PIU · APRI L'ALBUM",
+   "data": "Ven 11/12",
+   "quando": "2026-12-11T10:00:00+01:00"
+  },
+  {
    "tipo": "notizia",
    "etichetta": "AMICO FENIX",
    "img": "/prototipo/img/merch/tshirt-2027-2.jpg",
@@ -2048,13 +2060,14 @@
   {
    "tipo": "figurina",
    "etichetta": "NUOVA FIGURINA",
-   "img": "/prototipo/figurine/svg/ultima.svg",
+   "img": "/prototipo/figurine/svg/006-pilo-base.svg",
    "fit": true,
    "titolo": "Trentello",
    "testo": "Mirko Pilo #45 · 32 punti alla 1ª giornata",
    "vai": "fig",
    "cta": "TRENTELLO · APRI L'ALBUM",
-   "data": "Dom 6/12"
+   "data": "Dom 6/12",
+   "quando": "2026-12-06T12:00:00+01:00"
   }
  ]
 }
