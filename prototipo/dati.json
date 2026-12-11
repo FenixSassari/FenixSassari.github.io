@@ -2094,7 +2094,7 @@
   {
    "tipo": "locandina",
    "gara": "uisp:80&co Ozieri – Fenix",
-   "img": "/prototipo/img/news/finale-uisp-g06-v2-c.jpg",
+   "img": "/prototipo/img/news/finale-uisp-g06-v2-t.jpg",
    "etichetta": "RISULTATO · UISP",
    "titolo": "80&co Ozieri – Fenix 55-54",
    "data": "Gio 10/12",
@@ -2106,7 +2106,7 @@
   {
    "tipo": "locandina",
    "gara": "bf:Fenix – Mercede",
-   "img": "/prototipo/img/news/finale-bf-212-c.jpg",
+   "img": "/prototipo/img/news/finale-bf-212-t.jpg",
    "etichetta": "RISULTATO · SERIE B",
    "titolo": "Fenix – Mercede 61-68",
    "data": "Mer 9/12",
@@ -2118,7 +2118,7 @@
   {
    "tipo": "locandina",
    "gara": "dr2:Demones – Fenix",
-   "img": "/prototipo/img/news/finale-dr2-704-c.jpg",
+   "img": "/prototipo/img/news/finale-dr2-704-t.jpg",
    "etichetta": "RISULTATO · DR2",
    "titolo": "Demones – Fenix 55-62",
    "data": "Sab 5/12",
@@ -2147,7 +2147,8 @@
    "testo": "Grigia o nera: prenotala con la tessera Orgoglio, 20 €.",
    "link": "/soci/?fascia=orgoglio",
    "cta": "PRENOTALA",
-   "data": "Gio 11/12"
+   "data": "Gio 11/12",
+   "pos": 1
   },
   {
    "tipo": "figurina",

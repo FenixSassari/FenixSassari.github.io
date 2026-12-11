@@ -489,13 +489,13 @@ header.home{display:none}
 .nc .nt{position:relative;z-index:2;margin-top:auto;padding:40px 18px 0;background:linear-gradient(transparent,rgba(0,0,0,.8))}.nc .nt h3{margin:0;font-size:24px;font-weight:900;line-height:1.1}.nc .nt p{margin:6px 0 0;font-size:14px;color:#e2ecea}
 .nc.img .nt+.go{padding-top:14px;background:rgba(0,0,0,.8)}
 .nc .kk{font-size:17px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}.nc .kk small{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:none;color:#b9c8c6;margin-top:3px}
-.nc .fx{position:absolute;right:-70px;bottom:-40px;width:330px;height:330px;opacity:.13;pointer-events:none;--c:#e8b977;animation:fxv 14s ease-in-out infinite alternate}
+.nc .fx{position:absolute;inset:-10%;width:120%;height:120%;opacity:.16;pointer-events:none;--c:#e8b977;animation:fz 22s ease-in-out infinite alternate;transform-origin:50% 45%}
 @keyframes fxv{0%{transform:translate(0,0) rotate(-4deg) scale(1)}50%{transform:translate(-14px,-10px) rotate(2deg) scale(1.05)}100%{transform:translate(6px,-18px) rotate(5deg) scale(1.02)}}
 .nc .bd,.nc .go{position:relative;z-index:2}
 .nc .cdl{font-size:12px;font-weight:700;color:#9dbcb9;letter-spacing:.06em;font-variant-numeric:tabular-nums}.nc .cdl b{color:#fff;font-size:15px}
 .nc .dt{position:absolute;top:14px;right:14px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:6px 10px}
 @media (prefers-reduced-motion:reduce){.nc .fx{animation:none}}
-.nc.loc{background:#050d0e}.nc.loc>img{display:block;width:100%;aspect-ratio:2160/1815;object-fit:cover}.nc.loc .bd{padding:14px 18px 6px;justify-content:flex-start}
+.nc.loc{background:#050d0e}.nc.loc>img{display:block;width:100%;aspect-ratio:2160/2079;object-fit:cover}.nc.loc .bd{padding:14px 18px 6px;justify-content:flex-start}
 .ndots{display:flex;justify-content:center;gap:6px;margin-top:10px}.ndots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}.ndots i.on{background:#ed701b;width:18px;border-radius:3px}
 
 .hw .avv{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ed701b,#e8b977,#ed701b);background-size:200% 100%;animation:avsc 6s linear infinite;color:#1a0d02;border-radius:14px;padding:11px 14px;margin:6px 0 4px;font-size:12px;text-decoration:none}
@@ -1319,14 +1319,14 @@ function news(j){
     const p=(n.dove||'').split(' · '); const wh=p.length>2?p[0]+' · '+p[1]:p[0]||''; const dove=p.length>2?p.slice(2).join(' · '):'';
     N.push('<button class="nc" data-t="tab">'+'<svg class="fx" viewBox="20 40 660 660" aria-hidden="true"><use href="#fen"/></svg>'+'<span class="tg p">PROSSIMA · '+SIGH[k]+'</span><div class="bd"><div class="sc"><div class="t">'+lgo(n.casa)+n.casa+'</div><span class="vs">VS</span><div class="t">'+lgo(n.ospite)+n.ospite+'</div></div><div class="wh">'+wh+'<small>'+dove+'</small></div><span class="ch">'+quandoTra(n.quando)+'</span>'+(n.quando?'<div class="cdl" data-nq="'+n.quando+'"></div>':'')+'</div><div class="go">TUTTE LE PARTITE<i>→</i></div></button>');
   });
-  X.filter(x=>x.tipo!=='locandina').forEach(x=>N.push('<'+(x.link?'a href="'+x.link+'"'+(/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''):'button data-t="'+(x.vai||'home')+'"')+' class="nc img'+(x.fit?' fit':'')+'"><img src="'+x.img+'" alt="" loading="lazy"><span class="tg">'+(x.etichetta||'NOTIZIA')+'</span>'+(x.data?'<span class="dt">'+x.data.toUpperCase()+'</span>':'')+(x.tipo==='figurina'?'':'<div class="nt"><h3>'+x.titolo+'</h3>'+(x.testo?'<p>'+x.testo+'</p>':'')+'</div>')+'<div class="go">'+(x.cta||'SCOPRI')+'<i>→</i></div></'+(x.link?'a':'button')+'>'));
+  X.filter(x=>x.tipo!=='locandina').forEach(x=>{const P=v=>x.pos!=null?N.splice(Math.min(x.pos,N.length),0,v):N.push(v); P('<'+(x.link?'a href="'+x.link+'"'+(/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''):'button data-t="'+(x.vai||'home')+'"')+' class="nc img'+(x.fit?' fit':'')+'"><img src="'+x.img+'" alt="" loading="lazy"><span class="tg">'+(x.etichetta||'NOTIZIA')+'</span>'+(x.data?'<span class="dt">'+x.data.toUpperCase()+'</span>':'')+(x.tipo==='figurina'?'':'<div class="nt"><h3>'+x.titolo+'</h3>'+(x.testo?'<p>'+x.testo+'</p>':'')+'</div>')+'<div class="go">'+(x.cta||'SCOPRI')+'<i>→</i></div></'+(x.link?'a':'button')+'>');});
   const w=$('#nw'), d=$('#ndots'); w.innerHTML=N.join(''); d.innerHTML=N.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
   w.querySelectorAll('button.nc').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
   const step=()=>w.firstElementChild?w.firstElementChild.offsetWidth+12:1;
   w.onscroll=()=>{const k=Math.round(w.scrollLeft/step()); d.querySelectorAll('i').forEach((e,n)=>e.classList.toggle('on',n===k));};
-  let ferma=false; w.addEventListener('touchstart',()=>ferma=true,{passive:true}); w.addEventListener('mousedown',()=>ferma=true);
+  let tocco=0; const ferma=()=>Date.now()-tocco<10000; ['touchstart','mousedown','wheel'].forEach(ev=>w.addEventListener(ev,()=>tocco=Date.now(),{passive:true})); w.addEventListener('mouseenter',()=>tocco=Date.now()+1e9); w.addEventListener('mouseleave',()=>tocco=Date.now());
   const cdt=()=>w.querySelectorAll('.cdl[data-nq]').forEach(e=>{const ms=new Date(e.dataset.nq)-new Date(); if(ms<=0){e.textContent='';return;} const t=Math.floor(ms/1000),p=x=>String(x).padStart(2,'0'); e.innerHTML='Palla a due tra <b>'+Math.floor(t/86400)+'g '+p(Math.floor(t%86400/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60)+'</b>';}); cdt(); setInterval(cdt,1000);
-  setInterval(()=>{ if(ferma||document.hidden) return; const k=Math.round(w.scrollLeft/step()); w.scrollTo({left:((k+1)%N.length)*step(),behavior:'smooth'}); },6000);
+  setInterval(()=>{ if(ferma()||document.hidden) return; const k=Math.round(w.scrollLeft/step()); w.scrollTo({left:((k+1)%N.length)*step(),behavior:'smooth'}); },5000);
 }
 
 </script>
