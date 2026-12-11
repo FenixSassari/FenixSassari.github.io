@@ -14,7 +14,12 @@
    "last": {
     "testo": "Fenix – Mercede",
     "noi": 61,
-    "loro": 68
+    "loro": 68,
+    "giorno": "Mer 9/12",
+    "ora": "20:30",
+    "citta": "Uri",
+    "dove": "Palazzetto di Uri",
+    "quando": "2026-12-09T20:30:00+01:00"
    },
    "cl": [
     [
@@ -620,7 +625,12 @@
    "last": {
     "testo": "Demones – Fenix",
     "noi": 62,
-    "loro": 55
+    "loro": 55,
+    "giorno": "Sab 5/12",
+    "ora": "18:00",
+    "citta": "Ozieri",
+    "dove": "Pala Murratzu, Ozieri",
+    "quando": "2026-12-05T18:00:00+01:00"
    },
    "cl": [
     [
@@ -1229,7 +1239,12 @@
    "last": {
     "testo": "Fenix – Olmedo",
     "noi": 67,
-    "loro": 59
+    "loro": 59,
+    "giorno": "Gio 3/12",
+    "ora": "",
+    "citta": "Sassari",
+    "dove": "Alberghiero, Sassari",
+    "quando": "2026-12-03T21:00:00+01:00"
    },
    "cl": [
     [
@@ -2006,5 +2021,40 @@
  "soci": [
   "Paolo Casu",
   "Fabrizio Ruiu"
+ ],
+ "news": [
+  {
+   "tipo": "locandina",
+   "gara": "dr2:Demones – Fenix",
+   "img": "/prototipo/img/news/finale-dr2-704-c.jpg",
+   "etichetta": "RISULTATO · DR2",
+   "titolo": "Demones – Fenix 55-62",
+   "data": "Sab 5/12",
+   "citta": "Ozieri",
+   "quando": "2026-12-05T18:00:00+01:00",
+   "dove": "Pala Murratzu, Ozieri",
+   "ora": "18:00"
+  },
+  {
+   "tipo": "notizia",
+   "etichetta": "AMICO FENIX",
+   "img": "/prototipo/img/merch/tshirt-2027-2.jpg",
+   "titolo": "T-shirt Amico Fenix in arrivo",
+   "testo": "Grigia o nera: prenotala con la tessera Orgoglio, 20 €.",
+   "link": "/soci/?fascia=orgoglio",
+   "cta": "PRENOTALA",
+   "data": "Gio 11/12"
+  },
+  {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA",
+   "img": "/prototipo/figurine/svg/ultima.svg",
+   "fit": true,
+   "titolo": "Trentello",
+   "testo": "Mirko Pilo #45 · 32 punti alla 1ª giornata",
+   "vai": "fig",
+   "cta": "TRENTELLO · APRI L'ALBUM",
+   "data": "Dom 6/12"
+  }
  ]
 }
