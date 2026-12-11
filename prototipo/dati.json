@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T11:10:15+01:00",
+ "aggiornato": "2026-12-11T12:38:28+01:00",
  "avviso": {},
  "squadre": {
   "bf": {
@@ -2094,7 +2094,7 @@
   {
    "tipo": "locandina",
    "gara": "uisp:80&co Ozieri – Fenix",
-   "img": "/prototipo/img/news/finale-uisp-g06-c.jpg",
+   "img": "/prototipo/img/news/finale-uisp-g06-v2-c.jpg",
    "etichetta": "RISULTATO · UISP",
    "titolo": "80&co Ozieri – Fenix 55-54",
    "data": "Gio 10/12",
@@ -2102,6 +2102,18 @@
    "quando": "2026-12-10T21:00:00+01:00",
    "dove": "Pala Murratzu, Ozieri",
    "ora": "21:00"
+  },
+  {
+   "tipo": "locandina",
+   "gara": "bf:Fenix – Mercede",
+   "img": "/prototipo/img/news/finale-bf-212-c.jpg",
+   "etichetta": "RISULTATO · SERIE B",
+   "titolo": "Fenix – Mercede 61-68",
+   "data": "Mer 9/12",
+   "citta": "Uri",
+   "quando": "2026-12-09T20:30:00+01:00",
+   "dove": "Palazzetto di Uri",
+   "ora": "20:30"
   },
   {
    "tipo": "locandina",
