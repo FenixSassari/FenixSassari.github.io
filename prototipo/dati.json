@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T10:53:18+01:00",
+ "aggiornato": "2026-12-11T11:10:15+01:00",
  "avviso": {},
  "squadre": {
   "bf": {
@@ -1230,21 +1230,21 @@
   "uisp": {
    "nome": "UISP maschile",
    "next": {
-    "casa": "80&co Ozieri",
-    "ospite": "Fenix",
-    "sigla": "80C",
-    "quando": "2026-12-10T21:00:00+01:00",
-    "dove": "Gio 10/12 · 21:00 · Pala Murratzu, Ozieri"
+    "casa": "Fenix",
+    "ospite": "Npa Alghero",
+    "sigla": "NPA",
+    "quando": null,
+    "dove": "7ª andata · data da definire"
    },
    "last": {
-    "testo": "Fenix – Olmedo",
-    "noi": 67,
-    "loro": 59,
-    "giorno": "Gio 3/12",
-    "ora": "",
-    "citta": "Sassari",
-    "dove": "Alberghiero, Sassari",
-    "quando": "2026-12-03T21:00:00+01:00"
+    "testo": "80&co Ozieri – Fenix",
+    "noi": 54,
+    "loro": 55,
+    "giorno": "Gio 10/12",
+    "ora": "21:00",
+    "citta": "Ozieri",
+    "dove": "Pala Murratzu, Ozieri",
+    "quando": "2026-12-10T21:00:00+01:00"
    },
    "cl": [
     [
@@ -1304,12 +1304,20 @@
      -3
     ],
     [
+     "80&co Ozieri",
+     2,
+     5,
+     1,
+     4,
+     -72
+    ],
+    [
      "Fenix",
      2,
-     4,
+     5,
      1,
-     3,
-     -101
+     4,
+     -102
     ],
     [
      "Npa Alghero",
@@ -1318,14 +1326,6 @@
      0,
      4,
      -39
-    ],
-    [
-     "80&co Ozieri",
-     0,
-     4,
-     0,
-     4,
-     -73
     ],
     [
      "Olmedo",
@@ -1338,11 +1338,19 @@
    ],
    "gioc": [
     [
-     "16",
+     "69",
      "Carta",
      "Paolo",
      "carta",
      0,
+     "sc"
+    ],
+    [
+     "13",
+     "Piu",
+     "Antonio",
+     "piu-sc",
+     7,
      "sc"
     ]
    ],
@@ -1440,7 +1448,67 @@
      "g": 6,
      "c": "80&co Ozieri",
      "o": "Fenix",
-     "futura": "Gio 10/12 · 21:00"
+     "pc": 55,
+     "po": 54,
+     "top": [
+      [
+       "Mura R.",
+       17
+      ],
+      [
+       "Doro C.",
+       9
+      ],
+      [
+       "Tosi",
+       8
+      ]
+     ],
+     "note": "Parziali 14-16, 13-13, 18-12, 10-13 · Pala Murratzu, Ozieri",
+     "tab": [
+      [
+       "Mura R.",
+       17
+      ],
+      [
+       "Doro C.",
+       9
+      ],
+      [
+       "Tosi",
+       8
+      ],
+      [
+       "Piu",
+       7
+      ],
+      [
+       "Mura A.",
+       5
+      ],
+      [
+       "Congiattu",
+       4
+      ],
+      [
+       "Simula",
+       4
+      ],
+      [
+       "Casu P.",
+       0
+      ],
+      [
+       "Carta P.",
+       0
+      ]
+     ]
+    },
+    {
+     "g": 7,
+     "c": "Fenix",
+     "o": "Npa Alghero",
+     "futura": "Data da definire"
     }
    ]
   }
@@ -1827,9 +1895,9 @@
      "Tosi",
      "Paolo",
      null,
-     18,
+     26,
      null,
-     1,
+     2,
      "Centro",
      1
     ],
@@ -1838,20 +1906,20 @@
      "Mura",
      "Andrea",
      null,
-     4,
+     9,
      null,
-     1,
+     2,
      "Ala",
      1
     ],
     [
-     "8",
+     "3",
      "Congiatu",
      "Eraldo",
      null,
-     2,
+     6,
      null,
-     1,
+     2,
      "Guardia",
      1
     ],
@@ -1860,9 +1928,9 @@
      "Mura",
      "Riccardo",
      null,
-     15,
+     32,
      null,
-     1,
+     2,
      "Ala",
      1
     ],
@@ -1878,13 +1946,13 @@
      1
     ],
     [
-     "16",
+     "69",
      "Carta",
      "Paolo",
      "carta",
      0,
      "sc",
-     1,
+     2,
      "Ala",
      10
     ],
@@ -1904,9 +1972,9 @@
      "Doro",
      "Carlo",
      null,
-     2,
+     11,
      null,
-     1,
+     2,
      "Play",
      1
     ],
@@ -1915,9 +1983,9 @@
      "Simula",
      "Alberto",
      null,
-     10,
+     14,
      null,
-     1,
+     2,
      "Guardia",
      1
     ],
@@ -1933,13 +2001,13 @@
      10
     ],
     [
-     "17",
+     "13",
      "Piu",
      "Antonio",
-     null,
-     null,
-     null,
-     null,
+     "piu-sc",
+     7,
+     "sc",
+     1,
      "Ala",
      9
     ],
@@ -1955,13 +2023,13 @@
      3
     ],
     [
-     "",
+     "8",
      "Casu",
      "Paolo",
      null,
+     0,
      null,
-     null,
-     null,
+     1,
      "Ala",
      5
     ],
@@ -2023,6 +2091,18 @@
   "Fabrizio Ruiu"
  ],
  "news": [
+  {
+   "tipo": "locandina",
+   "gara": "uisp:80&co Ozieri – Fenix",
+   "img": "/prototipo/img/news/finale-uisp-g06-c.jpg",
+   "etichetta": "RISULTATO · UISP",
+   "titolo": "80&co Ozieri – Fenix 55-54",
+   "data": "Gio 10/12",
+   "citta": "Ozieri",
+   "quando": "2026-12-10T21:00:00+01:00",
+   "dove": "Pala Murratzu, Ozieri",
+   "ora": "21:00"
+  },
   {
    "tipo": "locandina",
    "gara": "dr2:Demones – Fenix",
