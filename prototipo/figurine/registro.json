@@ -159,6 +159,29 @@
    "valore": "007",
    "etichetta_valore": "n. serie",
    "svg": "svg/007-piu-base.svg"
+  },
+  {
+   "n": 8,
+   "data": "2026-12-13",
+   "tipo": "base",
+   "fascia": "ROSA 2026/27",
+   "motivo": "Figurina base · Serie B femminile",
+   "squadra": "bf",
+   "numero": "18",
+   "nome": "Ylenia",
+   "cognome": "Maccioni",
+   "foto": "maccioni-azione-2.jpg",
+   "stile": "azione",
+   "fuoco": [
+    600,
+    942
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0,
+   "valore": "008",
+   "etichetta_valore": "n. serie",
+   "svg": "svg/008-maccioni-base.svg"
   }
  ]
 }

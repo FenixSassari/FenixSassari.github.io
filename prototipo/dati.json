@@ -2130,6 +2130,18 @@
   {
    "tipo": "figurina",
    "etichetta": "NUOVA FIGURINA",
+   "img": "/prototipo/figurine/svg/008-maccioni-base.svg",
+   "fit": true,
+   "titolo": "Ylenia Maccioni",
+   "testo": "#18 Serie B femminile · figurina n. 008",
+   "vai": "fig",
+   "cta": "YLENIA MACCIONI · APRI L'ALBUM",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T13:20:00+01:00"
+  },
+  {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA",
    "img": "/prototipo/figurine/svg/007-piu-base.svg",
    "fit": true,
    "titolo": "Antonio Piu",
