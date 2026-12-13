@@ -2092,6 +2092,21 @@
  ],
  "news": [
   {
+   "tipo": "notizia",
+   "etichetta": "GAMEDAY · OGGI",
+   "img": "/prototipo/img/news/gameday-13-12.jpg",
+   "fit": true,
+   "titolo": "Doppio gameday a Uri",
+   "testo": "17:30 B femminile Fenix–SAP AHO · 20:30 DR2 Fenix–Nuoro · Palazzetto Angelo Nurchis",
+   "vai": "partite",
+   "cta": "VAI ALLE PARTITE",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T14:20:00+01:00",
+   "scade": "2026-12-14T02:00:00+01:00",
+   "pos": 0,
+   "soloimg": true
+  },
+  {
    "tipo": "locandina",
    "gara": "uisp:80&co Ozieri – Fenix",
    "img": "/prototipo/img/news/finale-uisp-g06-v2-t.jpg",
@@ -2126,6 +2141,44 @@
    "quando": "2026-12-05T18:00:00+01:00",
    "dove": "Pala Murratzu, Ozieri",
    "ora": "18:00"
+  },
+  {
+   "tipo": "notizia",
+   "etichetta": "LOTTERIA",
+   "img": "/prototipo/img/news/lotteria-numeri-estratti-2.jpg",
+   "fit": true,
+   "titolo": "Lotteria Fenix: i numeri estratti",
+   "testo": "Numeri estratti: 174 · 111 · 21 · 99 · 103 · 161 · 121 · 60. Info e contatti su fenixsassari.it",
+   "cta": "GUARDA I NUMERI",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T14:20:00+01:00",
+   "soloimg": true
+  },
+  {
+   "tipo": "notizia",
+   "etichetta": "NEW SPONSOR · DR2",
+   "img": "/prototipo/img/news/sponsor-san-sebastian.jpg",
+   "fit": true,
+   "titolo": "Benvenuto San Sebastian",
+   "testo": "Ristorante e pizzeria in via Mazzini 2 a Sassari, nuovo sponsor della DR2.",
+   "vai": "club",
+   "cta": "I NOSTRI SPONSOR",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T14:20:00+01:00",
+   "soloimg": true
+  },
+  {
+   "tipo": "notizia",
+   "etichetta": "NEW SPONSOR · DR2",
+   "img": "/prototipo/img/news/sponsor-farmacia-ena.jpg",
+   "fit": true,
+   "titolo": "Benvenuta Farmacia Ena",
+   "testo": "La farmacia del Dr. Antonio Ena, in piazza della Libertà 6 a Uri, è al fianco della DR2.",
+   "vai": "club",
+   "cta": "I NOSTRI SPONSOR",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T14:20:00+01:00",
+   "soloimg": true
   },
   {
    "tipo": "figurina",

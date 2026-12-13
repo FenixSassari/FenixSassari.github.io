@@ -1189,7 +1189,8 @@ const SPONSOR = [
   {n:'Gatto Fuori', f:'gatto-fuori', l:'bronze', t:'dr2', d:''},
   {n:'Holiday Rent Sardinia', f:'holiday-rent-sardinia', l:'bronze', t:'dr2', d:''},
   {n:'Eccellentemente', f:'eccellentemente', l:'bronze', t:'dr2', d:'Agenzia di marketing e comunicazione a 360 gradi.'},
-  {n:'Farmacia Ena', f:'farmacia-ena', l:'bronze', t:'dr2', d:''},
+  {n:'Farmacia Ena', f:'farmacia-ena-v2', l:'bronze', t:'dr2', d:'Farmacia del Dr. Antonio Ena in piazza della Libertà 6 a Uri: consiglio professionale e cura della salute di tutta la famiglia.'},
+  {n:'San Sebastian', f:'san-sebastian', l:'bronze', t:'dr2', d:'Ristorante e pizzeria in via Mazzini 2 a Sassari: pizza, brace e senza glutine, a pranzo e a cena.'},
   {n:'New Gate 25', f:'new-gate-25', fm:'new-gate-25-mono-v2', l:'bronze', t:'uisp', d:'Il circolo di via Fermi, con noi da dieci anni: un compagno di squadra che non ha mai smesso di crederci.'},
   {n:'Pedramare', f:'pedramare', l:'base', t:'bf', d:'Emotional Land: bar panoramico, ristorante e location per eventi tra Alghero e Bosa.'},
   {n:'Cugusi', f:'cugusi', l:'base', t:'bf', d:'Dal 1981 riferimento nel Nord Sardegna per irrigazione, idraulica e acquedottistica.'},
@@ -1306,7 +1307,7 @@ fetch("/prototipo/dati.json?t="+Date.now()).then(r=>r.json()).then(j=>{
 function goTab(t){ const b=document.querySelector('nav button[data-go="'+t+'"]'); if(b) b.click(); }
 function quandoTra(q){ if(!q) return 'Data da definire'; const ms=new Date(q)-new Date(); if(ms<=0) return ms>-2*3600e3?'● In campo ora':'In attesa del risultato'; const g=Math.floor(ms/864e5); return g>=2?'Tra '+g+' giorni':g===1?'Domani':'Oggi'; }
 function news(j){
-  const N=[], vecchio=q=>q&&(Date.now()-new Date(q))>7*864e5, X=(j.news||[]).filter(x=>!((x.tipo==='locandina'||x.tipo==='figurina')&&vecchio(x.quando))), loc=new Set(X.filter(x=>x.gara).map(x=>x.gara));
+  const N=[], vecchio=q=>q&&(Date.now()-new Date(q))>7*864e5, X=(j.news||[]).filter(x=>!((x.tipo==='locandina'||x.tipo==='figurina')&&vecchio(x.quando))&&!(x.scade&&Date.now()>new Date(x.scade))), loc=new Set(X.filter(x=>x.gara).map(x=>x.gara));
   const lgo=n=>{const u=logo(n);return '<div class="lg">'+(u?'<img src="'+u+'" alt="">':'<span>'+n.slice(0,3).toUpperCase()+'</span>')+'</div>';};
   const ord=['bf','uisp','dr2'];
   ord.forEach(k=>{const q=j.squadre[k], l=q&&q.last; if(!l||vecchio(l.quando)||loc.has(k+':'+l.testo)) return;
@@ -1319,7 +1320,7 @@ function news(j){
     const p=(n.dove||'').split(' · '); const wh=p.length>2?p[0]+' · '+p[1]:p[0]||''; const dove=p.length>2?p.slice(2).join(' · '):'';
     N.push('<button class="nc" data-t="tab">'+'<svg class="fx" viewBox="20 40 660 660" aria-hidden="true"><use href="#fen"/></svg>'+'<span class="tg p">PROSSIMA · '+SIGH[k]+'</span><div class="bd"><div class="sc"><div class="t">'+lgo(n.casa)+n.casa+'</div><span class="vs">VS</span><div class="t">'+lgo(n.ospite)+n.ospite+'</div></div><div class="wh">'+wh+'<small>'+dove+'</small></div><span class="ch">'+quandoTra(n.quando)+'</span>'+(n.quando?'<div class="cdl" data-nq="'+n.quando+'"></div>':'')+'</div><div class="go">TUTTE LE PARTITE<i>→</i></div></button>');
   });
-  X.filter(x=>x.tipo!=='locandina').forEach(x=>{const P=v=>x.pos!=null?N.splice(Math.min(x.pos,N.length),0,v):N.push(v); P('<'+(x.link?'a href="'+x.link+'"'+(/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''):'button data-t="'+(x.vai||'home')+'"')+' class="nc img'+(x.fit?' fit':'')+'"><img src="'+x.img+'" alt="" loading="lazy"><span class="tg">'+(x.etichetta||'NOTIZIA')+'</span>'+(x.data?'<span class="dt">'+x.data.toUpperCase()+'</span>':'')+(x.tipo==='figurina'?'':'<div class="nt"><h3>'+x.titolo+'</h3>'+(x.testo?'<p>'+x.testo+'</p>':'')+'</div>')+'<div class="go">'+(x.cta||'SCOPRI')+'<i>→</i></div></'+(x.link?'a':'button')+'>');});
+  X.filter(x=>x.tipo!=='locandina').forEach(x=>{const P=v=>x.pos!=null?N.splice(Math.min(x.pos,N.length),0,v):N.push(v); P('<'+(x.link?'a href="'+x.link+'"'+(/^https?:/.test(x.link)?' target="_blank" rel="noopener"':''):'button data-t="'+(x.vai||'home')+'"')+' class="nc img'+(x.fit?' fit':'')+'"><img src="'+x.img+'" alt="" loading="lazy"><span class="tg">'+(x.etichetta||'NOTIZIA')+'</span>'+(x.data?'<span class="dt">'+x.data.toUpperCase()+'</span>':'')+(x.tipo==='figurina'||x.soloimg?'':'<div class="nt"><h3>'+x.titolo+'</h3>'+(x.testo?'<p>'+x.testo+'</p>':'')+'</div>')+'<div class="go">'+(x.cta||'SCOPRI')+'<i>→</i></div></'+(x.link?'a':'button')+'>');});
   const w=$('#nw'), d=$('#ndots'); w.innerHTML=N.join(''); d.innerHTML=N.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
   w.querySelectorAll('button.nc').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
   const step=()=>w.firstElementChild?w.firstElementChild.offsetWidth+12:1;
