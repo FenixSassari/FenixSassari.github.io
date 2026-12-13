@@ -2130,6 +2130,18 @@
   {
    "tipo": "figurina",
    "etichetta": "NUOVA FIGURINA",
+   "img": "/prototipo/figurine/svg/009-curreli-base.svg",
+   "fit": true,
+   "titolo": "Gabriele Curreli",
+   "testo": "#20 Promozione DR2 · figurina n. 009",
+   "vai": "fig",
+   "cta": "GABRIELE CURRELI · APRI L'ALBUM",
+   "data": "Dom 13/12",
+   "quando": "2026-12-13T13:45:00+01:00"
+  },
+  {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA",
    "img": "/prototipo/figurine/svg/008-maccioni-base.svg",
    "fit": true,
    "titolo": "Ylenia Maccioni",

@@ -182,6 +182,29 @@
    "valore": "008",
    "etichetta_valore": "n. serie",
    "svg": "svg/008-maccioni-base.svg"
+  },
+  {
+   "n": 9,
+   "data": "2026-12-13",
+   "tipo": "base",
+   "fascia": "ROSA 2026/27",
+   "motivo": "Figurina base · Promozione DR2",
+   "squadra": "dr2",
+   "numero": "20",
+   "nome": "Gabriele",
+   "cognome": "Curreli",
+   "foto": "curreli-azione-2.jpg",
+   "stile": "azione",
+   "fuoco": [
+    685,
+    1075
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0,
+   "valore": "009",
+   "etichetta_valore": "n. serie",
+   "svg": "svg/009-curreli-base.svg"
   }
  ]
 }
