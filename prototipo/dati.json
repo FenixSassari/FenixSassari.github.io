@@ -2316,6 +2316,30 @@
   },
   {
    "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA SILVER",
+   "img": "/prototipo/figurine/svg/011-campus-base.svg",
+   "fit": true,
+   "titolo": "Top scorer",
+   "testo": "Giorgia Campus #6 · 15 punti in Fenix–S.A.P. 75-65",
+   "vai": "fig",
+   "cta": "TOP SCORER · APRI L'ALBUM",
+   "data": "Lun 14/12",
+   "quando": "2026-12-14T17:50:00+01:00"
+  },
+  {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA SILVER",
+   "img": "/prototipo/figurine/svg/010-milia-base.svg",
+   "fit": true,
+   "titolo": "Mr doppio tecnico",
+   "testo": "Raimondo Milia #69 Promozione DR2 · figurina n. 010",
+   "vai": "fig",
+   "cta": "MR DOPPIO TECNICO · APRI L'ALBUM",
+   "data": "Lun 14/12",
+   "quando": "2026-12-14T17:49:00+01:00"
+  },
+  {
+   "tipo": "figurina",
    "etichetta": "NUOVA FIGURINA",
    "img": "/prototipo/figurine/svg/009-curreli-base.svg",
    "fit": true,

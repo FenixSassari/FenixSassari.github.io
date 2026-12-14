@@ -205,6 +205,54 @@
    "valore": "009",
    "etichetta_valore": "n. serie",
    "svg": "svg/009-curreli-base.svg"
+  },
+  {
+   "tipo": "base",
+   "livello": "silver",
+   "stile": "azione",
+   "fuoco": [
+    685,
+    1075
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.0,
+   "data": "2026-12-14",
+   "n": 10,
+   "fascia": "MR DOPPIO TECNICO",
+   "motivo": "Mr doppio tecnico",
+   "squadra": "dr2",
+   "numero": "69",
+   "nome": "Raimondo",
+   "cognome": "Milia",
+   "foto": "milia-azione.jpg",
+   "valore": "010",
+   "etichetta_valore": "n. serie",
+   "svg": "svg/010-milia-base.svg"
+  },
+  {
+   "tipo": "base",
+   "livello": "silver",
+   "stile": "azione",
+   "fuoco": [
+    880,
+    1000
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.25,
+   "data": "2026-12-14",
+   "n": 11,
+   "fascia": "TOP SCORER",
+   "motivo": "Top scorer · 15 punti in Fenix–S.A.P. 75-65, 1ª giornata di ritorno",
+   "squadra": "bf",
+   "numero": "6",
+   "nome": "Giorgia",
+   "cognome": "Campus",
+   "foto": "campus-azione.jpg",
+   "valore": "15",
+   "etichetta_valore": "punti",
+   "svg": "svg/011-campus-base.svg"
   }
  ]
 }
