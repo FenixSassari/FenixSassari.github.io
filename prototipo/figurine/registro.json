@@ -253,6 +253,30 @@
    "valore": "15",
    "etichetta_valore": "punti",
    "svg": "svg/011-campus-base.svg"
+  },
+  {
+   "n": 12,
+   "data": "2026-12-20",
+   "tipo": "momenti",
+   "livello": "base",
+   "fascia": "BENTORNATA",
+   "motivo": "Rientro in campo dopo l'infortunio · Gameday Astro–Fenix, 2ª giornata di ritorno",
+   "squadra": "bf",
+   "numero": "22",
+   "nome": "Cristina",
+   "cognome": "Chessa Colombino",
+   "foto": "chessa-rientro.jpg",
+   "stile": "azione",
+   "fuoco": [
+    645,
+    1020
+   ],
+   "fuoco_v": 0.5,
+   "fuoco_pos": 0.5,
+   "zoom": 1.1,
+   "valore": "012",
+   "etichetta_valore": "n. serie",
+   "svg": "svg/012-chessa-colombino-momenti.svg"
   }
  ]
 }

@@ -52,6 +52,12 @@ def fenice(u):
     return f'<g id="fenice" opacity=".8" transform="translate(350 380) scale({FENICE_SCALA}) translate(-350 -380)">' + FENICE.replace('{F}', f).replace('{O}', o).replace('{S}', s) + '</g>'
 
 
+def dim_cognome(c):
+    # cognomi lunghi (es. CHESSA COLOMBINO): più piccoli, per non toccare il numero di serie in basso a destra
+    n = len(c)
+    return min(64, int(64 * 9 / max(9, n))) if n <= 12 else int(390 / (0.8 * n))
+
+
 def data_uri(nome):
     p = os.path.join(IMG, nome)
     mime = 'image/png' if nome.endswith('.png') else 'image/jpeg'
@@ -166,7 +172,7 @@ def svg(u, stagione):
 <text id="squadra" x="{x1-24}" y="{y0+50}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">{SQUADRE[u["squadra"]]}</tspan></text>
 <rect x="{x0+22}" y="{y1-148}" width="62" height="6" fill="{t["acc"]}"/>
 <text id="nome" x="{x0+22}" y="{y1-102}" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="{t["nome"]}">{e(u["nome"].upper())}</text>
-<text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="{min(64, int(64*9/max(9,len(u["cognome"]))))}" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
+<text id="cognome" x="{x0+22}" y="{y1-38}" font-family="Montserrat" font-weight="900" font-size="{dim_cognome(u["cognome"])}" letter-spacing="2" fill="#fff">{e(u["cognome"].upper())}</text>
 {stat}
 {mov}
 </svg>

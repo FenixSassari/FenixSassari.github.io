@@ -21,7 +21,7 @@
 <text id="squadra" x="598" y="58" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" letter-spacing="2" fill="#fff">FENIX <tspan fill="#ed701b">B FEM</tspan></text>
 <rect x="100" y="726" width="62" height="6" fill="#ed701b"/>
 <text id="nome" x="100" y="772" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="7" fill="#3fb8b0">CRISTINA</text>
-<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="36" letter-spacing="2" fill="#fff">CHESSA COLOMBINO</text>
+<text id="cognome" x="100" y="836" font-family="Montserrat" font-weight="900" font-size="30" letter-spacing="2" fill="#fff">CHESSA COLOMBINO</text>
 
 
 </svg>
