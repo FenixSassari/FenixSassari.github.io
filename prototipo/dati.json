@@ -2228,6 +2228,21 @@
   {
    "tipo": "notizia",
    "etichetta": "GAMEDAY · OGGI",
+   "img": "/prototipo/img/news/gameday-20-12.jpg",
+   "fit": true,
+   "titolo": "Gameday a Cagliari",
+   "testo": "18:00 B femminile Astro–Fenix · Palestra C.E.P., Cagliari",
+   "vai": "partite",
+   "cta": "VAI ALLE PARTITE",
+   "data": "Dom 20/12",
+   "quando": "2026-12-20T14:55:00+01:00",
+   "scade": "2026-12-21T02:00:00+01:00",
+   "pos": 0,
+   "soloimg": true
+  },
+  {
+   "tipo": "notizia",
+   "etichetta": "GAMEDAY · OGGI",
    "img": "/prototipo/img/news/gameday-13-12.jpg",
    "fit": true,
    "titolo": "Doppio gameday a Uri",
@@ -2313,6 +2328,18 @@
    "data": "Dom 13/12",
    "quando": "2026-12-13T14:20:00+01:00",
    "soloimg": true
+  },
+  {
+   "tipo": "figurina",
+   "etichetta": "NUOVA FIGURINA",
+   "img": "/prototipo/figurine/svg/012-chessa-colombino-momenti.svg",
+   "fit": true,
+   "titolo": "Bentornata Cristina",
+   "testo": "Cristina Chessa Colombino #22 torna in campo dopo l'infortunio · figurina n. 012",
+   "vai": "fig",
+   "cta": "BENTORNATA · APRI L'ALBUM",
+   "data": "Dom 20/12",
+   "quando": "2026-12-20T14:55:00+01:00"
   },
   {
    "tipo": "figurina",
