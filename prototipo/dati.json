@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-22T00:50:00+01:00",
+ "aggiornato": "2026-12-22T09:45:00+01:00",
  "avviso": {},
  "squadre": {
   "bf": {
@@ -108,21 +108,21 @@
      "Augias",
      "Chiara",
      "augias-c",
-     85
+     92
     ],
     [
      "25",
      "Marras",
      "Irene",
      "marras",
-     17
+     19
     ],
     [
      "12",
      "Usai",
      "Roberta",
      "usai",
-     90
+     97
     ]
    ],
    "gare": [
@@ -675,7 +675,63 @@
      "o": "Fenix",
      "pc": 87,
      "po": 43,
-     "note": "Palestra C.E.P., Cagliari · marcatrici in attesa del referto"
+     "note": "Parziali 24-7, 25-15, 22-9, 16-12 · Palestra C.E.P., Cagliari",
+     "tab": [
+      [
+       "Loriga",
+       17
+      ],
+      [
+       "C. Augias",
+       7
+      ],
+      [
+       "Usai",
+       7
+      ],
+      [
+       "Chessa",
+       4
+      ],
+      [
+       "Campus",
+       3
+      ],
+      [
+       "Ferrante",
+       2
+      ],
+      [
+       "Marras",
+       2
+      ],
+      [
+       "Faggi",
+       1
+      ],
+      [
+       "G. Augias",
+       0
+      ],
+      [
+       "Maccioni",
+       0
+      ]
+     ],
+     "top": [
+      [
+       "Loriga",
+       17
+      ],
+      [
+       "C. Augias",
+       7
+      ],
+      [
+       "Usai",
+       7
+      ]
+     ]
     },
     {
      "g": 12,
@@ -1736,9 +1792,9 @@
      "Augias",
      "Chiara",
      "augias-c",
-     85,
+     92,
      null,
-     8,
+     9,
      "Guardia",
      2
     ],
@@ -1747,9 +1803,9 @@
      "Campus",
      "Giorgia",
      null,
-     61,
+     64,
      null,
-     9,
+     10,
      "Play",
      2
     ],
@@ -1758,9 +1814,9 @@
      "Loriga",
      "Gabriella",
      null,
-     160,
+     177,
      null,
-     8,
+     9,
      "Ala",
      1
     ],
@@ -1769,9 +1825,9 @@
      "Faggi",
      "Francesca",
      null,
-     49,
+     50,
      null,
-     8,
+     9,
      "Centro",
      2
     ],
@@ -1802,9 +1858,9 @@
      "Usai",
      "Roberta",
      "usai",
-     90,
+     97,
      null,
-     9,
+     10,
      "Ala",
      2
     ],
@@ -1826,7 +1882,7 @@
      null,
      46,
      null,
-     7,
+     8,
      "Ala",
      2
     ],
@@ -1835,9 +1891,9 @@
      "Chessa Colombino",
      "Cristina",
      null,
-     0,
+     4,
      null,
-     2,
+     3,
      "Guardia",
      2
     ],
@@ -1846,9 +1902,9 @@
      "Ferrante",
      "Ilaria",
      null,
-     2,
+     4,
      null,
-     6,
+     7,
      "Ala",
      2
     ],
@@ -1859,7 +1915,7 @@
      null,
      14,
      null,
-     5,
+     6,
      "Play",
      2
     ],
@@ -1868,9 +1924,9 @@
      "Marras",
      "Irene",
      "marras",
-     17,
+     19,
      null,
-     9,
+     10,
      "Centro",
      2
     ],
