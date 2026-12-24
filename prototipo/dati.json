@@ -2378,6 +2378,20 @@
  "news": [
   {
    "tipo": "notizia",
+   "etichetta": "AUGURI",
+   "img": "/prototipo/img/news/auguri-natale-2026.jpg",
+   "fit": true,
+   "titolo": "Buon Natale dai Fenix",
+   "vai": "club",
+   "cta": "SCOPRI I FENIX",
+   "data": "Gio 24/12",
+   "quando": "2026-12-24T09:00:00+01:00",
+   "scade": "2026-12-27T00:00:00+01:00",
+   "pos": 0,
+   "soloimg": true
+  },
+  {
+   "tipo": "notizia",
    "etichetta": "GAMEDAY · OGGI",
    "img": "/prototipo/img/news/gameday-20-12.jpg",
    "fit": true,
